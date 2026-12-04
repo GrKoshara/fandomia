@@ -1009,7 +1009,7 @@ function bars(){$('#b1').style.width=ST.S+'%';$('#b2').style.width=ST.V+'%'}
 function nmr(){$('#nmt').textContent=ST.N?'🦉 '+ST.N:'🦉 Сова без имени'}
 $('#nme').onclick=()=>{$('#nmf').style.display='inline';$('#nmi').value=ST.N;$('#nmi').focus()};
 $('#nms').onclick=()=>{ST.N=$('#nmi').value.trim().slice(0,14);$('#nmf').style.display='none';sv();nmr();say(ST.N?ST.N+'!':'…',1500)};
-const clv=()=>{$('#o1').style.display=ST.C?'none':'';$('#o2').style.display=ST.C?'':'none'};
+const clv=()=>{const c=ST.C&&!ST.CH;$('#o1').style.display=c?'none':'';$('#o2').style.display=c?'':'none'};window.clvU=clv;
 setInterval(()=>{if(vis&&!busy&&!aw&&Date.now()-hk>6000)sus()},25000);
 setInterval(()=>{ST.S=Math.max(0,ST.S-1);ST.V=Math.max(0,ST.V-.4);bars();sv()},60000);
 (()=>{const b=$('#bgf');for(let i=0;i<28;i++){const e=document.createElement('i');e.style.cssText=`left:${R(100)}%;--s:${2+R(4)}px;--d:${14+R(18)}s;--l:-${R(30)}s;--x:${R(120)-60}px`;b.append(e)}})();
@@ -3331,7 +3331,7 @@ function cleanOwl(){const t=Date.now(),dd=new Date().toDateString();let f=ST.FT;
 {const ob2=document.getElementById('ob');let pg=null,acc=0,hAcc=0,hn=0,lw=0,lh=0;const mk={};
  /* хитбокс — только сама сова (по прозрачности картинки), без ветки, звёздочек и пустого места */
  const mask=im=>{if(mk[im.id]!==undefined)return mk[im.id];let r=null;try{const w=92,h=126,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);r={w,h,d:g.getImageData(0,0,w,h).data}}catch(_){}return mk[im.id]=r};
- const hit=(x,y)=>{const r=ow.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height;if(u<.05||u>.95||v<0||v>.73)return false;const im=document.getElementById(ST.C?'o2':'o1'),m=im&&im.naturalWidth?mask(im):null;if(!m)return u>.27&&u<.76&&v>.22;const px=Math.min(m.w-1,u*m.w|0),py=Math.min(m.h-1,v*m.h|0);return m.d[(py*m.w+px)*4+3]>40};
+ const hit=(x,y)=>{const r=ow.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height;if(u<.05||u>.95||v<0||v>.73)return false;const im=document.getElementById(ST.C&&!ST.CH?'o2':'o1'),m=im&&im.naturalWidth?mask(im):null;if(!m)return u>.27&&u<.76&&v>.22;const px=Math.min(m.w-1,u*m.w|0),py=Math.min(m.h-1,v*m.h|0);return m.d[(py*m.w+px)*4+3]>40};
  ob2.addEventListener('pointerdown',e=>{if(e.target.closest('.pf,#pile,.fpl,button,input'))return;if(!hit(e.clientX,e.clientY))return;pg={x:e.clientX,y:e.clientY};acc=0;hAcc=0});
  addEventListener('pointermove',e=>{if(!pg)return;const d=Math.hypot(e.clientX-pg.x,e.clientY-pg.y);const on=hit(e.clientX,e.clientY);pg.x=e.clientX;pg.y=e.clientY;if(!on){ow.classList.remove('pet');return}acc+=d;hAcc+=d;if(acc<12)return;const t=Date.now();
   ow.classList.add('pet');if(t-lw>600){lw=t;try{wk(6000);ow.classList.add('pet')}catch(_){}}
@@ -4184,9 +4184,9 @@ window.nyWardMissing=()=>{const W=WS();return['cup','bow','col'].filter(k=>!W.o[
 window.nyWardGive=k=>{const W=WS();W.o[k]=1;save();upd()};
 window.nyWardImg=k=>(WI.find(x=>x.k==k)||{}).img;window.nyWardName=k=>((WI.find(x=>x.k==k)||{}).n||'').toLowerCase();
 function wardrobe(e){e.preventDefault();e.stopPropagation();const s=S(),W=WS();
- const own=WI.filter(it=>it.k=='hat'?s.d:W.o[it.k]),on={};own.forEach(it=>on[it.k]=it.k=='hat'?s.hw!==false:!!W.w[it.k]);
+ const own=WI.filter(it=>it.k=='hat'?s.d:W.o[it.k]).concat(ST.C?[{k:'clv',n:'Кулон удачи',img:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="78" font-size="80" text-anchor="middle">🍀</text></svg>')}]:[]),on={};own.forEach(it=>on[it.k]=it.k=='clv'?!ST.CH:it.k=='hat'?s.hw!==false:!!W.w[it.k]);
  const html=own.length?'<p class="m" style="margin:0 0 10px">Нажми на вещь, чтобы надеть или снять её.</p><div class="ny-wl">'+own.map(it=>'<button type="button" class="ny-wi'+(on[it.k]?' on':'')+'" data-w="'+it.k+'"><img alt="" src="'+it.img+'"><span>'+it.n+'</span><small>'+(on[it.k]?'надета':'снята')+'</small></button>').join('')+'</div>':'<p class="m" style="margin:0">Гардероб пока пуст</p>';
- try{dlg('Гардероб совы',html,[['Готово',()=>{own.forEach(it=>{if(it.k=='hat')s.hw=on.hat;else W.w[it.k]=on[it.k]});save();upd()}]])}catch(_){return}
+ try{dlg('Гардероб совы',html,[['Готово',()=>{own.forEach(it=>{if(it.k=='clv')ST.CH=on.clv?0:1;else if(it.k=='hat')s.hw=on.hat;else W.w[it.k]=on[it.k]});save();upd();if(window.clvU)window.clvU()}]])}catch(_){return}
  const paint=()=>document.querySelectorAll('.ny-wi[data-w]').forEach(b=>{const v=on[b.dataset.w];b.classList.toggle('on',v);b.querySelector('small').textContent=v?'надета':'снята'});
  document.querySelectorAll('.ny-wi[data-w]').forEach(b=>b.onclick=()=>{const k=b.dataset.w;on[k]=!on[k];if(on[k]&&k=='bow'&&on.col)on.col=false;if(on[k]&&k=='col'&&on.bow)on.bow=false;paint()})}function letter(e){e.preventDefault();e.stopPropagation();const s=S();
  if(!s.q){s.q=1;save();talk('У-у-у всех новогодняя атмосфера... А я как бы не пыталась, не могу её словить. Поиграй со мной в прятки, я спрятала 31 белую сову на сайте, ищи везде! Как найдёшь — возвращайся!',12000);hide();upd();return}
