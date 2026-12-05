@@ -1827,7 +1827,7 @@ function mergeSv(c,linked,ct){
  if(cs.mvol!=null&&lsg('mvol')===null)W('mvol',cs.mvol);
  // раскраски: у привязанного аккаунта берём облачную версию, если она новее; иначе объединяем по клеткам
  {const a=pj('cbn',{}),b=lsj('cbn',{}),o={},ok=v=>typeof v=='string'&&v.length>=64&&Number.isInteger(Math.sqrt(v.length))&&/^[01]+$/.test(v);
-  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k],y=b[k];if(linked&&(+c.t||0)>ct){if(ok(x))o[k]=x;return}if(!ok(x)&&!ok(y))return;if(!ok(x))o[k]=y;else if(!ok(y))o[k]=x;else if(x.length!=y.length)o[k]=y;else o[k]=[...x].map((ch,i)=>ch>y[i]?ch:y[i]).join('')});W('cbn',o)}
+  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k],y=b[k];if(!ok(x)&&!ok(y))return;if(!ok(x))o[k]=y;else if(!ok(y))o[k]=x;else if(x.length!=y.length)o[k]=y;else o[k]=[...x].map((ch,i)=>ch>y[i]?ch:y[i]).join('')});W('cbn',o)}
  // статистика
  {const ct2=pj('stt',{});Object.keys(ct2).forEach(k=>{if(typeof ct2[k]=='number')STT[k]=Math.max(STT[k]||0,ct2[k]);else if(!STT[k])STT[k]=ct2[k]});W('stt',STT)}
  // состояние игры (сова, удача, настройки)
@@ -4455,7 +4455,7 @@ function mkSprite(){const I=info();if(!I)return null;const N=I.N;let x0=N,y0=N,x
  const w=x1-x0+1,h=y1-y0+1,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');I.g.forEach((v,j)=>{if(!v)return;const x=j%N-x0,y=(j/N|0)-y0;g.fillStyle=I.pal[v-1];g.fillRect(x,y,1,1)});
  const r=document.createElement('canvas');r.width=w;r.height=h;const rg=r.getContext('2d');rg.drawImage(c,0,0);rg.globalCompositeOperation='source-atop';rg.fillStyle='#ff2a3a';rg.fillRect(0,0,w,h);
  return{c,red:r,w,h}}
-const unlocked=()=>{const I=info();return!!(I&&I.done)};
+const unlocked=()=>{const I=info();if(I&&I.done){if(!S.k){S=ldS();if(!S.k){S.k=1;svS(S)}}return true}return!!(S&&S.k)};
 /* ---------- страница игры ---------- */
 const main=document.querySelector('main');
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -4623,7 +4623,7 @@ function vnp(){S=ldS();if(V||!(S.u>Date.now()))return;const sp=mkSprite();if(!sp
   const L=Math.max(2,Math.round(H0*.2)),top=H0-L,hw=Math.floor(W0/2),k=[2,0,-2,0][f];cx.drawImage(im,0,0,W0,top,PAD,1,W0,top);cx.drawImage(im,0,top,hw,L,PAD+k,1+top-(f==0?1:0),hw,L);cx.drawImage(im,hw,top,W0-hw,L,PAD+hw-k,1+top-(f==2?1:0),W0-hw,L)};
  paint(-1);
  ft.append(el);const st={x:ft.clientWidth*.5-260,dir:1,pause:2,free:0,drag:null,fall:0,vy:0,top:0,talk:R(6,12),btT:0,land:0,t:0,act:null,hang:null,actCd:R(8,15),hangCd:R(10,20)};
- const LINES=['Привет! Я пришла в гости!','Тут так красиво!','Совушка, давай дружить!','Я самая быстрая гонщица!','Конфетки есть?','Эй, а что тут нового?','Хи-хи, я глючу!','Мне нравится этот сайт!','Пойду прогуляюсь…','Ты лучше всех!'];
+ const LINES=['Привет! Я пришла в гости!','Тут так красиво!','Совушка, давай дружить!','Я самая быстрая гонщица!','Конфетки есть?','Эй, а что тут нового?','Хи-хи, я глючу!','Мне нравится этот сайт!','Пойду прогуляюсь…','Ты лучше всех!','Эй, бомжара!','От тебя так воняет, что аж уши заложило!'];
  const sayB=(s,d)=>{bb.textContent=s;bb.classList.add('on');st.btT=d||3};
  V={el,st};sayB('Привет! Я пришла в гости!',3.5);
  /* курсор: за него она иногда цепляется */
