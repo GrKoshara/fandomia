@@ -4468,10 +4468,10 @@ if('ontouchstart' in window||navigator.maxTouchPoints>0)sec.classList.add('vrtou
 const W=960,H=540,G=458;
 const R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- состояние ---------- */
-let st='menu',cam=0,sp=0,t=0,pl,obs=[],ghosts=[],candies=[],clouds=[],fx=[],pops=[],next=0,house=null,hearts=3,got=0,shake=0,why='',quipT=0,quip=null,raf=0,last=0,stars=[];
+let st='menu',cam=0,sp=0,t=0,pl,obs=[],ghosts=[],candies=[],clouds=[],fx=[],pops=[],next=0,house=null,hearts=3,kills=0,got=0,shake=0,why='',quipT=0,quip=null,raf=0,last=0,stars=[];
 for(let i=0;i<70;i++)stars.push([Math.random()*W,Math.random()*300,Math.random()]);
 const keys={l:0,r:0,j:0};let jq=0;
-function reset(){SPR=mkSprite();cam=0;sp=250;t=0;obs=[];ghosts=[];candies=[];clouds=[];fx=[];pops=[];next=700;house=null;hearts=3;got=0;shake=0;why='';quip=null;quipT=4;
+function reset(){SPR=mkSprite();cam=0;sp=250;t=0;obs=[];ghosts=[];candies=[];clouds=[];fx=[];pops=[];next=700;house=null;hearts=3;kills=0;got=0;shake=0;why='';quip=null;quipT=4;
  const sw=SPR?SPR.w*2.3:50,sh=SPR?SPR.h*2.3:80;pl={x:200,y:G-sh,vy:0,w:sw*.5,h:sh*.9,sw,sh,on:1,dj:1,inv:0,hurt:0,land:0,spin:0,glitch:0,face:1,cloud:null,coy:0};st='play'}
 const score=()=>Math.floor(cam/10);
 const phase=()=>{const s=score();return s<1500?0:s<3000?(s-1500)/1500:1};
@@ -4516,7 +4516,7 @@ function step(dt){t+=dt;if(st=='die'){pl.dieT+=dt;pl.hurt=0;if(!pl.lay){pl.vy+=1
  for(const c of clouds){if(c.st){c.st+=dt;if(c.st>.7){c.vy=Math.max(-260,c.vy-500*dt);c.y+=c.vy*dt;c.a=Math.max(0,c.a-dt*.6)}if(c.st>1.05&&!c.gone){c.gone=1;if(pl.cloud===c)say('Эй, куда?!',1.2);burst(c.x+c.w/2,c.y+10,['#fff','#ffe1f0'],12,160)}}}
  // монстры
  for(const g of ghosts){if(g.dead){g.dead+=dt;continue}g.x+=g.vx*dt;g.ph+=dt*6;g.by=g.fly?Math.sin(g.ph*.6)*26:Math.abs(Math.sin(g.ph))*-5;const gy=g.y+g.by;
-  if(pl.x+pl.w>g.x+6&&pl.x<g.x+g.w-6&&pl.y+pl.h>gy+4&&pl.y<gy+g.h){if(pl.vy>80&&py+pl.h<=gy+22){g.dead=.01;vs('hit');pl.vy=-560;pl.dj=1;shake=.12;pop('БУМ!',g.x+g.w/2,gy,'#ffe14d');burst(g.x+g.w/2,gy+g.h/2,['#ff5fa2','#fff','#4aa8ff'],16);got+=1;pop('+1 🍬',g.x+g.w/2,gy-24,'#ff9ad5')}else hurt(g)}}
+  if(pl.x+pl.w>g.x+6&&pl.x<g.x+g.w-6&&pl.y+pl.h>gy+4&&pl.y<gy+g.h){if(pl.vy>80&&py+pl.h<=gy+22){g.dead=.01;vs('hit');kills++;if(kills%5==0&&hearts<3){hearts++;pop('+❤️',pl.x+pl.w/2,pl.y-10,'#ff5f8a');say('Сердечко вернулось!',1.4)}pl.vy=-560;pl.dj=1;shake=.12;pop('БУМ!',g.x+g.w/2,gy,'#ffe14d');burst(g.x+g.w/2,gy+g.h/2,['#ff5fa2','#fff','#4aa8ff'],16);got+=1;pop('+1 🍬',g.x+g.w/2,gy-24,'#ff9ad5')}else hurt(g)}}
  // конфеты
  for(const c of candies){if(!c.a)continue;if(Math.abs(pl.x+pl.w/2-c.x)<pl.w/2+14&&c.y>pl.y-14&&c.y<pl.y+pl.h+14){c.a=0;got++;burst(c.x,c.y,['#ff5fa2','#ffd1ea','#fff'],7,140);if(got%10==0)pop(got+' 🍬!',c.x,c.y-20,'#ffe14d')}}
  // частицы и надписи
@@ -4539,10 +4539,10 @@ function spr(){if(!SPR)return;const s=2.3;let sx=1,sy=1,rot=0;const run=pl.on&&s
  const bob=run?Math.abs(Math.sin(t*16))*-4:0,cx=pl.x-cam+pl.w/2,by=pl.y+pl.h+(pl.sh-pl.h)*0+bob;
  if(pl.inv>0&&Math.floor(t*14)%2&&pl.hurt<=0)return;
  x.save();x.translate(cx,by+(st=='die'&&pl.lay?Math.min(1,(pl.dieT-pl.lay)/.25)*(pl.sh-SPR.w*2.3)/2:0));x.rotate(rot*.0+0);if(rot){x.translate(0,-pl.sh/2);x.rotate(rot);x.translate(0,pl.sh/2)}x.scale(sx*(pl.face<0?-1:1),sy);
- if(run)x.rotate(Math.sin(t*16)*.04);
+
  const dw=SPR.w*s,dh=SPR.h*s;
  if(pl.glitch>0){x.globalAlpha=.55;x.drawImage(SPR.c,-dw/2-6,-dh,dw,dh);x.globalCompositeOperation='lighter';x.globalAlpha=.35;x.drawImage(SPR.c,-dw/2+6,-dh,dw,dh);x.globalCompositeOperation='source-over';x.globalAlpha=1}
- x.drawImage(pl.hurt>0?SPR.red:SPR.c,-dw/2,-dh,dw,dh);x.restore()}
+ const im=pl.hurt>0?SPR.red:SPR.c;if(run){const L=Math.max(2,Math.round(SPR.h*.2)),top=SPR.h-L,hw=Math.floor(SPR.w/2),p=dw/SPR.w,f=Math.floor(t*12)%4,k=[2,0,-2,0][f]*p,th=dh*top/SPR.h;x.drawImage(im,0,0,SPR.w,top,-dw/2,-dh,dw,th);x.drawImage(im,0,top,hw,L,-dw/2+k,-dh+th-(f==0?p:0),hw*p,dh-th);x.drawImage(im,hw,top,SPR.w-hw,L,-dw/2+hw*p-k,-dh+th-(f==2?p:0),(SPR.w-hw)*p,dh-th)}else x.drawImage(im,-dw/2,-dh,dw,dh);x.restore()}
 function bubble(txt,cx,cy,big){const im=IMG.cloud,ww=big?380:Math.max(130,txt.length*11+50),hh=big?150:62;x.save();if(im.complete)x.drawImage(im,cx-ww/2,cy-hh,ww,hh);else{x.fillStyle='#ffe1ee';x.fillRect(cx-ww/2,cy-hh,ww,hh)}
  x.fillStyle='#8a1650';x.textAlign='center';x.textBaseline='middle';x.font=`bold ${big?20:15}px monospace`;if(big){const L=['Спасибо, что помог','мне добраться','домой!'];L.forEach((l,i)=>x.fillText(l,cx,cy-hh/2+(i-1)*24+4))}else x.fillText(txt,cx,cy-hh/2+3);x.restore()}
 function draw(){x.save();x.imageSmoothingEnabled=false;if(shake>0)x.translate(R(-6,6),R(-6,6));drawBg();
