@@ -192,7 +192,7 @@ img.pf{width:38px;height:auto}
 #rk li b{color:var(--g);font-weight:400;white-space:nowrap}
 #acc #ac-out,#acc #ac-in,#acc #ac-sy{display:none!important}
 .rk-h{font-size:clamp(40px,9vw,72px)!important;letter-spacing:6px;margin:6px 0 4px!important;background:linear-gradient(90deg,#ffd98a,#fff3c4,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 4px 14px #ffb34766)}
-.rk-t{flex-wrap:wrap;justify-content:center;gap:6px;width:min(620px,94vw)}.rk-t .btn{font-size:15px;padding:6px 12px;opacity:.55}.rk-t .btn.on{opacity:1;border-color:#ffd98a}
+.rkf{width:auto!important;height:1.15em!important;vertical-align:-.2em;margin:0 2px}.rk-t{flex-wrap:wrap;justify-content:center;gap:6px;width:min(620px,94vw)}.rk-t .btn{font-size:15px;padding:6px 12px;opacity:.55}.rk-t .btn.on{opacity:1;border-color:#ffd98a}
 #rk li:nth-child(1) b,#rk li:nth-child(2) b,#rk li:nth-child(3) b{font-weight:700}
 #fp-nm{display:inline!important}#fp-ne{background:none;border:0;cursor:pointer;font-size:20px;vertical-align:middle;margin-left:4px;padding:2px}#fp-nf{display:none;gap:6px;justify-content:center;margin:4px 0}#fp-nf.on{display:flex}#fp-nf input{width:170px}
 
@@ -1870,7 +1870,9 @@ async function boot(){
  catch(e){booted=0;sy('⚠ Не удалось подключиться к серверу. Проверь интернет.',1)}
 }
 const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
-function rkTabs(){const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;b.onclick=()=>rank(k);t.append(b)})}
+const fthSrc=()=>{try{if(typeof FTH!='undefined'&&FTH)return FTH}catch(e){}const i=document.querySelector('#ftc img.fti,#cln img.fti');return i&&i.getAttribute('src')||''};
+const fthImg=()=>{const s=fthSrc();if(!s)return null;const i=document.createElement('img');i.className='fti rkf';i.alt='';i.src=s;return i};
+function rkTabs(){const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;if(k=='fc'){const i=fthImg();if(i){b.textContent=' Перышки';b.prepend(i)}}b.onclick=()=>rank(k);t.append(b)})}
 async function rank(k){
  if(!RKS.some(x=>x[0]==k))k='an';rk=k;rkTabs();q('#rkt').querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk==k));const R=RKS.find(x=>x[0]==k);q('#rk-d').textContent=R[3];q('#rk-in').style.display=user?'none':'';
  const box=q('#rk'),f=k;box.textContent='Загрузка…';
@@ -1879,7 +1881,7 @@ async function rank(k){
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
   box.textContent='';const rows=r.r.filter(x=>x[f]>0);
   if(!rows.length){box.textContent='Пока никого — стань первым!';return}
-  rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' '+R[2];li.append(a,b);box.append(li)})
+  rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' '+R[2];if(f=='fc'){const fi=fthImg();if(fi){b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' ';b.append(fi)}}li.append(a,b);box.append(li)})
  }catch(e){box.textContent='Не удалось загрузить рейтинг ('+(e.code||'нет связи')+')'}
 }
 q('#ac-t1').onclick=()=>setMode(1);q('#ac-t2').onclick=()=>setMode(2);
