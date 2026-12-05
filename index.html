@@ -4481,7 +4481,7 @@ function spawn(){const s=score(),night=s>=3000,dk=Math.min(1,s/4500);
  const r=Math.random();let gap=R(260,420)-dk*90;
  if(r<.32){const h=R(70,150+dk*40);obs.push({x:next,w:64,h});if(Math.random()<.7)for(let i=0;i<3;i++)candies.push({x:next+10+i*22,y:G-h-60-Math.sin(i/2*Math.PI)*30,a:1});gap+=40}
  else if(r<.6+dk*.15){const n=Math.random()<.25+dk*.4?2:1;for(let i=0;i<n;i++){const fly=night&&Math.random()<.45;ghosts.push({x:next+i*70,y:fly?G-R(120,190):G-46,w:48,h:46,vx:-R(50,110+dk*90),fly,ph:Math.random()*6,by:0,dead:0})}}
- else if(r<.82){const cy=G-R(215,245);clouds.push({x:next,y:cy,w:130,h:40,st:0,vy:0,gone:0,a:1});for(let i=0;i<4;i++)candies.push({x:next+18+i*28,y:cy-34,a:1})}
+ else if(r<.82){const cy=G-R(150,180);clouds.push({x:next,y:cy,w:130,h:40,st:0,vy:0,gone:0,a:1});for(let i=0;i<4;i++)candies.push({x:next+18+i*28,y:cy-34,a:1})}
  else{const n=5;for(let i=0;i<n;i++)candies.push({x:next+i*30,y:G-40-Math.sin(i/(n-1)*Math.PI)*90,a:1})}
  next+=gap}
 /* ---------- эффекты ---------- */
@@ -4507,7 +4507,7 @@ function step(dt){t+=dt;if(st=='die'){pl.dieT+=dt;pl.hurt=0;if(!pl.lay){pl.vy+=1
  const was=pl.on;pl.vy+=(keys.j&&pl.vy<0?1500:2300)*dt;const py=pl.y;pl.y+=pl.vy*dt;pl.on=0;
  if(pl.y+pl.h>=G){pl.y=G-pl.h;pl.vy=0;pl.on=1}
  for(const o of obs){const oy=G-o.h;if(pl.x+pl.w>o.x+4&&pl.x<o.x+o.w-4&&py+pl.h<=oy+2&&pl.y+pl.h>=oy){pl.y=oy-pl.h;pl.vy=0;pl.on=1}}
- pl.cloud=null;for(const c of clouds){if(c.gone)continue;if(pl.vy>=0&&pl.x+pl.w>c.x+10&&pl.x<c.x+c.w-10&&py+pl.h<=c.y+12&&pl.y+pl.h>=c.y+6){pl.y=c.y+6-pl.h;pl.vy=c.vy;pl.on=1;pl.cloud=c;if(!c.st){c.st=.01;say('Мягонько!',1.2)}}}
+ pl.cloud=null;for(const c of clouds){if(c.gone)continue;if(pl.vy>=0&&pl.x+pl.w>c.x+6&&pl.x<c.x+c.w-6&&py+pl.h<=c.y+30&&pl.y+pl.h>=c.y+6){pl.y=c.y+6-pl.h;pl.vy=c.vy;pl.on=1;pl.cloud=c;if(!c.st){c.st=.01;say('Мягонько!',1.2)}}}
  if(pl.on&&!was){pl.land=.14;burst(pl.x+pl.w/2,pl.y+pl.h,['#fff','#ffd6ea'],6,90)}
  if(pl.on){pl.dj=1;pl.coy=.08}else pl.coy-=dt;
  if(jq>0){jq-=dt;if(pl.on||pl.coy>0){pl.vy=-780;pl.on=0;pl.coy=0;jq=0;pl.land=0}else if(pl.dj){pl.dj=0;pl.vy=-700;jq=0;pl.spin=.38;pl.glitch=.35;burst(pl.x+pl.w/2,pl.y+pl.h/2,['#6be3ff','#ff5fa2','#b6ff6b','#fff'],18,260);if(Math.random()<.4)say('Глитч!',.9)}}
