@@ -5019,7 +5019,9 @@ function serve(){const c=G.cur,bl=SK.bell;if(!c||c.st!='wait'||c.ph=='greet')ret
   if(o.dr)S.lr[o.dr.k]=(S.lr[o.dr.k]||0)+1;if(o.pl)S.lr[o.pl.k]=(S.lr[o.pl.k]||0)+1;setTimeout(SFX.happy,350)}
  else if(g.part){pay=Math.ceil(price/2);c.mood=1;c.say='Хм… '+g.r[0];setTimeout(SFX.sad,350)}
  else{c.mood=2;c.say=g.r[0]||'Это не то!';setTimeout(SFX.sad,350)}
- {const H=CH[c.ch];if(H&&H.ok){if(g.good)c.say=H.ok;else{c.say=H.bad;pay=Math.ceil(price*H.bp);tip=0;c.mood=pay?1:2;g.part=pay>0}}}
+ {const H=CH[c.ch];if(H&&H.ok){if(g.good)c.say=H.ok;else{// платит за то, что сделано верно (напиток и блюдо проверяем по отдельности)
+  let ok=0;if(c.ch!='salm'&&c.ch!='nik'&&o.dr&&o.pl){const sd=T.dr,sp=T.pl;T.dr=null;if(grade({pl:o.pl}).good)ok+=PRICE[o.pl.k];T.dr=sd;T.pl=null;if(grade({dr:o.dr}).good)ok+=PRICE[o.dr.k];T.pl=sp}
+  pay=Math.max(ok,Math.ceil(price*H.bp));tip=0;c.mood=pay?1:2;c.say=ok?H.ok:H.bad;g.part=pay>0}}}
  G.coins+=pay;G.tips+=tip;S.c+=pay+tip;S.tot+=pay+tip;svS();
  if(pay+tip>0){FT.push({t:'+'+(pay+tip),x:CUSTX+40,y:CUSTY,l:2,c:'#ffe066',coin:1});setTimeout(SFX.coin,550)}
  c.res=g.good||g.part;c.st='react';c.t=0;T.dr=null;T.pl=null;if(sel=='dr'||sel=='pl')sel=null}
