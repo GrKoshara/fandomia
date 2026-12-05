@@ -2705,9 +2705,10 @@ GM.race3d={lim:240,n:3,lives:0,title:'🏎️ Супергонка',rules:'3D-г
   const box=document.createElement('div');box.style.cssText='position:relative;width:min(960px,96vw);height:min(70vh,640px);min-height:380px;margin:0 auto;border:2px solid #34507f;border-radius:14px;overflow:hidden;background:#000';
   const f=document.createElement('iframe');f.style.cssText='width:100%;height:100%;border:0;display:block';f.allow='fullscreen';focusF(f);
   const html=SG.replace('</head>',MPCSS+'</head>');f.srcdoc=html===SG?MPCSS+SG:html;
-  box.appendChild(f);el.innerHTML='';el.append(bar,box);const fs2=mkFS(box);ACT=f;if(touch)fs2.on();
+  box.appendChild(f);
   const TN=['Солнечный круг','Тёмный город','Закатная пустыня','Ночной стадион','Сладкий форсаж'],isHost=room.host==me,hm=()=>room.members[room.host]||{},nextT=()=>Number.isInteger(hm().rt)?hm().rt:-1;
   const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;align-items:center;justify-content:center;margin:0 auto 8px;flex-wrap:wrap;font-size:15px';
+  el.innerHTML='';el.append(bar,box);const fs2=mkFS(box);ACT=f;if(touch)fs2.on();
   let shown='';const draw=()=>{const t=nextT();if(shown===String(t)&&bar.firstChild)return;shown=String(t);bar.innerHTML='<span>🗺 Трасса следующего заезда: <b>'+(t<0?'случайная':TN[t])+'</b></span>'+(isHost?'<button class="btn sm" data-d="-1">◀</button><button class="btn sm" data-d="1">▶</button><button class="btn sm" data-d="0">🎲</button>':'<small style="opacity:.7">(выбирает хозяин комнаты)</small>')};
   bar.onclick=e=>{const b=e.target.closest('button');if(!b||!isHost)return;const d=+b.dataset.d,t=nextT();let n=-1;if(d!=0){let ix=t+1+d;if(ix<0)ix=5;if(ix>5)ix=0;n=ix-1}if(room.members[me])room.members[me].rt=n;try{RX.pub({['members.'+me+'.rt']:n}).catch(()=>{})}catch(er){}shown='';draw()};draw();
   const seen={};let last=null,lp=0,dead=0,done=0;
