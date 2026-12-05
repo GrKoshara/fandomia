@@ -190,6 +190,11 @@ img.pf{width:38px;height:auto}
 #rk li{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border:1px solid #34507f;border-radius:12px;background:#0b1c3f99;text-align:left}
 #rk li.me{border-color:#c9b57a;background:#1a3470aa}
 #rk li b{color:var(--g);font-weight:400;white-space:nowrap}
+#acc #ac-out,#acc #ac-in,#acc #ac-sy{display:none!important}
+.rk-h{font-size:clamp(40px,9vw,72px)!important;letter-spacing:6px;margin:6px 0 4px!important;background:linear-gradient(90deg,#ffd98a,#fff3c4,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 4px 14px #ffb34766)}
+.rk-t{flex-wrap:wrap;justify-content:center;gap:6px;width:min(620px,94vw)}.rk-t .btn{font-size:15px;padding:6px 12px;opacity:.55}.rk-t .btn.on{opacity:1;border-color:#ffd98a}
+#rk li:nth-child(1) b,#rk li:nth-child(2) b,#rk li:nth-child(3) b{font-weight:700}
+#fp-nm{display:inline!important}#fp-ne{background:none;border:0;cursor:pointer;font-size:20px;vertical-align:middle;margin-left:4px;padding:2px}#fp-nf{display:none;gap:6px;justify-content:center;margin:4px 0}#fp-nf.on{display:flex}#fp-nf input{width:170px}
 
 /* === книга для предсказаний === */
 #sc.bgb{width:min(94vw,660px);min-height:0;aspect-ratio:7/5;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:block;position:relative;perspective:1800px}
@@ -223,20 +228,20 @@ img.pf{width:38px;height:auto}
 <div id="bgf"></div><button id="nb">📅 Новинки</button><aside id="nw"><h3>Новинки</h3><div id="nwt"><button data-k="m" class="on">🎬 Фильмы</button><button data-k="t">📺 Сериалы</button></div><div id="nwl"></div><div id="nwd"></div><small id="nws"></small></aside><div id="wnow"><button id="wnb">🔥 Смотрят сейчас</button><div id="wnp"><div id="wnt"><button data-k="m" class="on">🎬 Фильмы</button><button data-k="t">📺 Сериалы</button></div><div id="wnl"></div><small id="wns"></small></div></div>
 <nav id="bar"><button id="pv" title="Предыдущая мелодия">‹</button><span id="tn">Музыка</span><button id="nx" title="Следующая мелодия">›</button><button id="mu" title="Звук вкл/выкл">♪</button><button id="fb" title="Избранное">★</button><button id="am" title="Достижения">🏅</button></nav><div id="vp"><span id="vi">🔊</span><input id="vr" type="range" min="0" max="100" step="1" value="100" aria-label="Громкость музыки"><span id="vv">100%</span></div>
 <main>
-<section id="home" class="pg on"><div id="tvs"></div><h1>Фандомия</h1><p class="sub">твой медиамир</p><a id="web" href="https://grkoshara.github.io/fandomia/" target="_blank" rel="noopener">🌐 Браузерная версия</a><small id="webn">↑ Здесь всё работает корректно</small><button id="accb" data-go="acc">🔑 Войти в аккаунт</button><p class="hint">↓ там кто-то спит</p></section>
+<section id="home" class="pg on"><div id="tvs"></div><h1>Фандомия</h1><p class="sub">твой медиамир</p><a id="web" href="https://grkoshara.github.io/fandomia/" target="_blank" rel="noopener">🌐 Браузерная версия</a><small id="webn">↑ Здесь всё работает корректно</small><button id="accb" data-go="acc">🏆 Рейтинг</button><p class="hint">↓ там кто-то спит</p></section>
 <section id="film" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>Случайный фильм</h2><div class="row"><select id="fmd"></select><select id="fgn"></select><select id="fyr"></select><select id="frt"></select><select id="fag"></select></div><div id="fc" class="card"></div><div class="row"><button class="btn" id="fg">Выбрать другой фильм</button><button class="btn" id="ff">★ В избранное</button></div></section>
 <section id="pred" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>Предсказание дня</h2><div id="sc" class="screen bgb"><div class="bgc"></div><div class="bgp bgl"><div class="bgo"><img alt=""><b>Предсказание дня</b></div></div><div class="bgp bgr"><p id="pt" class="hw">Нажми кнопку — сова перелистнёт страницы и откроет, что приготовил тебе этот день</p></div><i class="bgsp"></i><div class="bgf" style="--i:0"><i></i><i class="b"></i></div><div class="bgf" style="--i:1"><i></i><i class="b"></i></div><div class="bgf" style="--i:2"><i></i><i class="b"><div class="bgo"><img alt=""><b>Предсказание дня</b></div></i></div></div><button class="btn" id="pop">🦉 Получить предсказание от совы</button><p id="prm" class="m"></p><div class="row"><button class="btn" id="pf">★ В избранное</button><button class="btn" id="psh">📤 Поделиться</button></div></section>
 <section id="luck" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>Копилка удачи</h2><p class="m">Собери максимально удачи или наслаждайся той что есть..</p><div id="lv">0</div><div id="fx"></div><button class="btn" id="lb">Копить удачу</button><button class="btn" id="xb" style="display:none">🍀 Обменять 100к удачи на кулон для совы</button><p id="jl"></p><p id="rc"></p><p id="ach"></p></section>
 <section id="char" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>Твой персонаж</h2><div id="cb"></div></section>
 <section id="anime" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>Аниме по тегам</h2><p class="m">Выбери любые теги и типы — или ничего, тогда выпадет случайное</p><div id="agt"></div><p id="asl" class="m"></p><div class="row"><button class="btn" id="ang">🎌 Подобрать аниме</button><button class="btn" id="anr">Сбросить теги</button></div><div id="anc" class="card" style="display:none"></div><button class="btn" id="anf" style="display:none">★ В избранное</button></section>
-<section id="acc" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>Аккаунт</h2>
+<section id="acc" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2 class="rk-h">РЕЙТИНГ</h2><button class="btn" id="rk-in" style="display:none">🔑 Войди, чтобы попасть в рейтинг</button>
 <div id="ac-out"><div class="row"><button class="btn" id="ac-t1">Вход</button><button class="btn" id="ac-t2">Регистрация</button></div>
 <input id="ac-nm" placeholder="Ник (2–16 символов)" maxlength="16" autocomplete="nickname" style="display:none"><input id="ac-em" type="email" placeholder="Почта" autocomplete="email"><input id="ac-pw" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password">
 <button class="btn" id="ac-go">Войти</button><div class="m" style="margin:2px 0">или</div><button class="btn" id="ac-gg"><b style="color:#8ab4ff">G</b> Войти через Google</button><button class="btn" id="ac-fg" style="font-size:15px;padding:6px 16px">Забыл пароль</button><p class="m">Войди, чтобы сохранить удачу и достижения в облаке и попасть в рейтинг.</p><p id="ac-msg"></p></div>
 <div id="ac-in" style="display:none"><p id="ac-hi" style="font-size:26px;margin:0"></p><p id="ac-stt" class="m"></p>
 <div class="row"><input id="ac-nn" placeholder="Новый ник" maxlength="16" style="width:200px"><button class="btn" id="ac-ns" style="font-size:15px;padding:6px 16px">Сменить ник</button></div><button class="btn" id="ac-lo">Выйти</button></div>
 <p id="ac-sy" class="m"></p>
-<h3>Рейтинг</h3><div class="row"><button class="btn" id="rk1">🧩 Пазлы</button><button class="btn" id="rk2">🍀 Удача</button></div><ul id="rk"></ul></section>
+<div class="row rk-t" id="rkt"></div><p class="m" id="rk-d"></p><ul id="rk"></ul></section>
 <section id="puzzle" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>Пазл дня</h2><p class="m">Каждый день — новый пазл, угадаешь откуда эта сцена?</p><p id="pzp" class="m"></p><button class="btn" id="pfs">⛶ Полный экран</button><div id="pzw"><div class="pzr"><button class="pza l" data-t="pzu">‹</button><div id="pzu" class="pzs"></div><button class="pza r" data-t="pzu">›</button></div><div id="pzt"></div><div class="pzr"><button class="pza l" data-t="pzd">‹</button><div id="pzd" class="pzs"></div><button class="pza r" data-t="pzd">›</button></div></div><div id="pnext" style="display:none"><b>Приходи завтра за новым пазлом</b><span id="pcd"></span></div><div id="pans"><h3>Угадаешь название фильма или сериала?</h3><input id="pin" placeholder="Название сериала или фильма" autocomplete="off"><button class="btn" id="pgo">Ответить</button><p id="pmsg"></p><button class="btn" id="pshr" style="display:none">📤 Поделиться результатом</button></div></section>
 <section id="guess" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>Угадай-ка</h2>
 <div id="guStart" class="gbox"><p class="m">Угадай фильм по кадру. С каждым уровнем — всё сложнее.</p><ul class="grul"><li><b style="color:#3fd47f">Лёгкий</b> — назови фильм или сериал, можно с небольшой опечаткой</li><li><b style="color:#ecd9a6">Средний</b> — точное название, по-русски или по-английски</li><li><b style="color:#ff9f5a">Сложный</b> — точное название + сезон, если это сериал</li><li><b style="color:#ff6b8a">Ультра</b> — название + сезон + персонаж</li></ul><p class="m">У тебя 3 жизни. Порядок слов в ответе не важен.</p><button class="btn" id="guGo">🎬 Начать</button></div>
@@ -1769,7 +1774,7 @@ body{padding-bottom:56px}
 <div id="fp-m"><div class="fpc"><button id="fp-x" aria-label="Закрыть">✕</button>
 <div class="fo-a" id="fp-av" title="Сменить аватарку"></div>
 <small id="fp-ch" style="opacity:.7;cursor:pointer;text-decoration:underline">Сменить аватарку</small>
-<h3 id="fp-nm"></h3><p id="fp-sub" style="margin:0;opacity:.75"></p>
+<h3><span id="fp-nm"></span><button id="fp-ne" title="Сменить ник" style="display:none">✏️</button></h3><div id="fp-nf"><input id="fp-ni" maxlength="16" placeholder="Новый ник"><button class="btn sm" id="fp-ns">OK</button></div><p id="fp-sub" style="margin:0;opacity:.75"></p>
 <div class="fp-g" id="fp-g"></div>
 <div id="fp-bdw"><label>🎂 Дата рождения: <input type="date" id="fp-bd"></label><button class="btn sm" id="fp-bds">Сохранить</button></div>
 <p id="fp-msg" style="margin:6px 0;min-height:1.2em"></p>
@@ -1797,7 +1802,7 @@ const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Da
 const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz\d+$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
 async function push(force){
  if(!user||!ready||!F)return;
- const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,sv:snap(),av:myAv,bd:myBd,t:Date.now()},key=JSON.stringify([p.name,p.pz,p.luck,p.rec,p.ach,p.sv,p.av,p.bd]);
+ const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},key=JSON.stringify([p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.hv,p.sv,p.av,p.bd]);
  if(force!==true&&key==lastSent)return;
  try{await F.setDoc(F.doc(F.db,'players',user.uid),p,{merge:true});lastSent=key;lastAt=Date.now();try{localStorage.setItem('cl_uid',user.uid);localStorage.setItem('cl_t',String(p.t))}catch(e){}sy('✓ Сохранено в облаке');cache={}}catch(e){sy('⚠ Не удалось сохранить: '+em(e),1)}
 }
@@ -1854,7 +1859,7 @@ async function sync(){
 }
 function render(){
  try{setBtn()}catch(e){}
- const o=q('#ac-out'),i=q('#ac-in'),ab=q('#accb');if(ab)ab.textContent=user?'👤 Мой аккаунт':'🔑 Войти в аккаунт';
+ const o=q('#ac-out'),i=q('#ac-in'),ab=q('#accb');if(ab)ab.textContent='🏆 Рейтинг';
  o.style.display=user?'none':'';i.style.display=user?'':'none';
  if(user){const L=loc();q('#ac-hi').textContent='Привет, '+(myName||'игрок')+'!';q('#ac-stt').textContent='🍀 Удача: '+nf(L.luck)+' · 🏆 Рекорд: '+nf(L.rec)+' · 🧩 Пазлов: '+L.pz+' · 🏅 Достижений: '+(L.pz+(ST.A?1:0))}
 }
@@ -1864,15 +1869,17 @@ async function boot(){
  try{await load();F.onAuthStateChanged(F.auth,async u=>{user=u;ready=false;if(u){amClose();sy('Синхронизация…');try{await sync()}catch(e){sy('⚠ '+em(e),1)}}else amOpen();render()})}
  catch(e){booted=0;sy('⚠ Не удалось подключиться к серверу. Проверь интернет.',1)}
 }
+const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['rec','🏆 Рекорд удачи','🏆','Самый большой рекорд удачи'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
+function rkTabs(){const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;b.onclick=()=>rank(k);t.append(b)})}
 async function rank(k){
- rk=k;q('#rk1').style.opacity=k=='pz'?1:.55;q('#rk2').style.opacity=k=='pz'?.55:1;
- const box=q('#rk'),f=k=='pz'?'pz':'luck';box.textContent='Загрузка…';
+ if(!RKS.some(x=>x[0]==k))k='an';rk=k;rkTabs();q('#rkt').querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk==k));const R=RKS.find(x=>x[0]==k);q('#rk-d').textContent=R[3];q('#rk-in').style.display=user?'none':'';
+ const box=q('#rk'),f=k;box.textContent='Загрузка…';
  try{
   await load();let r=cache[f];
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
   box.textContent='';const rows=r.r.filter(x=>x[f]>0);
   if(!rows.length){box.textContent='Пока никого — стань первым!';return}
-  rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=k=='pz'?x.pz+' 🧩':nf(x.luck)+' 🍀';li.append(a,b);box.append(li)})
+  rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' '+R[2];li.append(a,b);box.append(li)})
  }catch(e){box.textContent='Не удалось загрузить рейтинг ('+(e.code||'нет связи')+')'}
 }
 q('#ac-t1').onclick=()=>setMode(1);q('#ac-t2').onclick=()=>setMode(2);
@@ -1894,7 +1901,7 @@ q('#ac-gg').onclick=async()=>{msg('');q('#ac-gg').disabled=true;
 q('#ac-fg').onclick=async()=>{const e=q('#ac-em').value.trim();if(!e)return msg('Введи почту — отправлю ссылку для сброса пароля',1);try{await load();await F.sendPasswordResetEmail(F.auth,e);msg('Письмо отправлено (загляни и в «Спам»)')}catch(er){msg(em(er),1)}};
 q('#ac-lo').onclick=async()=>{try{await push(true)}catch(e){}try{await F.signOut(F.auth)}catch(e){}try{SK.concat(['cl_uid','cl_t','lr']).forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('am_x','1')}catch(e){}location.reload()};
 q('#ac-ns').onclick=async()=>{const n=q('#ac-nn').value.trim();if(n.length<2||n.length>16)return sy('Ник — от 2 до 16 символов',1);myName=n;q('#ac-nn').value='';await push(true);render()};
-q('#rk1').onclick=()=>rank('pz');q('#rk2').onclick=()=>rank('rec');
+q('#rk-in').onclick=()=>{try{sessionStorage.removeItem('am_x')}catch(e){}amOpen()};
 window.accOpen=()=>{boot();render();rank(rk)};
 setMode(1);
 // ===== профиль, аватарки, «кто в сети» =====
@@ -1911,7 +1918,7 @@ function fpRender(){
  avEl(myAv,myName||'?',q('#fp-av'));
  q('#fp-nm').textContent=(isBd(myBd)?'🎂 ':'')+(user?(myName||'Игрок'):'Гость');q('#fp-bd').value=myBd||'';
  q('#fp-sub').textContent=user?'Вся статистика сохраняется в аккаунте':'Войди, чтобы сохранить статистику и поставить аватарку';
- q('#fp-in').style.display=user?'none':'';
+ q('#fp-in').style.display=user?'none':'';q('#fp-ne').style.display=user?'':'none';if(!user)q('#fp-nf').classList.remove('on');
  const L=loc(),pzTotal=(typeof PZ!='undefined')?PZ.length:0,gb=+lsg('gu_best')||0;
  const rows=[
   ['w',STT.tests||0,'🧪 Тестов пройдено всего'],
@@ -1934,7 +1941,10 @@ function fpRender(){
 }
 q('#fp-bds').onclick=async()=>{const v=q('#fp-bd').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||new Date(v)>new Date()||+v.slice(0,4)<1900)return fpMsg('Выбери настоящую дату рождения',1);myBd=v;try{localStorage.setItem('bd',v)}catch(e){}try{if(user&&ready)await push(true)}catch(e){}fpRender();try{window.fdBdChanged&&window.fdBdChanged()}catch(e){}fpMsg(user?'Дата рождения сохранена ✓':'Сохранено на этом устройстве. Войди в аккаунт, чтобы видели другие')};
 window.fdBd={get:()=>myBd,is:isBd,today:()=>isBd(myBd)};window.fdMe=()=>({uid:user&&user.uid,name:myName,av:myAv,bd:myBd});
-function fpOpen(){fpMsg('');fpRender();q('#fp-m').classList.add('on')}
+q('#fp-ne').onclick=()=>{const f=q('#fp-nf');f.classList.toggle('on');if(f.classList.contains('on')){const i=q('#fp-ni');i.value=myName||'';i.focus();i.select()}};
+const fpNs=async()=>{const n=q('#fp-ni').value.trim();if(n.length<2||n.length>16)return fpMsg('Ник — от 2 до 16 символов',1);if(!user)return;myName=n;q('#fp-nf').classList.remove('on');try{await push(true)}catch(e){}try{render()}catch(e){}fpRender();fpMsg('Ник изменён ✓')};
+q('#fp-ns').onclick=fpNs;q('#fp-ni').onkeydown=e=>{if(e.key=='Enter')fpNs();if(e.key=='Escape')q('#fp-nf').classList.remove('on')};
+function fpOpen(){fpMsg('');q('#fp-nf').classList.remove('on');fpRender();q('#fp-m').classList.add('on')}
 function fpClose(){q('#fp-m').classList.remove('on')}
 q('#fp-b').onclick=fpOpen;q('#fp-x').onclick=fpClose;q('#fp-m').addEventListener('mousedown',e=>{if(e.target===q('#fp-m'))fpClose()});
 q('#fp-in').onclick=()=>{fpClose();try{sessionStorage.removeItem('am_x')}catch(e){}amOpen()};
@@ -4627,7 +4637,7 @@ function vnp(){S=ldS();if(V||!(S.u>Date.now()))return;const sp=mkSprite();if(!sp
  const up=()=>{const d=st.drag;if(!d)return;st.drag=null;el.classList.remove('dr');if(!d.mv){sayB(LINES[Math.random()*LINES.length|0],3);}st.fall=1;st.vy=0;if(d.mv)bb.classList.remove('on')};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  /* спокойные действия */
- const ACTS={stretch:{d:2.8,s:['Потянусь-ка… М-м-м!','Ох, затекла вся…','Тянемся-тянемся!']},yawn:{d:2.4,s:['А-а-ах… 🥱','Что-то спать хочется… 🥱','Зева-а-аю… 🥱']},lie:{d:7,s:['Полежу немножко… 💤','Тут так удобно… Z-z-z','Отдохну чуток… 💤']}};
+ const ACTS={stretch:{d:2.8,s:['Потянусь-ка… М-м-м!','Ох, затекла вся…','Тянемся-тянемся!']},yawn:{d:2.4,s:['А-а-ах… 🥱','Что-то спать хочется… 🥱','🥱']},lie:{d:7,s:['Полежу немножко… 💤','Тут так удобно… Z-z-z','Отдохну чуток… 💤']}};
  const startAct=k=>{st.act={k,t:0,d:ACTS[k].d};const a=ACTS[k].s;sayB(a[Math.random()*a.length|0],k=='lie'?4:2.6)};
  let lt=0;const tick=ts=>{if(!V)return;requestAnimationFrame(tick);const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;st.t+=dt;
   if(Date.now()>ldS().u){sayB('Пока-пока! Пригласи меня ещё!',3);V=null;setTimeout(()=>{el.style.transition='opacity 1s';el.style.opacity=0;setTimeout(()=>el.remove(),1000)},2500);return}
