@@ -4400,7 +4400,7 @@ async function show(){P.querySelectorAll('[data-t]').forEach(b=>b.classList.togg
  if(tab=='test'){const fx=['popcorn','ticket','film','cola','candy','clap','choc','glasses'];
   c.innerHTML='<h4>🦉 Сова и квесты</h4><div class="adg"><button data-a="nyDone">Пройти квест «31 сова»</button><button data-a="nyReset">Сбросить квест сов</button><button data-a="wrAll">Выдать всю одежду</button><button data-a="wrReset">Сбросить гардероб</button><button data-a="feath">Сбросить лимит чистки</button><button data-a="claw">Сбросить попытку хваталки</button></div>'
   +'<h4>🏅 Прогресс</h4><div class="adg"><button data-a="luck">Удача = 100 000</button><button data-a="luck0">Удача = 0</button><button data-a="achAll">Открыть все достижения</button></div>'
-  +'<h4>🎮 Игры</h4><div class="adg"><button data-a="cafeInf">☕ Кафе: бесконечные монеты вкл/выкл</button><button data-a="vrEnd">🍭 Пройти «Сладкий забег» до конца</button></div>'
+  +'<h4>🎮 Игры</h4><div class="adg"><button data-a="cafeInf">☕ Кафе: бесконечные монеты вкл/выкл</button><button data-a="cafeDay">☕ Кафе: запустить день…</button><button data-a="cafeDay0">☕ Кафе: вернуть настоящий день</button><button data-a="vrEnd">🍭 Пройти «Сладкий забег» до конца</button></div>'
   +'<h4>✨ Эффекты хваталки (2 мин)</h4><div class="adg">'+fx.map(k=>'<button data-a="fx" data-k="'+k+'">'+k+'</button>').join('')+'</div>'
   +'<h4>⚙</h4><div class="adg"><button data-a="reload">Сохранить и перезагрузить</button><button class="del" data-a="undo">↩ Вернуть всё как было</button></div><p class="m">«Вернуть всё как было» откатывает твой прогресс (сова, квест, гардероб, удача, достижения, хваталка) к состоянию до первого нажатия тестовых кнопок и снимает примерку. Данные других игроков и базу не трогает.</p>';return}
  if(tab=='owl'){c.innerHTML='<h4>🧪 Примерка на своей сове (только у тебя, не сохраняется)</h4><div class="adg">'+Object.keys(WN).map(k=>'<button data-a="try" data-k="'+k+'">'+WN[k]+'</button>').join('')+'<button data-a="tryOff">Снять всё</button></div><div class="adg"><button data-a="skT" data-k="black">🖤 Примерить чёрный скин</button><button data-a="skT" data-k="">🦉 Обычная сова</button><button data-a="skT" data-k="-">Вернуть как сохранено</button></div><p class="m">Сова — внизу главной страницы. Закрой панель, чтобы посмотреть.</p>'
@@ -4418,7 +4418,8 @@ async function act(a,d){
  try{switch(a){
   case'undo':{let sn=null;try{sn=JSON.parse(localStorage.getItem(SNK)||'null')}catch(e){}if(window.nyTryOff)window.nyTryOff();if(window.skTest)window.skTest(null);if(!sn)return st('Тестовых изменений нет — примерка снята');if(!confirm('Вернуть твой прогресс к состоянию до тестов? Страница перезагрузится.'))return;Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,sn);svx();try{localStorage.removeItem(SNK)}catch(e){}st('Возвращаю…');setTimeout(()=>location.reload(),500);return}
   case'cafeInf':{if(!window.cafeInf)return st('Кафе не загружено',1);const on=window.cafeInf(!window.cafeInf());return st(on?'Кафе: монеты бесконечные':'Кафе: монеты как были')}
-   case'vrEnd':{const g=document.querySelector('[data-go="vrun"]');if(g)g.click();P.classList.add('min');setTimeout(()=>{if(window.vrunEnd)window.vrunEnd();else st('Забег не загружен',1)},600);return st('Забег: перенос к финишу')}
+   case'cafeDay':case'cafeDay0':{if(!window.cafeDay)return st('Кафе не загружено',1);let n=0;if(a=='cafeDay'){n=parseInt(prompt('Какой день кафе запустить?','1'),10);if(!(n>0))return}{const g=document.createElement('i');g.dataset.go='cafe';document.body.append(g);g.click();g.remove()}P.classList.add('min');const r=window.cafeDay(n);return st(n?'Кафе: день '+r:'Кафе: настоящий день '+r)}
+   case'vrEnd':{{const g=document.createElement('i');g.dataset.go='vrun';document.body.append(g);g.click();g.remove()}P.classList.add('min');setTimeout(()=>{if(window.vrunEnd)window.vrunEnd();else st('Забег не загружен',1)},600);return st('Забег: перенос к финишу')}
    case'nyDone':ST.NY={q:1,f:[...Array(31).keys()],d:1};svx();return st('Квест пройден: шапочка и снег включены');
   case'nyReset':delete ST.NY;svx();document.querySelectorAll('#ny-w-hat').forEach(e=>e.remove());document.documentElement.classList.remove('ny-snow');return st('Квест сов сброшен');
   case'wrAll':ST.WR=ST.WR||{o:{},w:{}};ST.WR.o={cup:1,bow:1,col:1};ST.WR.w=ST.WR.w||{};svx();return st('Вся одежда выдана — надень её в гардеробе');
@@ -4981,8 +4982,7 @@ function act(k){const s=SK[k],cx=s?s.x+s.w/2:480,cy=s?s.y+10:380,bad=t=>{toast(t
  case 'loaf':if(B.it)return bad('Доска занята');B={it:'loaf',ch:0};SFX.put();break;
  case 'sausage':if(!T.pl)return bad('Сначала кусочек хлеба на тарелку');if(!open())return bad('Бутерброд уже накрыт');if(T.pl.saus)return bad('Колбаса уже есть');T.pl.saus=1;SFX.put();break;
  case 'eggs':if(P.egg)return bad('Сковорода занята');P.egg={t:0};an.crack=1;SFX.crack();break;
- case 'pan':{if(!P.egg||an.crack>0){sel=null;return bad(P.egg?'Секунду…':'Сковорода пуста — возьми яйцо')}const e=eggSt();if(e=='raw'){sel='pan';return bad('Ещё сырое! Подожди')}if(e=='burnt'){sel='pan';toast('Сгорело! Теперь нажми на мусорку','#ffd0d0',cx,cy);SFX.bad();return}
-  if(!T.pl){sel='pan';return bad('Нет хлеба на тарелке')}if(!open())return bad('Бутерброд уже накрыт');if(T.pl.egg)return bad('Яйцо уже есть');T.pl.egg='ok';P.egg=null;if(sel=='pan')sel=null;SFX.put();break}
+ case 'pan':{if(!P.egg||an.crack>0){sel=null;return bad(P.egg?'Секунду…':'Сковорода пуста — возьми яйцо')}const e=eggSt();if(e=='raw'){sel='pan';return bad('Ещё сырое! Подожди')}if(!T.pl){sel='pan';return bad('Нет хлеба на тарелке')}if(!open())return bad('Бутерброд уже накрыт');if(T.pl.egg)return bad('Яйцо уже есть');T.pl.egg=e=='burnt'?'burnt':'ok';P.egg=null;if(sel=='pan')sel=null;SFX.put();break}
  case 'tomato':case 'cucumber':case 'cheese':if(B.it)return bad('Доска занята');B={it:{tomato:'tom',cucumber:'cuc',cheese:'chs'}[k],ch:0};SFX.put();break;
  case 'board':{if(!B.it){sel=null;return bad('Положи на доску хлеб или овощ')}if(B.ch<chopN()){B.ch++;an.chop=.18;SFX.chop();if(B.ch>=chopN())toast(B.it=='loaf'?'Кусочек готов!':'Нарезано!','#d6ffd0',cx,cy);break}
   if(B.it=='loaf'){if(!T.pl){T.pl=newPl()}else if(T.pl.n>=2)return bad('Бутерброд уже накрыт');else{T.pl.n=2;toast('Накрыто!','#d6ffd0',551,300)}}
@@ -5001,6 +5001,7 @@ function grade(o){const r=[];let good=true,part=false;
  else if(T.dr){good=false;r.push('Напиток я не заказывал')}
  if(o.pl){const p=T.pl,w=o.pl;if(!p){good=false;part=false;r.push('А бутерброд?')}else{part=part||!o.dr;let pp=true;
   if(p.n<2){pp=false;r.push('А где второй кусочек хлеба?')}
+  if(p.egg=='burnt'){pp=false;r.push('Яйцо сгорело!')}
   [['egg','яйцо'],['chs','сыр'],['tom','помидор'],['cuc','огурец'],['saus','колбаса']].forEach(([k,n])=>{if(!!p[k]!=!!w[k]){pp=false;r.push(w[k]?'Где '+n+'?':(n=='колбаса'?'Колбаса':n[0].toUpperCase()+n.slice(1))+' лишн'+(n=='колбаса'?'яя':'ий')+'!')}});
   if(!pp){good=false}}}
  else if(T.pl){good=false;r.push('Бутерброд я не заказывал')}
@@ -5249,6 +5250,7 @@ function draw(){x.imageSmoothingEnabled=false;drawHall();drawCust();drawTable();
 
 /* ---------- цикл ---------- */
 /* админка: бесконечные монеты (настоящие хранятся в S.cr) */
+window.cafeDay=n=>{if(!n){if(S.dr){S.d=S.dr;delete S.dr}}else{if(!S.dr)S.dr=S.d;S.d=n}svS();try{if(!G||G.ph!='play')startScreen()}catch(e){}return S.d};
 window.cafeInf=on=>{if(on==null)return!!S.inf;if(on&&!S.inf){S.cr=S.c;S.inf=1;S.c=999999}else if(!on&&S.inf){S.inf=0;S.c=S.cr||0;delete S.cr}svS();return!!S.inf};
 function upd(dt){clock+=dt;if(S.inf&&S.c<999999)S.c=999999;for(const k in an)an[k]=Math.max(0,an[k]-dt);FT.forEach(t=>{t.l-=dt;t.y-=dt*24});FT=FT.filter(t=>t.l>0);
  if(!G||G.ph!='play')return;
