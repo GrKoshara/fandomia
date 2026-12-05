@@ -3885,7 +3885,7 @@ html.ny-snow:not([data-fx]) #bgf i{background:#fff;box-shadow:0 0 6px 1px #fffff
 #ny-wr{position:absolute;left:-6px;top:30%;z-index:9;width:46px;height:46px;border-radius:50%;padding:8px;background:#0a1a3ccc;border:1px solid #5b8bff88;cursor:pointer;box-shadow:0 0 10px 2px #3a7bff55;transition:.2s}#ny-wr:hover{box-shadow:0 0 16px 4px #3a7bff99;transform:scale(1.06)}#ny-wr img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px #6aa2ff)}
 .ny-wl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ny-wi{display:flex;flex-direction:column;align-items:center;gap:4px;width:140px;padding:10px;border-radius:14px;background:#0b1c3f;border:2px solid #34507f;color:#e8f0ff;cursor:pointer;font:600 15px 'PT Sans',sans-serif}.ny-wi img{width:90px;height:90px;object-fit:contain;flex:none;opacity:.45;transition:.2s}.ny-wi{height:170px;justify-content:flex-start;text-align:center}.ny-wi.on{border-color:#ffd98a;box-shadow:0 0 12px #ffd98a55}.ny-wi.on img{opacity:1}.ny-wi small{color:#9bb8ff;font-weight:400}
 
-.ny-wear{position:absolute;pointer-events:none;z-index:8;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}#ob,#ob *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#ob img{-webkit-user-drag:none}#ob input,#ob textarea{user-select:text;-webkit-user-select:text}.ny-wear img{width:100%;display:block;filter:drop-shadow(0 3px 3px #0008)}#ny-w-hat img{filter:drop-shadow(0 3px 3px #0008)}#ny-w-hat{transform:rotate(16deg)}
+.ny-wear{position:absolute;pointer-events:none;z-index:8;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}#ob{margin-top:48px}#ob,#ob *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#ob img{-webkit-user-drag:none}#ob input,#ob textarea{user-select:text;-webkit-user-select:text}.ny-wear img{width:100%;display:block;filter:drop-shadow(0 3px 3px #0008)}#ny-w-hat img{filter:drop-shadow(0 3px 3px #0008)}#ny-w-hat{transform:rotate(16deg)}
 #ny-w-bow{width:20%;left:38%;top:43%;transform:rotate(-4deg)}#ny-w-col{width:8%;left:41%;top:43%}#ny-w-cup{width:20%;left:72%;top:66%;z-index:7}
 #ny-w-cup i{position:absolute;bottom:88%;width:16%;height:60%;border-radius:50%;background:radial-gradient(ellipse at center,#ffffffcc,#ffffff00 70%);filter:blur(3px);opacity:0;animation:nyst 3s ease-in infinite}#ny-w-cup i:nth-of-type(1){left:28%}#ny-w-cup i:nth-of-type(2){left:44%;animation-delay:1s}#ny-w-cup i:nth-of-type(3){left:58%;animation-delay:2s}
 @keyframes nyst{0%{transform:translateY(20%) scaleX(.7);opacity:0}20%{opacity:.85}100%{transform:translateY(-90%) translateX(6px) scaleX(1.4);opacity:0}}
@@ -4595,26 +4595,53 @@ upInfo();requestAnimationFrame(loop);
 /* ---------- Ванилопа в гостях ---------- */
 let V=null;const inGame=()=>sec.classList.contains('on')&&(st==='play'||st==='win'||st==='die');
 function vnp(){S=ldS();if(V||!(S.u>Date.now()))return;const sp=mkSprite();if(!sp)return;const ft=document.querySelector('footer');if(!ft)return;
- const el=document.createElement('div');el.id='vnp';el.innerHTML='<div id="vnpb"></div><canvas></canvas>';const c=el.querySelector('canvas'),bb=el.querySelector('#vnpb');c.width=sp.w;c.height=sp.h;c.getContext('2d').drawImage(sp.c,0,0);el.style.width=Math.round(sp.w*2.6)+'px';
- ft.append(el);const st={x:ft.clientWidth*.5-260,dir:1,pause:2,free:0,drag:null,fall:0,vy:0,top:0,talk:R(6,12),btT:0,land:0,t:0};
+ const PAD=2,SC=2.6,el=document.createElement('div');el.id='vnp';el.innerHTML='<div id="vnpb"></div><canvas></canvas>';const c=el.querySelector('canvas'),bb=el.querySelector('#vnpb'),cx=c.getContext('2d');c.width=sp.w+PAD*2;c.height=sp.h+1;el.style.width=Math.round(c.width*SC)+'px';
+ /* кадры: f=-1 стоит, 0..3 шаги (ноги вперёд-назад, как в игре) */
+ let lastF=null;const paint=f=>{if(f===lastF)return;lastF=f;cx.clearRect(0,0,c.width,c.height);const im=sp.c,W0=sp.w,H0=sp.h;if(f<0){cx.drawImage(im,PAD,1);return}
+  const L=Math.max(2,Math.round(H0*.2)),top=H0-L,hw=Math.floor(W0/2),k=[2,0,-2,0][f];cx.drawImage(im,0,0,W0,top,PAD,1,W0,top);cx.drawImage(im,0,top,hw,L,PAD+k,1+top-(f==0?1:0),hw,L);cx.drawImage(im,hw,top,W0-hw,L,PAD+hw-k,1+top-(f==2?1:0),W0-hw,L)};
+ paint(-1);
+ ft.append(el);const st={x:ft.clientWidth*.5-260,dir:1,pause:2,free:0,drag:null,fall:0,vy:0,top:0,talk:R(6,12),btT:0,land:0,t:0,act:null,hang:null,actCd:R(8,15),hangCd:R(10,20)};
  const LINES=['Привет! Я пришла в гости!','Тут так красиво!','Совушка, давай дружить!','Я самая быстрая гонщица!','Конфетки есть?','Эй, а что тут нового?','Хи-хи, я глючу!','Мне нравится этот сайт!','Пойду прогуляюсь…','Ты лучше всех!'];
  const sayB=(s,d)=>{bb.textContent=s;bb.classList.add('on');st.btT=d||3};
  V={el,st};sayB('Привет! Я пришла в гости!',3.5);
+ /* курсор: за него она иногда цепляется */
+ const M={x:-999,y:-999,t:0,vx:0};addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const n=performance.now();M.vx=(e.clientX-M.x)/Math.max(1,n-M.t)*1000;M.x=e.clientX;M.y=e.clientY;M.t=n},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{M.t=0});
+ const goFree=()=>{if(st.free)return;const r=el.getBoundingClientRect();st.free=1;el.classList.add('fx');document.body.append(el);st.x=r.left;st.top=r.top};
  const place=()=>{if(st.free){el.style.left=st.x+'px';el.style.top=st.top+'px'}else{const ob=document.getElementById('ow')||document.getElementById('ob'),fr=ft.getBoundingClientRect(),orc=ob?ob.getBoundingClientRect():null;const top=orc?orc.bottom-fr.top-el.offsetHeight+6:ft.clientHeight-el.offsetHeight-8;el.style.left=st.x+'px';el.style.top=top+'px';el.style.bottom=''}};
- el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();st.drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,mv:0};if(!st.free){st.free=1;el.classList.add('fx');document.body.append(el)}st.x=r.left;st.top=r.top;el.classList.add('dr');st.fall=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ const letGo=s=>{st.hang=null;st.fall=1;st.vy=0;st.hangCd=R(25,50);if(s)sayB(s,2.5)};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();st.act=null;st.hang=null;st.drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,mv:0};goFree();st.x=r.left;st.top=r.top;el.classList.add('dr');st.fall=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
  el.addEventListener('pointermove',e=>{const d=st.drag;if(!d)return;if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>5&&!d.mv){d.mv=1;sayB(['Ха-ха-ха! Щекотно!','Хи-хи-хи! Я лечу!','Ха-ха! Отпусти! Нет, не отпускай!'][Math.random()*3|0],99)}st.x=e.clientX-d.dx;st.top=e.clientY-d.dy;place()});
  const up=()=>{const d=st.drag;if(!d)return;st.drag=null;el.classList.remove('dr');if(!d.mv){sayB(LINES[Math.random()*LINES.length|0],3);}st.fall=1;st.vy=0;if(d.mv)bb.classList.remove('on')};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ /* спокойные действия */
+ const ACTS={stretch:{d:2.8,s:['Потянусь-ка… М-м-м!','Ох, затекла вся…','Тянемся-тянемся!']},yawn:{d:2.4,s:['А-а-ах… 🥱','Что-то спать хочется… 🥱','Зева-а-аю… 🥱']},lie:{d:7,s:['Полежу немножко… 💤','Тут так удобно… Z-z-z','Отдохну чуток… 💤']}};
+ const startAct=k=>{st.act={k,t:0,d:ACTS[k].d};const a=ACTS[k].s;sayB(a[Math.random()*a.length|0],k=='lie'?4:2.6)};
  let lt=0;const tick=ts=>{if(!V)return;requestAnimationFrame(tick);const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;st.t+=dt;
   if(Date.now()>ldS().u){sayB('Пока-пока! Пригласи меня ещё!',3);V=null;setTimeout(()=>{el.style.transition='opacity 1s';el.style.opacity=0;setTimeout(()=>el.remove(),1000)},2500);return}
-  const ig=inGame();if(ig!==!!st.away){st.away=ig;el.style.visibility=ig?'hidden':'';if(!ig)sayB(['Вот это был забег!','Уф, набегалась!','Я вернулась!'][Math.random()*3|0],3)}if(ig)return;const cw=st.free?innerWidth:(el.parentNode.clientWidth||innerWidth),ew=el.offsetWidth,eh=el.offsetHeight;let sx=1,sy=1,rot=0,bob=0;
-  if(st.drag){rot=Math.sin(st.t*22)*.18;sx=1.05;sy=.95}
-  else if(st.fall){st.vy+=2200*dt;st.top+=st.vy*dt;rot=Math.sin(st.t*10)*.12;sx=.9;sy=1.1;const fl=innerHeight-eh-4;if(st.top>=fl){st.top=fl;st.fall=0;st.land=.25;if(st.vy>500)sayB(['Ай! Я в порядке!','Уф! Мягкая посадка!','Бум! Ещё раз!'][Math.random()*3|0],2.5);st.vy=0}}
-  else{if(st.land>0){st.land-=dt;sx=1.2;sy=.8}else if(st.pause>0){st.pause-=dt;bob=Math.sin(st.t*3)*1.5}else{st.x+=st.dir*38*dt;bob=-Math.abs(Math.sin(st.t*9))*4;rot=Math.sin(st.t*9)*.05;let lo=6,hi=cw-ew-6;if(!st.free){const ob=document.getElementById('ow'),fr=ft.getBoundingClientRect();if(ob){const r=ob.getBoundingClientRect();lo=Math.max(6,r.left-fr.left-320);hi=Math.min(cw-ew-6,r.right-fr.left+240)}}if(st.x<lo){st.x=lo;st.dir=1;st.pause=R(1,3)}if(st.x>hi){st.x=hi;st.dir=-1;st.pause=R(1,3)}if(Math.random()<dt*.15){st.pause=R(1.5,4);if(Math.random()<.5)st.dir*=-1}}
-   if(st.free){st.top=innerHeight-eh-4}}
-  st.talk-=dt;if(st.talk<=0&&!st.drag){st.talk=R(22,45);sayB(LINES[Math.random()*LINES.length|0],3.5)}
+  const ig=inGame();if(ig!==!!st.away){st.away=ig;el.style.visibility=ig?'hidden':'';if(!ig)sayB(['Вот это был забег!','Уф, набегалась!','Я вернулась!'][Math.random()*3|0],3)}if(ig)return;
+  const cw=st.free?innerWidth:(el.parentNode.clientWidth||innerWidth),ew=el.offsetWidth,eh=el.offsetHeight;let sx=1,sy=1,rot=0,bob=0,tx=0,ty=0,f=-1,flip=st.dir<0;
+  st.hangCd-=dt;st.actCd-=dt;
+  if(st.drag){rot=Math.sin(st.t*22)*.18;sx=1.05;sy=.95;f=Math.floor(st.t*14)%4;flip=0}
+  else if(st.hang){const H=st.hang;H.t+=dt;const gx=M.x-ew/2,gy=M.y-6;st.x+=(gx-st.x)*Math.min(1,dt*10);st.top+=(gy-st.top)*Math.min(1,dt*10);H.sw+=((-(gx-st.x)*.004)-H.sw)*Math.min(1,dt*6);rot=Math.max(-.6,Math.min(.6,H.sw))+Math.sin(st.t*3)*.06;f=Math.floor(st.t*5)%4;flip=0;
+   if(!M.t||performance.now()-M.t>9000&&H.t>H.d*.6)letGo('Ой! Сорвалась!');else if(H.t>H.d)letGo(['Уф, руки устали!','Всё, отпускаю!','Хи-хи, было весело!'][Math.random()*3|0]);else if(Math.abs(M.vx)>4500&&H.t>.8)letGo('Ай! Слишком быстро!')}
+  else if(st.fall){st.vy+=2200*dt;st.top+=st.vy*dt;rot=Math.sin(st.t*10)*.12;sx=.9;sy=1.1;f=Math.floor(st.t*16)%4;const fl=innerHeight-eh-4;if(st.top>=fl){st.top=fl;st.fall=0;st.land=.25;if(st.vy>500)sayB(['Ай! Я в порядке!','Уф! Мягкая посадка!','Бум! Ещё раз!'][Math.random()*3|0],2.5);st.vy=0}}
+  else{
+   /* зацепиться за курсор, если он рядом и двигается */
+   if(!st.act&&st.land<=0&&st.hangCd<=0&&M.t&&performance.now()-M.t<1500){const r=el.getBoundingClientRect(),d=Math.hypot(M.x-(r.left+r.width/2),M.y-r.top);if(d<300&&Math.random()<dt*.5){goFree();st.hang={t:0,d:R(4,8),sw:0};st.act=null;sayB(['Вии-и! Я на курсоре!','Покатай меня!','Цап! Поймала!'][Math.random()*3|0],2.5)}}
+   if(st.hang){}
+   else if(st.land>0){st.land-=dt;sx=1.2;sy=.8}
+   else if(st.act){const A=st.act;A.t+=dt;const p=Math.min(1,A.t/A.d);
+    if(A.k=='stretch'){const q=Math.sin(Math.PI*Math.min(1,p*1.15));sy=1+.13*q;sx=1-.07*q;rot=Math.sin(st.t*30)*.012*q}
+    else if(A.k=='yawn'){const q=Math.sin(Math.PI*p);rot=-.09*q*(flip?-1:1);sy=1+.05*q;sx=1+.03*q;bob=Math.sin(st.t*2)*1}
+    else if(A.k=='lie'){const dw=ew,dh=eh,q=p<.12?p/.12:p>.88?(1-p)/.12:1,e2=q*q*(3-2*q);rot=-Math.PI/2*e2;tx=dh/2*e2;ty=-(dw/2)*e2;bob=e2>.99?Math.sin(st.t*1.6)*1.2:0;if(e2>.99&&Math.random()<dt*.3)sayB('Z-z-z… 💤',1.5)}
+    if(A.t>=A.d){st.act=null;st.actCd=R(12,25);st.pause=R(.5,1.5);if(A.k=='lie')sayB(['Всё, отдохнула!','Ну что, пойдём дальше?'][Math.random()*2|0],2.2)}}
+   else if(st.pause>0){st.pause-=dt;bob=Math.sin(st.t*3)*1.5;if(st.actCd<=0&&Math.random()<dt*.6){const ks=Object.keys(ACTS);startAct(ks[Math.random()*ks.length|0])}}
+   else{st.x+=st.dir*38*dt;f=Math.floor(st.t*8)%4;bob=f%2?-1.5:0;let lo=6,hi=cw-ew-6;if(!st.free){const ob=document.getElementById('ow'),fr=ft.getBoundingClientRect();if(ob){const r=ob.getBoundingClientRect();lo=Math.max(6,r.left-fr.left-320);hi=Math.min(cw-ew-6,r.right-fr.left+240)}}if(st.x<lo){st.x=lo;st.dir=1;st.pause=R(1,3)}if(st.x>hi){st.x=hi;st.dir=-1;st.pause=R(1,3)}if(Math.random()<dt*.15){st.pause=R(1.5,4);if(Math.random()<.5)st.dir*=-1}}
+   if(st.free&&!st.hang){st.top=innerHeight-eh-4}}
+  st.talk-=dt;if(st.talk<=0&&!st.drag&&!st.act&&!st.hang){st.talk=R(22,45);sayB(LINES[Math.random()*LINES.length|0],3.5)}
   if(st.btT<90){st.btT-=dt;if(st.btT<=0)bb.classList.remove('on')}
-  place();c.style.transform=`translateY(${bob}px) rotate(${rot}rad) scale(${sx*(st.dir<0&&!st.drag?-1:1)},${sy})`};
+  paint(f);place();c.style.transform=`translate(${tx}px,${ty+bob}px) rotate(${rot}rad) scale(${sx*(flip?-1:1)},${sy})`};
  requestAnimationFrame(tick)}
 window.vnpRefresh=vnp;
 setTimeout(vnp,1500);setInterval(vnp,60000);
