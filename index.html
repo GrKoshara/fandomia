@@ -3948,7 +3948,7 @@ const L=()=>LY[cur],sz=()=>brush(tool)[0],op=()=>brush(tool)[1]/100;
 async function openEd(a){if(!a)return;A=a;ed=1;ov.classList.add('on');document.body.classList.add('clr-on');document.body.style.overflow='hidden';Q('.ce-t',ov).textContent=a.n;Q('.ce-ref img',ov).src=a.r;Q('.ce-ref',ov).classList.remove('on','big');
  buf=mk(a.w,a.h);bx=buf.getContext('2d');tmp=mk(a.w,a.h);tx=tmp.getContext('2d',{willReadFrequently:true});undo=[];redo=[];lineV=true;sel=null;selInv=null;lasso=null;Q('.ce-sel',ov).classList.remove('on');
  line=await loadImg(a.l);LY=await loadLayers(a);cur=LY.length-1;hidN=null;
- setMeta(a.id,{st:1});resize();fit();setTool(tool=='pick'||tool=='hand'?'pen':tool);palDraw();recDraw();setColor(color,1);lyDraw();numState();req()}
+ setMeta(a.id,{st:1});resize();fit();setTool(tool=='pick'||tool=='hand'?'pen':tool);palDraw();shadesInit(a);recDraw();setColor(color,1);lyDraw();numState();req()}
 async function closeEd(){if(!ed)return;fsExit();await saveNow();ov.classList.remove('on');document.body.classList.remove('clr-on','clr-chat');chTab.innerHTML='◀ 💬';document.body.style.overflow='';Q('.ce-bs',ov).classList.remove('on');ed=null;cloudPush(A.id);draw()}
 function resize(){const r=stage.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d|0);cv.height=Math.max(1,r.height*d|0);cv.style.width=r.width+'px';cv.style.height=r.height+'px';req()}
 addEventListener('resize',()=>{if(ed)resize()});
@@ -3986,6 +3986,18 @@ function nbMap(){if(!A||!A.r||!A.p)return null;if(NBC.has(A.id))return NBC.get(A
   const od=g.createImageData(w,h),q=od.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,v=lab[i];if((x<w-1&&lab[i+1]!=v)||(y<h-1&&lab[i+w]!=v)){q[i*4]=60;q[i*4+1]=72;q[i*4+2]=130;q[i*4+3]=190}}
   g.putImageData(od,0,0);const big=mk(W,H),bg=big.getContext('2d');bg.imageSmoothingEnabled=true;bg.drawImage(c,0,0,W,H);NBC.set(id,big);req()}catch(e){}};im.src=A.r;return null}/* какие номерки уже закрашены */
 function numState(){return;hidT=setTimeout(()=>{tx.globalCompositeOperation='copy';tx.globalAlpha=1;tx.clearRect(0,0,A.w,A.h);tx.globalCompositeOperation='source-over';LY.forEach(l=>{if(l.v){tx.globalAlpha=l.o;tx.drawImage(l.c,0,0)}});tx.globalAlpha=1;const d=tx.getImageData(0,0,A.w,A.h).data,n=A.nm,h=[];for(let i=0;i<n.length;i+=4)h.push(d[(n[i+1]*A.w+n[i])*4+3]>190);hidN=h;req()},250)}
+/* все оттенки рисунка (цвета + тени) — добавляются в палитру один раз */
+const shHex=c=>'#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const shD=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
+async function shadesInit(a){const k='clr_shx:'+a.id;let ex=LJ(k,null);
+ if(!Array.isArray(ex)){try{const im=await loadImg(a.r),w=140,h=Math.max(1,Math.round(140*a.h/a.w)),c=mk(w,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2]]);
+  const K=40;let C=[];for(let i=0;i<K;i++)C.push(px[Math.floor((i+.5)*px.length/K)].slice());
+  for(let it=0;it<12;it++){const S=C.map(()=>[0,0,0,0]);for(const p of px){let bi=0,bd=1e9;for(let j=0;j<C.length;j++){const e=shD(p,C[j]);if(e<bd){bd=e;bi=j}}const s=S[bi];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++}C=S.filter(s=>s[3]>=4).map(s=>[s[0]/s[3],s[1]/s[3],s[2]/s[3]])}
+  const base=a.p.map(hex2rgb),out=[];for(const c of C){if(base.some(b=>shD(b,c)<220)||out.some(b=>shD(b,c)<220))continue;out.push(c)}
+  const hsl=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dd=mx-mn;let hh=0;if(dd){hh=mx==r?((g-b)/dd)%6:mx==g?(b-r)/dd+2:(r-g)/dd+4;hh=(hh*60+360)%360}return[hh,dd,l]};
+  out.sort((x,y)=>{const A1=hsl(x),B1=hsl(y),ga=A1[1]<.08,gb=B1[1]<.08;if(ga!=gb)return ga?-1:1;const ha=ga?0:Math.floor(A1[0]/30),hb=gb?0:Math.floor(B1[0]/30);return ha-hb||A1[2]-B1[2]});
+  ex=out.map(shHex);SS(k,JSON.stringify(ex))}catch(e){return}}
+ if(!A||A.id!=a.id||LS('clr_shm:'+a.id))return;const p=pal(),pr=p.map(hex2rgb),add=ex.filter(c=>!pr.some(x=>shD(x,hex2rgb(c))<220));SS('clr_shm:'+a.id,'1');if(add.length){SS(palK(),JSON.stringify([...p,...add]));palDraw()}}
 /* ---------- рисование ---------- */
 function pushUndo(l){l=l||L();undo.push({l,d:l.c.getContext('2d').getImageData(0,0,A.w,A.h)});if(undo.length>15)undo.shift();redo=[]}
 function doUndo(){let u;while((u=undo.pop())&&!LY.includes(u.l));if(!u)return;const x=u.l.c.getContext('2d');redo.push({l:u.l,d:x.getImageData(0,0,A.w,A.h)});x.putImageData(u.d,0,0);changed()}
