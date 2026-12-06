@@ -5295,7 +5295,9 @@ function name(o){const a=[];if(o.dr){let s={tea:'чай',coffee:'кофе',latte
  if(o.pl&&o.pl.k=='pizza'){a.push('пиццу «'+PZR[o.pl.r][0]+'»');return a.join(' и ')}
  if(o.pl&&o.pl.k=='cake'){a.push('торт «'+CKR[o.pl.r][0]+'» ('+CKR[o.pl.r][1].map(i=>DCN[i]).join(', ')+')'+(o.pl.bday?' со свечками — у меня день рождения!':''));return a.join(' и ')}
  if(o.pl&&o.pl.k=='panc'){a.push('блинчики с мёдом и '+TOPN[o.pl.top]);return a.join(' и ')}
- if(o.pl){let s=o.pl.k=='sand'?'яйцеброд':'бутерброд с колбасой';if(o.pl.k=='sand'&&!o.pl.cuc)s+=' без огурца';if(o.pl.k=='sand'&&!o.pl.tom)s+=' без помидора';if(o.pl.k=='ssand'&&!o.pl.cuc)s+=' без огурца';a.push(s)}return a.join(' и ')}
+ if(o.pl){const P=o.pl;if(P.bread){a.push('просто хлеб');return a.join(' и ')}
+  let s=P.k=='sand'?(P.egg?'яйцеброд':'бутерброд без яйца'):P.k=='ssand'&&!P.saus?'бутерброд без колбасы':'бутерброд с колбасой';
+  if(P.k=='sand'||P.k=='ssand'){if(!P.cuc)s+=' без огурца';if(P.k=='sand'&&!P.tom)s+=' без помидора';if(!P.chs)s+=' без сыра'}a.push(s)}return a.join(' и ')}
 const PHR=['Мне {x}, пожалуйста!','Можно {x}?','Будьте добры: {x}.','Хочу {x}!','Здравствуйте! {X}, пожалуйста.','Ох, как вкусно пахнет! {X}!'];
 function startDay(){reset();SEATS=seats();const d=S.d,n=Math.min(4+d,12),orders=[];
  for(let i=0;i<n;i++)orders.push(genOrder(d,d==1&&i<3?['dr','dr','pl'][i]:null));
@@ -5506,6 +5508,17 @@ function chatPick(i){const c=G&&G.cur;if(!c||!c.chat)return closeOv();const k=c.
 function friendsScreen(){const ks=Object.keys(S.fr).filter(k=>CH[k]&&S.fr[k]>0).sort((a,b)=>S.fr[b]-S.fr[a]);
  const rows=ks.map(k=>{const l=frL(k),p=S.fr[k],nx=FRP[l+1];return `<div class="cfit">${IMG[k]?`<img src="${IMG[k]}" alt="">`:''}<b>${CH[k].n}</b><small>${FLV[l]} ${hrt(l)}</small><small>${nx?p+' / '+nx:'лучший друг'}</small></div>`}).join('');
  openOv(`<h3>ДРУЗЬЯ</h3><p>Отвечай гостям с интересом — они станут терпеливее и щедрее, а друзья приходят чаще и приносят подарки.</p>${rows?`<div class="cfgrid">${rows}</div>`:'<p>Пока никого. Поговори с гостями у стойки!</p>'}<p><button class="cfb" data-a="back">Назад</button></p>`)}
+/* вегетарианцы (без мяса) и редкие странные заказы */
+const VEG=['c23','c26','c35','c52','c58','c61','c63','c67'];
+function weirdify(o,ch,V){if(V||ch=='quiet'||ch=='lucia')return '';const vg=VEG.includes(ch);
+ if(vg&&!o.pl&&avail('sand')&&Math.random()<.5)Object.assign(o,orderOf('sand'));
+ const P=o.pl;if(!P||(P.k!='sand'&&P.k!='ssand'))return '';
+ if(vg){P.veg=1;if(P.k=='ssand'){P.saus=false;return ' '+rnd(['Я вегетарианец — колбасу не надо!','Мясо — ни за что, я вегетарианка!'])}
+  if(Math.random()<.35){P.egg=false;P.vegan=1;return ' Я веган — без яиц!'}return ' '+rnd(['Я вегетарианец, мяса не надо!','Только без мяса, пожалуйста!','Я за овощи!'])}
+ if(S.d>=3&&Math.random()<.12){
+  if(Math.random()<.4){P.k='sand';P.egg=P.tom=P.cuc=P.chs=P.saus=false;P.bread=1;return ' '+rnd(['Да, просто хлеб. Не спрашивайте.','Без ничего. Я так люблю.','Хлеб — это классика!'])}
+  const f=(P.k=='sand'?['chs','egg','tom','cuc']:['chs','cuc','saus']).filter(x=>P[x]);if(f.length>1){P[rnd(f)]=false;return ' '+rnd(['Именно так, как я сказал!','И никаких возражений.','Такой у меня вкус.'])}}
+ return ''}
 /* блинный день: реплики гостей про блинчики */
 const PVAR={brian:'Блинчики. Если они будут хуже, чем у моей бабули — я напишу отзыв.',lea:'Блинчики, пажалста! Как в Парижь, с мьёдом!',nik:'Блинчики... круглые, как мои мысли. Беру.',lala:'Блинчики. Надеюсь, тесто здесь замешивают с уважением.',salm:'Йоу, бро, блинцы есть? Давай с мёдом, по-братски.'};
 Object.keys(PVAR).forEach(k=>{(VAR[k]=VAR[k]||[]).push({ask:PVAR[k],ord:['panc']})});
@@ -5518,9 +5531,9 @@ function nextCh(){const OLD=['bear','lucia','quiet','brian','lea','nik','lala','
  let fr=all.filter(k=>!G.used.includes(k));if(!fr.length){G.used=[];fr=all}
  const w=k=>OLD.includes(k)?3:PX[k]?3+frL(k)*3+Math.min(frP(k),12):2+frL(k)*3+Math.min(frP(k),12);let t=fr.reduce((a,k)=>a+w(k),0)*Math.random(),pick=fr[0];for(const k of fr){t-=w(k);if(t<=0){pick=k;break}}
  G.used.push(pick);return pick}
-function spawn(){const ch=nextCh();let o=G.orders[G.i++];if(ch=='quiet')o=orderOf('tea');const V=pickV(ch);if(V){o={};V.ord.forEach(k=>Object.assign(o,orderOf(k)))}const L=look(),txt=rnd(PHR).replace('{x}',name(o)).replace('{X}',name(o).replace(/^./,c=>c.toUpperCase()));
+function spawn(){const ch=nextCh();let o=G.orders[G.i++];if(ch=='quiet')o=orderOf('tea');const V=pickV(ch);if(V){o={};V.ord.forEach(k=>Object.assign(o,orderOf(k)))}const WX=weirdify(o,ch,V),L=look(),txt=rnd(PHR).replace('{x}',name(o)).replace('{X}',name(o).replace(/^./,c=>c.toUpperCase()));
  G.cur={o,L,ch,st:'in',t:0,x:DOORX,pat:patience(o),pm:patience(o),mood:1,txt,say:null,sayT:0,wave:-9,w:0,ph:ch=='lucia'?'greet':'go'};
- if(ch=='lucia'){G.cur.say=CH.lucia.greet;G.cur.txt=CH.lucia.wait}G.cur.v=V;if(V)G.cur.txt=V.ask;else if(CH[ch].ask)G.cur.txt=CH[ch].ask;else if(CH[ch].g){const nm=name(o);G.cur.txt=CH[ch].g.replace('{x}',nm).replace('{X}',nm.replace(/^./,c=>c.toUpperCase()))}if(V&&V.two)G.cur.got={};persona(G.cur,ch);
+ if(ch=='lucia'){G.cur.say=CH.lucia.greet;G.cur.txt=CH.lucia.wait}G.cur.v=V;if(V)G.cur.txt=V.ask;else if(CH[ch].ask)G.cur.txt=CH[ch].ask;else if(CH[ch].g){const nm=name(o);G.cur.txt=CH[ch].g.replace('{x}',nm).replace('{X}',nm.replace(/^./,c=>c.toUpperCase()))}if(V&&V.two)G.cur.got={};persona(G.cur,ch);if(WX)G.cur.txt+=WX;
  // Люсия иногда сама знает, чего хочет, и не просит совета
  if(ch=='lucia'&&Math.random()<.5){const c=G.cur,k=rnd(Object.keys(RC).filter(avail));c.o=orderOf(k);c.pat=c.pm=patience(c.o);c.ph='go';c.say=null;c.txt=rnd(['Сегодня я знаю, чего хочу: {x}!','Здравствуйте! Я уже выбрала — {x}. Лисы, наверное, одобрят.','Мне {x}, пожалуйста. Решила не мучить вас советами.']).replace('{x}',name(c.o))}
  SFX.door()}
@@ -5620,9 +5633,9 @@ function grade(o){const r=[];let good=true,part=false;
    rc.forEach(i=>{if(!p.dec.includes(i)){pp=false;r.push('А где '+DCN[i]+'?')}});p.dec.forEach(i=>{if(!rc.includes(i)){pp=false;r.push(DCN[i][0].toUpperCase()+DCN[i].slice(1)+' — лишнее!')}});
    if(w.bday&&!p.cand){pp=false;r.push('А свечки? У меня же день рождения!')}if(!w.bday&&p.cand){pp=false;r.push('Свечки? У меня не день рождения…')}if(!pp)good=false}}
  else if(o.pl){const p=T.pl,w=o.pl;if(!p){good=false;part=false;r.push('А бутерброд?')}else if(p.k=='panc'||p.k=='cake'||p.k=='pizza'||p.k=='smoo'||p.k=='ice'||p.k=='soup'){good=false;r.push('Я просил бутерброд!')}else{part=part||!o.dr;let pp=true;
-  if(p.n<2){pp=false;r.push('А где второй кусочек хлеба?')}
+  if(p.n<2&&!w.bread){pp=false;r.push('А где второй кусочек хлеба?')}
   if(p.egg=='burnt'){pp=false;r.push('Яйцо сгорело!')}
-  [['egg','яйцо'],['chs','сыр'],['tom','помидор'],['cuc','огурец'],['saus','колбаса']].forEach(([k,n])=>{if(!!p[k]!=!!w[k]){pp=false;r.push(w[k]?'Где '+n+'?':(n=='колбаса'?'Колбаса':n[0].toUpperCase()+n.slice(1))+' лишн'+(n=='колбаса'?'яя':'ий')+'!')}});
+  [['egg','яйцо'],['chs','сыр'],['tom','помидор'],['cuc','огурец'],['saus','колбаса']].forEach(([k,n])=>{if(!!p[k]!=!!w[k]){pp=false;r.push(w[k]?'Где '+n+'?':w.veg&&k=='saus'?'Я вегетарианец, а тут колбаса!':w.vegan&&k=='egg'?'Я веган, яйцо нельзя!':(n=='колбаса'?'Колбаса':n[0].toUpperCase()+n.slice(1))+' лишн'+(n=='колбаса'?'яя':'ий')+'!')}});
   if(!pp){good=false}}}
  else if(T.pl){good=false;r.push(T.pl.k=='soup'?'Суп я не заказывал':T.pl.k=='ice'?'Мороженое я не заказывал':T.pl.k=='smoo'?'Коктейль я не заказывал':T.pl.k=='pizza'?'Пиццу я не заказывал':T.pl.k=='cake'?'Торт я не заказывал':T.pl.k=='panc'?'Блинчики я не заказывал':'Бутерброд я не заказывал')}
  return{good,part:!good&&part,r}}
@@ -5805,7 +5818,7 @@ function drawBubble(){const c=G&&G.cur;if(c&&(c.st=='wait'||c.st=='react'))bubbl
 function bubble(c){const bw=244,L=c.say?wrapT(c.say,bw-24,8):wrapT(c.txt,bw-24,8),hasI=!c.say&&!NOI(c),bh=(hasI?78:20)+L.length*17+(c.st=='wait'?18:0),bx=Math.round(cl(c.x-bw/2,8,W-8-bw)),by=CUSTY-14-bh;
  f(bx+4,by+4,bw,bh,'#0003');f(bx,by,bw,bh,'#3b2a48');f(bx+3,by+3,bw-6,bh-6,'#fffdf6');
  // имя гостя — табличка над облачком
- {const nm=CH[c.ch||'bear'].n;x.font='bold 12px '+FN;const nw=x.measureText(nm).width+14;f(bx+8,by-19,nw,20,'#3b2a48');txt(nm,bx+15,by-16,8,'#ffd166','left',0)}
+ {const nm=CH[c.ch||'bear'].n+(VEG.includes(c.ch)?' 🌱':'');x.font='bold 12px '+FN;const nw=x.measureText(nm).width+14;f(bx+8,by-19,nw,20,'#3b2a48');txt(nm,bx+15,by-16,8,'#ffd166','left',0)}
  const tx=c.x,ty=CUSTY+4;x.fillStyle='#3b2a48';x.beginPath();x.moveTo(tx-12,by+bh-3);x.lineTo(tx,ty);x.lineTo(tx+12,by+bh-3);x.fill();x.fillStyle='#fffdf6';x.beginPath();x.moveTo(tx-8,by+bh-4);x.lineTo(tx,ty-4);x.lineTo(tx+8,by+bh-4);x.fill();
  let yy=by+10;if(hasI){let ix=bx+14;const o=c.o;
   if(o.dr){const d=o.dr,im=dImg({t:d.t,milk:d.milk,cream:d.cream});if(im===IM.tea){const t2=sm('tea',54,41);if(t2)x.drawImage(t2,ix+3,yy+17)}else at(im,ix+30,yy+58,2);for(let i=0;i<d.sug;i++)img(SP.cube,ix+62+i*12,yy+46,3);if(d.nos){img(SP.cube,ix+62,yy+46,3);x.strokeStyle='#d01f2c';x.lineWidth=3;x.beginPath();x.moveTo(ix+58,yy+60);x.lineTo(ix+82,yy+40);x.stroke();txt('БЕЗ',ix+62,yy+14,9,'#d01f2c','left',0);txt('САХАРА',ix+62,yy+26,9,'#d01f2c','left',0)}ix+=(d.sug||d.nos)?100:72}
