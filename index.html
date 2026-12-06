@@ -4969,7 +4969,7 @@ main.insertAdjacentHTML('beforeend',`<section id="cafe" class="pg"><button class
 <div id="cfw"><canvas id="cfc" width="960" height="540"></canvas><div id="cfbt"><button data-v="b" title="Книга рецептов">📖</button><button data-v="s" title="Звуки вкл/выкл">🔊</button><button data-v="p" title="Пауза (P)">⏸</button><button data-v="f" title="Во весь экран (F)">⛶</button></div><div id="cfov"></div></div>
 <p class="m" id="cfin" style="text-align:center;font-size:14px">Нажимай на предметы на столе. Чтобы выбросить что-то — нажми на это, потом на мусорку 🗑</p></section>`);
 const q=s=>document.querySelector(s),sec=q('#cafe'),cv=q('#cfc'),X0=cv.getContext('2d');let x=X0;constwrap=q('#cfw'),ov=q('#cfov');
-const W=960,H=540,FN="'Press Start 2P',monospace";
+const W=960,H=540,FN="'PT Sans','Segoe UI',Arial,sans-serif";
 const rnd=a=>a[Math.random()*a.length|0],R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v;
 
 /* ---------- сохранение ---------- */
@@ -5205,31 +5205,32 @@ const DCN={cream:'взбитые сливки',pinkcr:'розовый крем',
 const ckOrd=()=>({k:'cake',r:Math.floor(Math.random()*CKR.length),bday:Math.random()<.3});
 const pcOrd=()=>{const t=rnd(['str','blu','but']);return{k:'panc',top:t,hon:1,str:t=='str',blu:t=='blu',but:t=='but'}};
 function genOrder(d,first){const dr=['tea','coffee','latte','cream'].filter(avail),fd=['sand','ssand'].filter(avail);
- if(isLD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=lnOrd(rnd(LNK));return o}
- if(isVGD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=spOrd();return o}
- if(isID(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=icOrd();return o}
- if(isMD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=smOrd();return o}
- if(isZD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=pzOrd();return o}
- if(isCD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=ckOrd();return o}
- if(isPD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0}}if(kind!='dr')o.pl=pcOrd();return o}
+ if(isLD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=lnOrd(rnd(LNK));return o}
+ if(isVGD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=spOrd();return o}
+ if(isID(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=icOrd();return o}
+ if(isMD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=smOrd();return o}
+ if(isZD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=pzOrd();return o}
+ if(isCD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=ckOrd();return o}
+ if(isPD(d)){let kind=Math.random()<.35?'both':Math.random()<.4?'dr':'pl';if(first)kind=first=='dr'?'dr':'pl';const o={};if(kind!='pl'){const k=rnd(dr);o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO())}if(kind!='dr')o.pl=pcOrd();return o}
  let kind=Math.random();kind=d>=4&&kind<.28?'both':kind<.58?'dr':'pl';if(first)kind=first;
  const o={};
- if(kind!='pl'){let pool=dr.slice();if(d>=2){['latte','cream'].forEach(k=>{if(avail(k))pool.push(k,k)})}const k=rnd(pool);const r={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0};if(d>=2&&Math.random()<.3)r.sug=d>=4&&Math.random()<.35?2:1;o.dr=r}
+ if(kind!='pl'){let pool=dr.slice();if(d>=2){['latte','cream'].forEach(k=>{if(avail(k))pool.push(k,k)})}const k=rnd(pool);const r=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO());if(r.sug&&d>=4&&Math.random()<.3)r.sug=2;o.dr=r}
  if(kind!='dr'){let pool=fd.slice();if(avail('ssand'))pool.push('ssand');const k=rnd(pool);const r={k,egg:k=='sand',tom:k=='sand',cuc:true,saus:k=='ssand',chs:true};if(d>=3&&Math.random()<.3){if(k=='sand'){if(Math.random()<.5)r.cuc=false;else r.tom=false}else r.cuc=false}o.pl=r}
  return o}
-function name(o){const a=[];if(o.dr){let s={tea:'чай',coffee:'кофе',latte:'кофе с молоком',cream:'кофе со сливками'}[o.dr.k];if(o.dr.sug)s+=o.dr.sug==1?' с сахаром':' и 2 сахара';a.push(s)}
+const SGO=()=>Math.random()<.25?{sug:0,nos:1}:{sug:1};
+function name(o){const a=[];if(o.dr){let s={tea:'чай',coffee:'кофе',latte:'кофе с молоком',cream:'кофе со сливками'}[o.dr.k];if(o.dr.nos)s+=' БЕЗ САХАРА';else s+=o.dr.sug==1?' с сахаром':' и 2 сахара';a.push(s)}
  if(o.pl&&LNK.includes(o.pl.k)){a.push(lnName(o.pl));return a.join(' и ')}
  if(o.pl&&o.pl.k=='soup'){a.push(SPR[o.pl.r][0].toLowerCase());return a.join(' и ')}
  if(o.pl&&o.pl.k=='ice'){a.push('мороженое «'+ICR[o.pl.r][0]+'»');return a.join(' и ')}
  if(o.pl&&o.pl.k=='smoo'){a.push('коктейль «'+SMR[o.pl.r][0]+'»');return a.join(' и ')}
  if(o.pl&&o.pl.k=='pizza'){a.push('пиццу «'+PZR[o.pl.r][0]+'»');return a.join(' и ')}
- if(o.pl&&o.pl.k=='cake'){a.push('торт «'+CKR[o.pl.r][0]+'»'+(o.pl.bday?' со свечками — у меня день рождения!':''));return a.join(' и ')}
+ if(o.pl&&o.pl.k=='cake'){a.push('торт «'+CKR[o.pl.r][0]+'» ('+CKR[o.pl.r][1].map(i=>DCN[i]).join(', ')+')'+(o.pl.bday?' со свечками — у меня день рождения!':''));return a.join(' и ')}
  if(o.pl&&o.pl.k=='panc'){a.push('блинчики с мёдом и '+TOPN[o.pl.top]);return a.join(' и ')}
  if(o.pl){let s=o.pl.k=='sand'?'яйцеброд':'бутерброд с колбасой';if(o.pl.k=='sand'&&!o.pl.cuc)s+=' без огурца';if(o.pl.k=='sand'&&!o.pl.tom)s+=' без помидора';if(o.pl.k=='ssand'&&!o.pl.cuc)s+=' без огурца';a.push(s)}return a.join(' и ')}
 const PHR=['Мне {x}, пожалуйста!','Можно {x}?','Будьте добры: {x}.','Хочу {x}!','Здравствуйте! {X}, пожалуйста.','Ох, как вкусно пахнет! {X}!'];
 function startDay(){reset();SEATS=seats();const d=S.d,n=Math.min(4+d,12),orders=[];
  for(let i=0;i<n;i++)orders.push(genOrder(d,d==1&&i<3?['dr','dr','pl'][i]:null));
- if(d==1){orders[0].dr={k:'tea',t:'tea',milk:false,cream:false,sug:0};orders[1].dr={k:'coffee',t:'coffee',milk:false,cream:false,sug:0}}
+ if(d==1){orders[0].dr={k:'tea',t:'tea',milk:false,cream:false,sug:1};orders[1].dr={k:'coffee',t:'coffee',milk:false,cream:false,sug:1}}
  if(d==2){const i2=orders.findIndex(o=>o.dr);if(i2>=0&&avail('latte'))orders[i2].dr.k='latte',orders[i2].dr.milk=true,orders[i2].dr.cream=false,orders[i2].dr.t='coffee'}
  G={d,n,goal:Math.ceil(n*.6),orders,i:0,ok:0,coins:0,tips:0,cur:null,E:[],wait:1.2,ph:'play',end:0};pause=0;closeOv()}
 /* сколько примерно секунд уходит на заказ — гость ждёт чуть дольше этого */
@@ -5317,7 +5318,7 @@ function spawn(){const ch=nextCh();let o=G.orders[G.i++];if(ch=='quiet')o=orderO
  if(ch=='lucia'){G.cur.say=CH.lucia.greet;G.cur.txt=CH.lucia.wait}G.cur.v=V;if(V)G.cur.txt=V.ask;else if(CH[ch].ask)G.cur.txt=CH[ch].ask;else if(CH[ch].g){const nm=name(o);G.cur.txt=CH[ch].g.replace('{x}',nm).replace('{X}',nm.replace(/^./,c=>c.toUpperCase()))}if(V&&V.two)G.cur.got={};
  SFX.door()}
 /* Люсия просит посоветовать: выбираем, что ей приготовить */
-function orderOf(k){const o={};if(k=='soup'){o.pl=spOrd();return o}if(k=='ice'){o.pl=icOrd();return o}if(k=='smoo'){o.pl=smOrd();return o}if(k=='pizza'){o.pl=pzOrd();return o}if(k=='cake'){o.pl=ckOrd();return o}if(k=='panc'){o.pl=pcOrd();return o}if(LNK.includes(k)){o.pl=lnOrd(k);return o}if(RC[k].dr)o.dr={k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream',sug:0};else o.pl={k,egg:k=='sand',tom:k=='sand',cuc:k!='cburg',saus:k=='ssand',chs:true};return o}
+function orderOf(k){const o={};if(k=='soup'){o.pl=spOrd();return o}if(k=='ice'){o.pl=icOrd();return o}if(k=='smoo'){o.pl=smOrd();return o}if(k=='pizza'){o.pl=pzOrd();return o}if(k=='cake'){o.pl=ckOrd();return o}if(k=='panc'){o.pl=pcOrd();return o}if(LNK.includes(k)){o.pl=lnOrd(k);return o}if(RC[k].dr)o.dr=Object.assign({k,t:k=='tea'?'tea':'coffee',milk:k=='latte',cream:k=='cream'},SGO());else o.pl={k,egg:k=='sand',tom:k=='sand',cuc:k!='cburg',saus:k=='ssand',chs:true};return o}
 function adviseScreen(){const c=G.cur;pause=1;const ks=Object.keys(RC).filter(avail);
  openOv(`<h3>${CH.lucia.n}</h3><p>${CH.lucia.greet}</p><div>${ks.map(k=>`<button class="cfb g" data-adv="${k}"><img class="cfbi" src="${IMG[{tea:'tea',coffee:'coffee',latte:'cuplatte',cream:'cupcream',sand:'sandw',cburg:'cheese',ssand:'ssandw',panc:'pcs',cake:'cake1',pizza:'pz_pep',smoo:'sm1',ice:'ice0',soup:'pot',pasta:'pasta',eggsb:'egg',salad:'tomato'}[k]]}" alt="">${RC[k].n}</button>`).join('')}</div>`)}
 function advise(k){const c=G.cur;if(!c)return;c.o=orderOf(k);c.pat=c.pm=patience(c.o);c.ph='go';c.say=CH.lucia.pick;c.sayT=3;pause=0;closeOv()}
@@ -5525,9 +5526,9 @@ function img(i,a,b,s,s2){if(!ok(i))return;x.drawImage(i,Math.round(a),Math.round
 /* картинка целым масштабом s, низ по центру в точке (cx,by) */
 function at(i,cx,by,s){if(!ok(i))return;const w=Math.round(iw(i)*s),h=Math.round(ih(i)*s);x.drawImage(i,Math.round(cx-w/2),Math.round(by-h),w,h)}
 function fit(i,cx,by,mw,mh,int=1){if(!ok(i))return 0;let s=Math.min(mw/iw(i),mh/ih(i));if(int&&s>=1)s=Math.floor(s);img(i,cx-iw(i)*s/2,by-ih(i)*s,s);return s}
-function txt(t,a,b,sz=8,c='#fff',al='left',sh='#000a'){x.font=sz+'px '+FN;x.textAlign=al;x.textBaseline='top';if(sh){x.fillStyle=sh;x.fillText(t,a+Math.max(1,sz/8),b+Math.max(1,sz/8))}x.fillStyle=c;x.fillText(t,a,b)}
-function lbl(t,cx,y,sz=7){if(KD){LBQ.push([t,cx,y]);return}x.font=sz+'px '+FN;x.textAlign='center';x.textBaseline='top';x.fillStyle='#3b2a48';for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])x.fillText(t,cx+dx,y+dy);x.fillStyle='#fff';x.fillText(t,cx,y)}
-function wrapT(t,mw,sz){x.font=sz+'px '+FN;const w=t.split(' '),L=[];let l='';for(const s of w){const n=l?l+' '+s:s;if(x.measureText(n).width>mw&&l){L.push(l);l=s}else l=n}if(l)L.push(l);return L}
+function txt(t,a,b,sz=8,c='#fff',al='left',sh='#000a'){x.font='bold '+Math.round(sz*1.5)+'px '+FN;x.textAlign=al;x.textBaseline='top';if(sh){x.fillStyle=sh;x.fillText(t,a+Math.max(1,sz/8),b+Math.max(1,sz/8))}x.fillStyle=c;x.fillText(t,a,b)}
+function lbl(t,cx,y,sz=7){if(KD){LBQ.push([t,cx,y]);return}x.font='bold '+Math.round(sz*1.5)+'px '+FN;x.textAlign='center';x.textBaseline='top';x.fillStyle='#3b2a48';for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])x.fillText(t,cx+dx,y+dy);x.fillStyle='#fff';x.fillText(t,cx,y)}
+function wrapT(t,mw,sz){x.font='bold '+Math.round(sz*1.5)+'px '+FN;const w=t.split(' '),L=[];let l='';for(const s of w){const n=l?l+' '+s:s;if(x.measureText(n).width>mw&&l){L.push(l);l=s}else l=n}if(l)L.push(l);return L}
 let HALL=null,HALLK='';
 function hall(){const nl=Object.values(IM).filter(ok).length,u=S.up,k=[u.tables,u.bar,u.coat,u.books,u.tree,u.fchair,u.farm,u.fptab,u.fsqtab,u.fplant,u.fshelf,u.frack,nl].join('|');if(HALL&&HALLK==k)return HALL;HALLK=k;
  HALL=mk(W,H,g=>{g.imageSmoothingEnabled=false;g.fillStyle='#9a5a30';g.fillRect(0,0,W,H);
@@ -5577,8 +5578,8 @@ function drawSeated(e){x.save();x.globalAlpha=e.st=='out'?Math.max(0,1-e.t/.8):1
  const im=seatB(arm?3:0);if(im)x.drawImage(im,Math.round(e.seat.x-29),Math.round(e.seat.y-37+(arm?1:0)));x.restore();
  if(e.st=='eat'&&ph%4==1&&Math.floor(clock*4+e.ph)%2==0)txt('ням',e.seat.x+10,e.seat.y-36,7,'#7a4a22',undefined,'#fff8')}
 /* маленькое облачко с текстом над точкой (cx — центр, by — низ) */
-function sayBox(t,cx,by){const L=wrapT(t,170,7),w=Math.max(...L.map(l=>x.measureText(l).width))+14,h=L.length*11+10,bx=Math.round(cl(cx-w/2,4,W-4-w)),y=Math.round(by-h);
- f(bx,y,w,h,'#3b2a48');f(bx+2,y+2,w-4,h-4,'#fffdf6');L.forEach((l,i)=>txt(l,bx+7,y+6+i*11,7,'#3b2a48','left',0))}
+function sayBox(t,cx,by){const L=wrapT(t,170,7),w=Math.max(...L.map(l=>x.measureText(l).width))+14,h=L.length*15+10,bx=Math.round(cl(cx-w/2,4,W-4-w)),y=Math.round(by-h);
+ f(bx,y,w,h,'#3b2a48');f(bx+2,y+2,w-4,h-4,'#fffdf6');L.forEach((l,i)=>txt(l,bx+7,y+6+i*15,7,'#3b2a48','left',0))}
 /* стоящий гость: медведь (кадры) или Люсия */
 function custIm(ch,fr){return ch!='bear'&&IM[ch]?IM[ch]:bearF(fr)}
 function drawMoving(e){const k=Math.min(1,e.t/1.1),sx=CUSTX+(e.seat.x-CUSTX)*k,top=CUSTY+(e.seat.y-37-CUSTY)*k,im=custIm(e.ch,0);if(!ok(im))return;
@@ -5594,13 +5595,13 @@ function drawCust(){const c=G&&G.cur;if(!c)return;let cx=c.x,y=CUSTY;
  if(c.st=='leave')x.restore();
  if(c.st=='react'){const ic=c.mood==0?SP.heart:c.mood==1?SP.hm:SP.ang;img(ic,cx-ic.width*1.5,y-6+Math.sin(clock*8)*2,3)}}
 function drawBubble(){const c=G&&G.cur;if(c&&(c.st=='wait'||c.st=='react'))bubble(c)}
-function bubble(c){const bw=244,L=c.say?wrapT(c.say,bw-24,8):wrapT(c.txt,bw-24,8),hasI=!c.say&&!NOI(c),bh=(hasI?78:20)+L.length*13+(c.st=='wait'?18:0),bx=Math.round(cl(c.x-bw/2,8,W-8-bw)),by=CUSTY-14-bh;
+function bubble(c){const bw=244,L=c.say?wrapT(c.say,bw-24,8):wrapT(c.txt,bw-24,8),hasI=!c.say&&!NOI(c),bh=(hasI?78:20)+L.length*17+(c.st=='wait'?18:0),bx=Math.round(cl(c.x-bw/2,8,W-8-bw)),by=CUSTY-14-bh;
  f(bx+4,by+4,bw,bh,'#0003');f(bx,by,bw,bh,'#3b2a48');f(bx+3,by+3,bw-6,bh-6,'#fffdf6');
  // имя гостя — табличка над облачком
- {const nm=CH[c.ch||'bear'].n;x.font='8px '+FN;const nw=x.measureText(nm).width+14;f(bx+8,by-15,nw,16,'#3b2a48');txt(nm,bx+15,by-11,8,'#ffd166','left',0)}
+ {const nm=CH[c.ch||'bear'].n;x.font='bold 12px '+FN;const nw=x.measureText(nm).width+14;f(bx+8,by-19,nw,20,'#3b2a48');txt(nm,bx+15,by-16,8,'#ffd166','left',0)}
  const tx=c.x,ty=CUSTY+4;x.fillStyle='#3b2a48';x.beginPath();x.moveTo(tx-12,by+bh-3);x.lineTo(tx,ty);x.lineTo(tx+12,by+bh-3);x.fill();x.fillStyle='#fffdf6';x.beginPath();x.moveTo(tx-8,by+bh-4);x.lineTo(tx,ty-4);x.lineTo(tx+8,by+bh-4);x.fill();
  let yy=by+10;if(hasI){let ix=bx+14;const o=c.o;
-  if(o.dr){const d=o.dr,im=dImg({t:d.t,milk:d.milk,cream:d.cream});if(im===IM.tea){const t2=sm('tea',54,41);if(t2)x.drawImage(t2,ix+3,yy+17)}else at(im,ix+30,yy+58,2);for(let i=0;i<d.sug;i++)img(SP.cube,ix+62+i*12,yy+46,3);ix+=d.sug?100:72}
+  if(o.dr){const d=o.dr,im=dImg({t:d.t,milk:d.milk,cream:d.cream});if(im===IM.tea){const t2=sm('tea',54,41);if(t2)x.drawImage(t2,ix+3,yy+17)}else at(im,ix+30,yy+58,2);for(let i=0;i<d.sug;i++)img(SP.cube,ix+62+i*12,yy+46,3);if(d.nos){img(SP.cube,ix+62,yy+46,3);x.strokeStyle='#d01f2c';x.lineWidth=3;x.beginPath();x.moveTo(ix+58,yy+60);x.lineTo(ix+82,yy+40);x.stroke();txt('БЕЗ',ix+62,yy+14,9,'#d01f2c','left',0);txt('САХАРА',ix+62,yy+26,9,'#d01f2c','left',0)}ix+=(d.sug||d.nos)?100:72}
   if(o.dr&&o.pl){txt('+',ix-4,yy+24,12,'#3b2a48','left',0);ix+=14}
   if(o.pl&&LNK.includes(o.pl.k))lnPlate(ix+40,yy+62,o.pl,0,1);
   else if(o.pl&&o.pl.k=='cake')ckPlate(ix+40,yy+62,{dec:CKR[o.pl.r][1],cand:o.pl.bday},0);
@@ -5615,7 +5616,7 @@ function bubble(c){const bw=244,L=c.say?wrapT(c.say,bw-24,8):wrapT(c.txt,bw-24,8
    else{f(ix,yy+50,78,8,'#dfe8f2');f(ix+4,yy+48,70,4,'#fff');sand(ix+14,yy+10,2,{n:1,egg:w.egg?'ok':null,tom:w.tom,cuc:w.cuc,saus:w.saus,chs:w.chs});
     if(ok(IM.toast)){txt('+',ix+70,yy+28,8,'#3b2a48','left',0);img(IM.toast,ix+80,yy+22,1)}}if(w.k=='sand'&&!w.cuc){noI(SP.cucS,nx,yy+16);nx+=34}if(w.k=='sand'&&!w.tom){noI(SP.tomS,nx,yy+16)}if(w.k=='ssand'&&!w.cuc)noI(SP.cucS,nx,yy+16)}
   yy+=68}
- L.forEach(l=>{txt(l,bx+12,yy,8,c.say?(c.mood==0?'#2e7d4f':c.mood==2?'#c2262e':'#7a5a10'):'#3b2a48','left',0);yy+=13});
+ L.forEach(l=>{txt(l,bx+12,yy,8,c.say?(c.mood==0?'#2e7d4f':c.mood==2?'#c2262e':'#7a5a10'):'#3b2a48','left',0);yy+=17});
  if(c.st=='wait'){const k=cl(c.pat/c.pm,0,1);f(bx+12,yy+2,bw-24,10,'#3b2a48');f(bx+14,yy+4,(bw-28)*k,6,k>.5?'#5ccf6a':k>.25?'#ffc93a':'#ff5a5a');}}
 function noI(i,a,b){img(i,a,b,1.6);x.strokeStyle='#e0303a';x.lineWidth=3;x.beginPath();x.moveTo(a-2,b-2);x.lineTo(a+iw(i)*1.6+2,b+ih(i)*1.6+2);x.stroke()}
 function dImg(d){cups();if(d.t=='cup')return CUP0;if(d.t=='tea')return d.milk?TEAM:TEA;if(d.cream)return IM.cupcream;if(d.milk)return IM.cuplatte;return IM.coffee}
@@ -5663,7 +5664,7 @@ function icDraw(cx,by,p,full){const m=full?icMatch(p):-1;if(m>=0){fitS('ice'+m,c
  p.ing.filter(i=>ICP[i]).forEach((k,i)=>fitS('ic_'+k,cx-14+i*12,top-6-(i%2)*6,16,16))}
 function ckPlate(cx,by,p,big){const W2=big?90:70,H2=big?64:50;
  const m=p.burnt?-1:ckMatch(p),k=m>=0?'cake'+CKR[m][2]:'sponge';x.save();if(p.burnt)x.filter='brightness(.4) sepia(.6)';const s=fitS(k,cx,by,W2,H2+8)||1;x.restore();
- const top=by-(ok(IM[k])?ih(IM[k])*s:H2)*.8;if(m<0&&!p.burnt)p.dec.forEach((d,i)=>fitS(DCI(d),cx-W2*.28+(i%4)*W2*.19,top+10+Math.floor(i/4)*8,big?16:12,big?16:12));
+ const top=by-(ok(IM[k])?ih(IM[k])*s:H2)*.8;if(m<0&&!p.burnt)p.dec.forEach((d,i)=>fitS(DCI(d),cx-W2*.3+(i%3)*W2*.3,top+16+Math.floor(i/3)*14,big?26:16,big?26:16));if(big&&p.dec.length&&!p.burnt)lbl(p.dec.map(d=>DCN[d]).join(', '),cx,by+12,6);
  if(p.cand)fitS('d_cand',cx,top+4,W2*.5,big?24:18)}
 function pcPlate(cx,by,p,big){const W2=big?84:60,H2=big?66:48;
  const top=p.str?'str':p.blu?'blu':p.but?'but':null;
@@ -5805,25 +5806,25 @@ function hud(){f(8,8,252,62,'#3b2a48cc');f(10,10,248,58,'#00000033');
 /* подсказка: стрелка над предметом и табличка с текстом */
 function drawHint(){const h=hint();if(!h)return;const s0=SK[h[0]];if(!s0)return;const[sx0,sy0]=KP(s0.x,s0.y),s={x:sx0,y:sy0,w:s0.w*KS,h:s0.h*KS};
  const ax=s.x+s.w/2,ay=s.y-8+Math.sin(clock*6)*4;
- const L=wrapT('ПОДСКАЗКА: '+h[1],210,8),bw=Math.min(236,Math.max(...L.map(l=>x.measureText(l).width))+20),bh=L.length*13+12;
+ const L=wrapT('ПОДСКАЗКА: '+h[1],210,8),bw=Math.min(236,Math.max(...L.map(l=>x.measureText(l).width))+20),bh=L.length*17+12;
  let bxx=cl(ax-bw/2,6,W-6-bw),byy=ay-14-bh;if(byy<74){byy=s.y+s.h+10}
- f(bxx+3,byy+3,bw,bh,'#0005');f(bxx,byy,bw,bh,'#3b2a48');f(bxx+2,byy+2,bw-4,bh-4,'#4a3658');L.forEach((l,i)=>txt(l,bxx+10,byy+7+i*13,8,'#ffd166','left','#000'));
+ f(bxx+3,byy+3,bw,bh,'#0005');f(bxx,byy,bw,bh,'#3b2a48');f(bxx+2,byy+2,bw-4,bh-4,'#4a3658');L.forEach((l,i)=>txt(l,bxx+10,byy+7+i*17,8,'#ffd166','left','#000'));
  x.fillStyle='#3b2a48';x.beginPath();x.moveTo(ax-12,ay-12);x.lineTo(ax+12,ay-12);x.lineTo(ax,ay+4);x.fill();x.fillStyle='#ffd166';x.beginPath();x.moveTo(ax-8,ay-10);x.lineTo(ax+8,ay-10);x.lineTo(ax,ay);x.fill()}
 function drawFT(){FT.forEach(t=>{x.save();x.globalAlpha=cl(t.l,0,1);if(t.coin)img(IM.coin,t.x-26,t.y-5,1);txt(t.t,t.x,t.y,t.coin?12:8,t.c,t.coin?'left':'center');x.restore()})}
 /* панель ингредиентов пиццы под кухней (игра не на паузе) */
 let PZB=null,SMB=null;function pzBar(){barPlace();const on=!!(G&&G.ph=='play'&&ZD());
  if(!PZB&&on){PZB=document.createElement('div');PZB.id='cfpz';PZB.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px;background:#3b2a48;border-radius:8px;margin-top:6px';
-  const grp=(o,c)=>Object.keys(o).forEach(k=>{const b=document.createElement('button');b.dataset.pz=k;b.title=o[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+c+';border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['i_'+k]+'\x22 style=\x22max-width:46px;max-height:40px;image-rendering:auto\x22><span>'+o[k].replace(' соус','').replace('соус ','')+'</span>';b.onclick=e=>{e.preventDefault();pzAdd(k)};PZB.appendChild(b)});
+  const grp=(o,c)=>Object.keys(o).forEach(k=>{const b=document.createElement('button');b.dataset.pz=k;b.title=o[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+c+';border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['i_'+k]+'\x22 style=\x22max-width:46px;max-height:40px;image-rendering:auto\x22><span>'+o[k].replace(' соус','').replace('соус ','')+'</span>';b.onclick=e=>{e.preventDefault();pzAdd(k)};PZB.appendChild(b)});
   grp(PZS,'#c8321e');grp(PZC,'#e8b84a');grp(PZT,'#5aa84a')}
- if(!PZB)return;{const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(fs&&w&&fs.contains(w)&&fs!=w.parentElement);
+ if(!PZB)return;{const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(w&&((fs&&fs.contains(w))||sec.classList.contains('vfs')));
   // обычно — под кухней; в полноэкранном режиме — полосой поверх верха зала
   if(inn&&PZB.parentElement!=w){w.appendChild(PZB);Object.assign(PZB.style,{position:'absolute',left:'0',right:'0',top:'0',zIndex:'5',background:'#3b2a48cc',marginTop:'0'})}
   else if(!inn&&w&&PZB.previousElementSibling!=w){w.insertAdjacentElement('afterend',PZB);Object.assign(PZB.style,{position:'static',background:'#3b2a48',marginTop:'6px'})}}PZB.style.display=on?'flex':'none';if(on)PZB.querySelectorAll('button').forEach(b=>{const h=b.dataset.pz==HZ;b.style.boxShadow=h?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=PZ&&(PZ.sc==b.dataset.pz||PZ.ing.includes(b.dataset.pz))?.45:1})}
 /* панель фруктов для коктейлей — так же под кухней */
 function smBar(){const on=!!(G&&G.ph=='play'&&MD());
  if(!SMB&&on){SMB=document.createElement('div');SMB.id='cfsm';SMB.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px;background:#3b2a48;border-radius:8px;margin-top:6px';
-  Object.keys(FRN).forEach(k=>{const b=document.createElement('button');b.dataset.sm=k;b.title=FRN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+(['mint','spin','cinn','crm'].includes(k)?'#e8b84a':'#5aa84a')+';border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['f_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+FRN[k]+'</span>';b.onclick=e=>{e.preventDefault();smAdd(k)};SMB.appendChild(b)})}
- if(!SMB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(fs&&w&&fs.contains(w)&&fs!=w.parentElement);
+  Object.keys(FRN).forEach(k=>{const b=document.createElement('button');b.dataset.sm=k;b.title=FRN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+(['mint','spin','cinn','crm'].includes(k)?'#e8b84a':'#5aa84a')+';border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['f_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+FRN[k]+'</span>';b.onclick=e=>{e.preventDefault();smAdd(k)};SMB.appendChild(b)})}
+ if(!SMB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(w&&((fs&&fs.contains(w))||sec.classList.contains('vfs')));
  if(inn&&SMB.parentElement!=w){w.appendChild(SMB);Object.assign(SMB.style,{position:'absolute',left:'0',right:'0',top:'0',zIndex:'5',background:'#3b2a48cc',marginTop:'0'})}
  else if(!inn&&w&&SMB.previousElementSibling!=w){w.insertAdjacentElement('afterend',SMB);Object.assign(SMB.style,{position:'static',background:'#3b2a48',marginTop:'6px'})}
  SMB.style.display=on?'flex':'none';if(on)SMB.querySelectorAll('button').forEach(b=>{b.style.boxShadow=b.dataset.sm==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=BL&&BL.ing.includes(b.dataset.sm)?.45:1})}
@@ -5831,17 +5832,17 @@ function barPlace(){}
 /* панель мороженого */
 let ICB=null;function icBar(){const on=!!(G&&G.ph=='play'&&ID());
  if(!ICB&&on){ICB=document.createElement('div');ICB.id='cfic';ICB.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px;background:#3b2a48;border-radius:8px;margin-top:6px';
-  const grp=(o,c)=>Object.keys(o).forEach(k=>{const b=document.createElement('button');b.dataset.ic=k;b.title=o[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+c+';border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['ic_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+o[k].replace('шоколадный ','шок. ').replace('карамельный ','карам. ').replace('клубничный ','клубн. ')+'</span>';b.onclick=e=>{e.preventDefault();icAdd(k)};ICB.appendChild(b)});
-  Object.keys(CNN).forEach(k=>{const b=document.createElement('button');b.dataset.ic='cn_'+k;b.title=CNN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid #ffd166;border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['cn_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+CNS[k]+'</span>';b.onclick=e=>{e.preventDefault();icAdd('cn_'+k)};ICB.appendChild(b)});grp(ICS,'#6cc6ff');grp(ICT,'#c8321e');grp(ICP,'#5aa84a')}
- if(!ICB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(fs&&w&&fs.contains(w)&&fs!=w.parentElement);
+  const grp=(o,c)=>Object.keys(o).forEach(k=>{const b=document.createElement('button');b.dataset.ic=k;b.title=o[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+c+';border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['ic_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+o[k].replace('шоколадный ','шок. ').replace('карамельный ','карам. ').replace('клубничный ','клубн. ')+'</span>';b.onclick=e=>{e.preventDefault();icAdd(k)};ICB.appendChild(b)});
+  Object.keys(CNN).forEach(k=>{const b=document.createElement('button');b.dataset.ic='cn_'+k;b.title=CNN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid #ffd166;border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['cn_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+CNS[k]+'</span>';b.onclick=e=>{e.preventDefault();icAdd('cn_'+k)};ICB.appendChild(b)});grp(ICS,'#6cc6ff');grp(ICT,'#c8321e');grp(ICP,'#5aa84a')}
+ if(!ICB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(w&&((fs&&fs.contains(w))||sec.classList.contains('vfs')));
  if(inn&&ICB.parentElement!=w){w.appendChild(ICB);Object.assign(ICB.style,{position:'absolute',left:'0',right:'0',top:'0',zIndex:'5',background:'#3b2a48cc',marginTop:'0'})}
  else if(!inn&&w&&ICB.previousElementSibling!=w){w.insertAdjacentElement('afterend',ICB);Object.assign(ICB.style,{position:'static',background:'#3b2a48',marginTop:'6px'})}
  ICB.style.display=on?'flex':'none';if(on)ICB.querySelectorAll('button').forEach(b=>{const k=b.dataset.ic;b.style.boxShadow=k==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=(k.startsWith('cn_')?ICE&&ICE.cone!=k.slice(3):ICE&&ICE.ing.includes(k))?.45:1})}
 /* панель украшений для тортов */
 let CKB=null;function ckBar(){const on=!!(G&&G.ph=='play'&&CD());
  if(!CKB&&on){CKB=document.createElement('div');CKB.id='cfck';CKB.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px;background:#3b2a48;border-radius:8px;margin-top:6px';
-  Object.keys(DCN).forEach(k=>{const b=document.createElement('button');b.dataset.dc='dc_'+k;b.title=DCN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+(k=='cand'?'#ffd166':'#e07aa0')+';border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG[DCI(k)]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+DCN[k].replace('шоколадная ','шок. ').replace('взбитые ','')+'</span>';b.onclick=e=>{e.preventDefault();ckAdd(k)};CKB.appendChild(b)})}
- if(!CKB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(fs&&w&&fs.contains(w)&&fs!=w.parentElement);
+  Object.keys(DCN).forEach(k=>{const b=document.createElement('button');b.dataset.dc='dc_'+k;b.title=DCN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid '+(k=='cand'?'#ffd166':'#e07aa0')+';border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG[DCI(k)]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+DCN[k].replace('шоколадная ','шок. ').replace('взбитые ','')+'</span>';b.onclick=e=>{e.preventDefault();ckAdd(k)};CKB.appendChild(b)})}
+ if(!CKB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(w&&((fs&&fs.contains(w))||sec.classList.contains('vfs')));
  if(inn&&CKB.parentElement!=w){w.appendChild(CKB);Object.assign(CKB.style,{position:'absolute',left:'0',right:'0',top:'0',zIndex:'5',background:'#3b2a48cc',marginTop:'0'})}
  else if(!inn&&w&&CKB.previousElementSibling!=w){w.insertAdjacentElement('afterend',CKB);Object.assign(CKB.style,{position:'static',background:'#3b2a48',marginTop:'6px'})}
  CKB.style.display=on?'flex':'none';if(on)CKB.querySelectorAll('button').forEach(b=>{const k=b.dataset.dc.slice(3),p=T.pl&&T.pl.k=='cake'?T.pl:null;b.style.boxShadow=b.dataset.dc==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=p&&(k=='cand'?p.cand:p.dec.includes(k))?.45:1})}
@@ -5851,8 +5852,8 @@ function ckAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0
 /* панель овощей для супов */
 let VGB=null;function vgBar(){const on=!!(G&&G.ph=='play'&&VGD());
  if(!VGB&&on){VGB=document.createElement('div');VGB.id='cfvg';VGB.style.cssText='display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px;background:#3b2a48;border-radius:8px;margin-top:6px';
-  Object.keys(VGN).forEach(k=>{const b=document.createElement('button');b.dataset.vg='vg_'+k;b.title=VGN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid #5aa84a;border-radius:6px;background:#fffdf6;cursor:pointer;font:7px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['v_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+VGN[k].replace('цветная капуста','цветн. капуста')+'</span>';b.onclick=e=>{e.preventDefault();vgAdd(k)};VGB.appendChild(b)})}
- if(!VGB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(fs&&w&&fs.contains(w)&&fs!=w.parentElement);
+  Object.keys(VGN).forEach(k=>{const b=document.createElement('button');b.dataset.vg='vg_'+k;b.title=VGN[k];b.style.cssText='width:66px;height:62px;padding:2px;border:2px solid #5aa84a;border-radius:6px;background:#fffdf6;cursor:pointer;font:bold 11px '+FN+';color:#3b2a48;display:flex;flex-direction:column;align-items:center;justify-content:space-between';b.innerHTML='<img src=\x22'+IMG['v_'+k]+'\x22 style=\x22max-width:46px;max-height:40px\x22><span>'+VGN[k].replace('цветная капуста','цветн. капуста')+'</span>';b.onclick=e=>{e.preventDefault();vgAdd(k)};VGB.appendChild(b)})}
+ if(!VGB)return;const w=document.getElementById('cfw'),fs=document.fullscreenElement,inn=!!(w&&((fs&&fs.contains(w))||sec.classList.contains('vfs')));
  if(inn&&VGB.parentElement!=w){w.appendChild(VGB);Object.assign(VGB.style,{position:'absolute',left:'0',right:'0',top:'0',zIndex:'5',background:'#3b2a48cc',marginTop:'0'})}
  else if(!inn&&w&&VGB.previousElementSibling!=w){w.insertAdjacentElement('afterend',VGB);Object.assign(VGB.style,{position:'static',background:'#3b2a48',marginTop:'6px'})}
  VGB.style.display=on?'flex':'none';if(on)VGB.querySelectorAll('button').forEach(b=>{b.style.boxShadow=b.dataset.vg==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=SOUP&&SOUP.ing.includes(b.dataset.vg.slice(3))?.45:1})}
