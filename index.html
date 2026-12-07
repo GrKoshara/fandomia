@@ -5129,11 +5129,11 @@ const RC={
  coffee:{n:'Кофе',dr:1,day:1,st:[['cups','Возьми чашку'],['mach','Налей кофе'],['sugar','Добавь сахар'],['bell','Позвони в звонок']]},
  latte:{n:'Кофе с молоком',dr:1,day:2,need:'milk',st:[['cups','Возьми чашку'],['mach','Налей кофе'],['milk','Добавь молоко'],['sugar','Добавь сахар'],['bell','Позвони в звонок']]},
  cream:{n:'Кофе со сливками',dr:1,day:2,need:'cream',st:[['cups','Возьми чашку'],['mach','Налей кофе'],['cream','Добавь сливки'],['sugar','Добавь сахар'],['bell','Позвони в звонок']]},
- soup:{n:'Суп',day:11,vg:1,st:[['sp','Овощи — в кастрюлю кнопками под кухней'],['sp','Нажми на кастрюлю — варить'],['sp','Когда шкала в зелёной зоне — налей в тарелку'],['bell','Позвони в звонок']]},
- ice:{n:'Мороженое',day:10,id:1,st:[['ic','Нажми «рожок» под кухней'],['ic','Шарик мороженого, соус и посыпки — кнопками'],['ic','Нажми на рожок — на поднос'],['bell','Позвони в звонок']]},
- smoo:{n:'Коктейль',day:9,md:1,st:[['bl','Фрукты — в блендер кнопками под кухней'],['bl','Нажми на блендер — взбить'],['bl','Готовый коктейль — на поднос'],['bell','Позвони в звонок']]},
- pizza:{n:'Пицца',day:8,zd:1,st:[['pzb','Возьми основу'],['pz','Соус, сыр и начинки — кнопками под кухней'],['pz','Готовую пиццу — в духовку'],['oven','Достань, когда испечётся'],['bell','Позвони в звонок']]},
- cake:{n:'Торт',day:7,ck:1,st:[['flour','Мука, яйца, сахар и масло — в миску'],['bowl','Размешай тесто и вылей в форму'],['form','Поставь форму в духовку'],['oven','Достань бисквит, когда испечётся'],['form','Переложи бисквит на тарелку'],['pl','Укрась по рецепту — кнопки под кухней'],['pl','День рождения? Вставь свечки!'],['bell','Позвони в звонок']]},
+ soup:{n:'Суп',day:11,vg:1,st:[['sp','Овощи — в кастрюлю кнопками на панели ингредиентов'],['sp','Нажми на кастрюлю — варить'],['sp','Когда шкала в зелёной зоне — налей в тарелку'],['bell','Позвони в звонок']]},
+ ice:{n:'Мороженое',day:10,id:1,st:[['ic','Нажми «рожок» на панели ингредиентов'],['ic','Шарик мороженого, соус и посыпки — кнопками'],['ic','Нажми на рожок — на поднос'],['bell','Позвони в звонок']]},
+ smoo:{n:'Коктейль',day:9,md:1,st:[['bl','Фрукты — в блендер кнопками на панели ингредиентов'],['bl','Нажми на блендер — взбить'],['bl','Готовый коктейль — на поднос'],['bell','Позвони в звонок']]},
+ pizza:{n:'Пицца',day:8,zd:1,st:[['pzb','Возьми основу'],['pz','Соус, сыр и начинки — кнопками на панели ингредиентов'],['pz','Готовую пиццу — в духовку'],['oven','Достань, когда испечётся'],['bell','Позвони в звонок']]},
+ cake:{n:'Торт',day:7,ck:1,st:[['flour','Мука, яйца, сахар и масло — в миску'],['bowl','Размешай тесто и вылей в форму'],['form','Поставь форму в духовку'],['oven','Достань бисквит, когда испечётся'],['form','Переложи бисквит на тарелку'],['pl','Укрась по рецепту — кнопки на панели ингредиентов'],['pl','День рождения? Вставь свечки!'],['bell','Позвони в звонок']]},
  panc:{n:'Блинчики',day:5,pk:1,st:[['flour','Насыпь муку в миску'],['eggs','Добавь яйца'],['sugar','Добавь сахар'],['bowl','Размешай тесто'],['bowl','Вылей тесто на сковороду'],['pan','Пожарь и переложи на тарелку'],['honey','Полей мёдом'],['strw','Добавь клубнику, чернику или масло — что попросит гость'],['bell','Позвони в звонок']]},
  pasta:{n:'Паста',day:6,ln:1,st:[['spag','Положи спагетти в кастрюлю'],['pot','Переложи на тарелку, когда сварятся'],['tomato','Томатный соус: нарежь помидор и переложи на пасту'],['cheese','…или сыр — как попросит гость'],['salt','Посоли, если просят'],['bell','Позвони в звонок']]},
  eggsb:{n:'Варёные яйца',day:6,ln:1,st:[['eggs','Опусти яйца в кастрюлю'],['pot','Переложи на тарелку, когда сварятся'],['salt','Соль — если просят'],['pepper','Перец — если просят'],['bell','Позвони в звонок']]},
@@ -5588,14 +5588,14 @@ function act(k){const s=SK[k],cx=s?s.x+s.w/2:480,cy=s?s.y+10:380,bad=t=>{toast(t
  case 'form':{if(FM.st=='empty')return bad('Форма пуста — вылей тесто из миски');if(FM.st=='oven')return bad('Бисквит в духовке');
   if(FM.st=='dough'){FM={st:'oven'};OV={t:0};SFX.put();toast('Печётся…','#fff',150,380);break}
   if(T.pl)return bad('Тарелка занята');T.pl={k:'cake',burnt:FM.burnt,dec:[],cand:0};FM={st:'empty'};SFX.put();break}
- case 'sp':{if(!SOUP||!SOUP.ing.length)return bad('Положи овощи — кнопки под кухней');if(SOUP.t<0){SOUP.t=0;SFX.pour();toast('Суп варится…','#fff',210,240);break}
+ case 'sp':{if(!SOUP||!SOUP.ing.length)return bad('Положи овощи — кнопки на панели ингредиентов');if(SOUP.t<0){SOUP.t=0;SFX.pour();toast('Суп варится…','#fff',210,240);break}
   const e=spSt();if(e=='raw')return bad('Ещё варится! Подожди');if(T.pl)return bad('Место на подносе занято');T.pl={k:'soup',ing:SOUP.ing,ov:e=='over'};SOUP=null;SFX.put();break}
- case 'ic':{if(!ICE)return bad('Возьми рожок — кнопка «рожок» под кухней');if(!ICE.ing.some(i=>ICS[i]))return bad('Положи шарик мороженого');if(T.pl)return bad('Место на подносе занято');T.pl={k:'ice',cone:ICE.cone,ing:ICE.ing};ICE=null;SFX.put();break}
- case 'bl':{if(!BL||!BL.ing.length)return bad('Добавь фрукты — кнопки под кухней');if(BL.t>=0&&!BL.done)return bad('Блендер работает…');
+ case 'ic':{if(!ICE)return bad('Возьми рожок — кнопка «рожок» на панели ингредиентов');if(!ICE.ing.some(i=>ICS[i]))return bad('Положи шарик мороженого');if(T.pl)return bad('Место на подносе занято');T.pl={k:'ice',cone:ICE.cone,ing:ICE.ing};ICE=null;SFX.put();break}
+ case 'bl':{if(!BL||!BL.ing.length)return bad('Добавь фрукты — кнопки на панели ингредиентов');if(BL.t>=0&&!BL.done)return bad('Блендер работает…');
   if(!BL.done){BL.t=0;SFX.blend();toast('Взбиваю…','#fff',331,280);break}
   if(T.pl)return bad('Место на подносе занято');T.pl={k:'smoo',ing:BL.ing};BL=null;SFX.put();break}
  case 'pzb':if(PZ)return bad('Основа уже на столе');PZ={sc:null,ing:[]};SFX.put();break;
- case 'pz':{if(!PZ)return bad('Возьми основу');if(!PZ.sc)return bad('Сначала соус — кнопки под кухней');if(!PZ.ing.length)return bad('Добавь сыр и начинку');if(OV)return bad('Духовка занята');OV={t:0,pz:PZ};PZ=null;SFX.put();toast('Пицца печётся…','#fff',150,380);break}
+ case 'pz':{if(!PZ)return bad('Возьми основу');if(!PZ.sc)return bad('Сначала соус — кнопки на панели ингредиентов');if(!PZ.ing.length)return bad('Добавь сыр и начинку');if(OV)return bad('Духовка занята');OV={t:0,pz:PZ};PZ=null;SFX.put();toast('Пицца печётся…','#fff',150,380);break}
  case 'oven':{if(!OV)return bad('Духовка пуста');const e=ovSt();if(e=='raw')return bad('Ещё печётся! Подожди');if(OV.pz){if(T.pl)return bad('Тарелка занята');T.pl={k:'pizza',sc:OV.pz.sc,ing:OV.pz.ing,burnt:e=='burnt'};OV=null;SFX.put();break}FM={st:'baked',burnt:e=='burnt'};OV=null;SFX.put();break}
  case 'spag':{if(P.pt)return bad('Кастрюля занята');P.pt={w:'pasta',t:0};SFX.pour();toast('Спагетти варятся…','#fff',210,240);break}
 case 'pot':{if(!P.pt)return bad('Сначала положи в кастрюлю спагетти или яйца');const e=ptSt();if(e=='raw')return bad('Ещё варится! Подожди');if(T.pl)return bad('Тарелка занята');T.pl=P.pt.w=='pasta'?{k:'pasta',sc:0,chs:0,salt:0,pep:0,ov:e=='over'}:{k:'eggsb',salt:0,pep:0,ov:e=='over'};P.pt=null;SFX.put();break}
@@ -5680,13 +5680,13 @@ function stepDr(o){const d=T.dr;
  if(d.t!=o.t)return['trash','Не тот напиток! Нажми на чашку, потом на мусорку'];
  if((!o.milk&&d.milk)||(!o.cream&&d.cream)||d.sug>o.sug)return['trash','Ошибка! Нажми на чашку, потом на мусорку'];
  if(o.milk&&!d.milk)return['milk','Добавь молоко'];if(o.cream&&!d.cream)return['cream','Добавь взбитые сливки'];
- if(d.sug<o.sug)return['sugar','Добавь сахар: '+o.sug+' шт.'];return null}
+ if(d.sug<o.sug)return sel=='sugar'?['dr','Нажми на чашку — сахар в напиток']:['sugar','Добавь сахар: '+o.sug+' шт. (сахарница → чашка)'];return null}
 function breadStep(second){const N=chopN();if(B.it=='loaf')return B.ch<N?['board','Нарежь хлеб: нажимай на доску ('+B.ch+'/'+N+')']:['board',second?'Накрой бутерброд вторым кусочком':'Переложи кусочек на тарелку'];
  if(B.it)return['board','Сначала освободи доску'];return['loaf',second?'Нужен второй кусочек: хлеб на доску':'Положи хлеб на доску']}
 function stepPc(o){const p=T.pl;
  if(p&&p.k!='panc')return['trash','Не то блюдо: тарелка → мусорка'];
  if(!p){if(P.pc){const e=pcSt();return e=='raw'?['pan','Жарим… ждём зелёную зону на шкале']:e=='ok'?['pan','Готово! Переложи блинчики на тарелку']:['trash','Сгорели! Нажми на мусорку']}
-  if(!BW.fl)return['flour','Насыпь муку в миску'];if(!BW.eg)return['eggs','Добавь яйца в миску'];if(!BW.su)return['sugar','Добавь сахар в миску'];
+  if(!BW.fl)return['flour','Насыпь муку в миску'];if(!BW.eg)return['eggs','Добавь яйца в миску'];if(!BW.su)return sel=='sugar'?['bowl','Нажми на миску — сахар в тесто']:['sugar','Добавь сахар в миску (сахарница → миска)'];
   if(BW.mx<chopN()+1)return['bowl','Размешай тесто: нажимай на миску ('+BW.mx+'/'+(chopN()+1)+')'];return['bowl','Вылей тесто на сковороду']}
  if(p.pc=='burnt'||(p.str&&!o.str)||(p.blu&&!o.blu)||(p.but&&!o.but))return['trash','Ошибка! Нажми на тарелку, потом на мусорку'];
  if(!p.hon)return['honey','Полей блинчики мёдом'];const t=o.top;if(!p[t])return[TOPK[t],'Добавь: '+{str:'клубнику',blu:'чернику',but:'масло'}[t]];return null}
@@ -5703,10 +5703,10 @@ function stepCk(o){const p=T.pl;
  if(!p){if(FM.st=='baked')return FM.burnt?['trash','Сгорел! Нажми на мусорку']:['form','Переложи бисквит на тарелку'];
   if(OV){const e=ovSt();return e=='raw'?['oven','Печётся… ждём зелёную зону']:e=='ok'?['oven','Готово! Достань бисквит из духовки']:['trash','Сгорел! Нажми на мусорку']}
   if(FM.st=='dough')return['form','Поставь форму в духовку'];
-  if(!BW.fl)return['flour','Насыпь муку в миску'];if(!BW.eg)return['eggs','Добавь яйца в миску'];if(!BW.su)return['sugar','Добавь сахар в миску'];if(!BW.bu)return['butter','Добавь масло в миску'];
+  if(!BW.fl)return['flour','Насыпь муку в миску'];if(!BW.eg)return['eggs','Добавь яйца в миску'];if(!BW.su)return sel=='sugar'?['bowl','Нажми на миску — сахар в тесто']:['sugar','Добавь сахар в миску (сахарница → миска)'];if(!BW.bu)return['butter','Добавь масло в миску'];
   if(BW.mx<chopN()+1)return['bowl','Размешай тесто: нажимай на миску ('+BW.mx+'/'+(chopN()+1)+')'];return['bowl','Вылей тесто в форму']}
  const rc=CKR[o.r][1];if(p.burnt||p.dec.some(i=>!rc.includes(i))||(p.cand&&!o.bday))return['trash','Ошибка! Нажми на тарелку, потом на мусорку'];
- for(const i of rc)if(!p.dec.includes(i)){HZ='dc_'+i;return[{strw:'strw',blu:'blue',honey:'honey'}[i]||'pl','Укрась: '+DCN[i]+' (кнопки под кухней)']}
+ for(const i of rc)if(!p.dec.includes(i)){HZ='dc_'+i;return[{strw:'strw',blu:'blue',honey:'honey'}[i]||'pl','Укрась: '+DCN[i]+' (кнопки на панели ингредиентов)']}
  if(o.bday&&!p.cand){HZ='dc_cand';return['pl','День рождения! Вставь свечки']}return null}
 function stepPz(o){const p=T.pl,w=PZR[o.r];
  if(p&&p.k!='pizza')return['trash','Не то блюдо: тарелка → мусорка'];
@@ -5714,26 +5714,26 @@ function stepPz(o){const p=T.pl,w=PZR[o.r];
  if(OV&&OV.pz){const e=ovSt();return e=='raw'?['oven','Печётся… ждём зелёную зону']:e=='ok'?['oven','Готово! Достань пиццу из духовки']:['trash','Сгорела! Нажми на мусорку']}
  if(!PZ)return['pzb','Возьми основу для пиццы'];
  if((PZ.sc&&PZ.sc!=w[1])||PZ.ing.some(i=>!w[2].includes(i)))return['trash','Ошибка в пицце — нажми на мусорку'];
- if(!PZ.sc){HZ=w[1];return['pz','Добавь '+PZN[w[1]]+' (кнопки под кухней)']}
- for(const i of w[2])if(!PZ.ing.includes(i)){HZ=i;return['pz','Добавь: '+PZN[i]+' (кнопки под кухней)']}
+ if(!PZ.sc){HZ=w[1];return['pz','Добавь '+PZN[w[1]]+' (кнопки на панели ингредиентов)']}
+ for(const i of w[2])if(!PZ.ing.includes(i)){HZ=i;return['pz','Добавь: '+PZN[i]+' (кнопки на панели ингредиентов)']}
  if(OV)return['oven','Духовка занята — достань то, что там'];return['pz','Готово! Нажми на пиццу — в духовку']}
 function stepSm(o){const p=T.pl,w=SMR[o.r][1];
  if(p)return p.k!='smoo'||smMatch(p)!=o.r?['trash','Не то: тарелка → мусорка']:null;
  if(BL&&BL.ing.some(i=>!w.includes(i)))return['trash','Лишнее в блендере — нажми на мусорку'];
  if(BL&&BL.t>=0)return BL.done?['bl','Готово! Нажми на блендер — налить']:['bl','Взбивается…'];
- for(const i of w)if(!(BL&&BL.ing.includes(i))){HZ=i;return['bl','Добавь: '+FRN[i]+' (кнопки под кухней)']}
+ for(const i of w)if(!(BL&&BL.ing.includes(i))){HZ=i;return['bl','Добавь: '+FRN[i]+' (кнопки на панели ингредиентов)']}
  return['bl','Нажми на блендер — взбить']}
 function stepIc(o){const p=T.pl,w=ICR[o.r][1];
  if(p)return p.k!='ice'||icMatch(p)!=o.r?['trash','Не то: поднос → мусорка']:null;
- if(!ICE){HZ='cn_'+ICR[o.r][2];return['ic','Возьми '+CNN[ICR[o.r][2]]+' (кнопки под кухней)']}
+ if(!ICE){HZ='cn_'+ICR[o.r][2];return['ic','Возьми '+CNN[ICR[o.r][2]]+' (кнопки на панели ингредиентов)']}
  if(ICE.cone!=ICR[o.r][2]||ICE.ing.some(i=>!w.includes(i)))return['trash','Лишнее в рожке — нажми на мусорку'];
- for(const i of w)if(!ICE.ing.includes(i)){HZ=i;return['ic','Добавь: '+ICN[i]+' (кнопки под кухней)']}
+ for(const i of w)if(!ICE.ing.includes(i)){HZ=i;return['ic','Добавь: '+ICN[i]+' (кнопки на панели ингредиентов)']}
  return['ic','Готово! Нажми на рожок — на поднос']}
 function stepSp(o){const p=T.pl,w=SPR[o.r][1];
  if(p)return p.k!='soup'||p.ov||spMatch(p)!=o.r?['trash','Не тот суп: поднос → мусорка']:null;
  if(SOUP&&SOUP.ing.some(i=>!w.includes(i)))return['trash','Лишнее в кастрюле — нажми на мусорку'];
  if(SOUP&&SOUP.t>=0){const e=spSt();return e=='raw'?['sp','Варится… ждём зелёную зону']:e=='ok'?['sp','Готово! Налей суп — нажми на кастрюлю']:['trash','Переварилось! Нажми на мусорку']}
- for(const i of w)if(!(SOUP&&SOUP.ing.includes(i))){if(i=='egg'&&!EGB)return['eggs','Свари яйцо: нажми на яйца'];if(i=='egg'&&!EGB.done)return['eggs','Яйцо варится… подожди'];HZ='vg_'+i;return['sp','Добавь: '+VGN[i]+' (кнопки под кухней)']}
+ for(const i of w)if(!(SOUP&&SOUP.ing.includes(i))){if(i=='egg'&&!EGB)return['eggs','Свари яйцо: нажми на яйца'];if(i=='egg'&&!EGB.done)return['eggs','Яйцо варится… подожди'];HZ='vg_'+i;return['sp','Добавь: '+VGN[i]+' (кнопки на панели ингредиентов)']}
  return['sp','Нажми на кастрюлю — варить']}
 function stepPl(o){if(o.k=='soup')return stepSp(o);if(o.k=='ice')return stepIc(o);if(o.k=='smoo')return stepSm(o);if(o.k=='pizza')return stepPz(o);if(o.k=='cake')return stepCk(o);if(o.k=='panc')return stepPc(o);if(LNK.includes(o.k))return stepLn(o);const p=T.pl,N=chopN();
  // порядок как на странице книги: яйцо → хлеб → яйцо сверху → сыр → помидор → огурец → второй хлеб
@@ -6081,7 +6081,7 @@ let CKB=null;function ckBar(){const on=!!(G&&G.ph=='play'&&CD());
  if(inn&&CKB.parentElement!=w){w.appendChild(CKB);Object.assign(CKB.style,{position:'absolute',left:'auto',right:'0',top:'12%',bottom:'0',width:'26%',maxHeight:'none',overflowY:'auto',zIndex:'3',background:'#3b2a48e6',marginTop:'0',flex:'none'})}
  else if(!inn&&w&&CKB.previousElementSibling!=w){w.insertAdjacentElement('afterend',CKB);Object.assign(CKB.style,{position:'static',left:'auto',right:'auto',top:'auto',bottom:'auto',width:'300px',overflowY:'auto',flex:'none',background:'#3b2a48',marginTop:'8px'})}
  CKB.style.display=on?'flex':'none';if(on)CKB.querySelectorAll('button').forEach(b=>{const k=b.dataset.dc.slice(3),p=T.pl&&T.pl.k=='cake'?T.pl:null;b.style.boxShadow=b.dataset.dc==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=p&&(k=='cand'?p.cand:p.dec.includes(k))?.45:1})}
-function ckAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0d0',551,290);SFX.bad()};const p=T.pl;if(!p||p.k!='cake')return bad('Сначала бисквит на тарелку');
+function ckAdd(k){if(!G||G.ph!='play'||(pause&&!ov.classList.contains('chat')))return;const bad=t=>{toast(t,'#ffd0d0',551,290);SFX.bad()};const p=T.pl;if(!p||p.k!='cake')return bad('Сначала бисквит на тарелку');
  if(k=='cand'){if(p.cand)return bad('Свечки уже есть');p.cand=1;SFX.put();toast('Свечки!','#fff',551,290);return}
  if(p.dec.includes(k))return bad('Уже есть');if(p.dec.length>=6)return bad('Хватит украшений!');p.dec.push(k);k=='honey'?SFX.pour():SFX.put();toast(DCN[k],'#fff',551,290)}
 /* панель овощей для супов */
@@ -6092,17 +6092,17 @@ let VGB=null;function vgBar(){const on=!!(G&&G.ph=='play'&&VGD());
  if(inn&&VGB.parentElement!=w){w.appendChild(VGB);Object.assign(VGB.style,{position:'absolute',left:'auto',right:'0',top:'12%',bottom:'0',width:'26%',maxHeight:'none',overflowY:'auto',zIndex:'3',background:'#3b2a48e6',marginTop:'0',flex:'none'})}
  else if(!inn&&w&&VGB.previousElementSibling!=w){w.insertAdjacentElement('afterend',VGB);Object.assign(VGB.style,{position:'static',left:'auto',right:'auto',top:'auto',bottom:'auto',width:'300px',overflowY:'auto',flex:'none',background:'#3b2a48',marginTop:'8px'})}
  VGB.style.display=on?'flex':'none';if(on)VGB.querySelectorAll('button').forEach(b=>{b.style.boxShadow=b.dataset.vg==HZ?'0 0 0 3px '+(Math.floor(clock*4)%2?'#ffd166':'#fff'):'none';b.style.opacity=SOUP&&SOUP.ing.includes(b.dataset.vg.slice(3))?.45:1})}
-function vgAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0d0',210,240);SFX.bad()};if(SOUP&&SOUP.t>=0)return bad('Суп уже варится');
+function vgAdd(k){if(!G||G.ph!='play'||(pause&&!ov.classList.contains('chat')))return;const bad=t=>{toast(t,'#ffd0d0',210,240);SFX.bad()};if(SOUP&&SOUP.t>=0)return bad('Суп уже варится');
  if(k=='egg'&&!(SOUP&&SOUP.ing.includes(k))){if(!EGB)return bad('Сначала свари яйцо: нажми на яйца');if(!EGB.done)return bad('Яйцо ещё варится')}
  SOUP=SOUP||{ing:[],t:-1};if(SOUP.ing.includes(k))return bad('Уже есть');if(k=='egg')EGB=null;if(SOUP.ing.length>=6)return bad('Кастрюля полна');SOUP.ing.push(k);SFX.chop();toast(VGN[k],'#fff',210,240)}
-function icAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};
+function icAdd(k){if(!G||G.ph!='play'||(pause&&!ov.classList.contains('chat')))return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};
  if(k.startsWith('cn_')){if(ICE)return bad('Рожок уже есть');ICE={cone:k.slice(3),ing:[]};SFX.put();toast(CNN[ICE.cone],'#fff',331,280);return}
  if(!ICE)return bad('Сначала возьми рожок');if(ICE.ing.includes(k))return bad('Уже есть');const sc=ICE.ing.filter(i=>ICS[i]).length;
  if(ICS[k]){if(sc>=2)return bad('Больше двух шариков не влезет');if(ICE.ing.some(i=>!ICS[i]))return bad('Шарики — до соуса и посыпок')}else if(!sc)return bad('Сначала шарик мороженого');
  if(ICS[k])an.scoop=.45;ICE.ing.push(k);SFX.put();toast(ICN[k],'#fff',331,280)}
-function smAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};if(BL&&BL.t>=0)return bad(BL.done?'Сначала налей коктейль':'Блендер работает…');
+function smAdd(k){if(!G||G.ph!='play'||(pause&&!ov.classList.contains('chat')))return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};if(BL&&BL.t>=0)return bad(BL.done?'Сначала налей коктейль':'Блендер работает…');
  BL=BL||{ing:[],t:-1,done:0};if(BL.ing.includes(k))return bad('Уже есть');if(BL.ing.length>=4)return bad('Блендер полон');BL.ing.push(k);SFX.put();toast(FRN[k],'#fff',331,280)}
-function pzAdd(k){if(!G||G.ph!='play'||pause)return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};if(!PZ)return bad('Сначала возьми основу');
+function pzAdd(k){if(!G||G.ph!='play'||(pause&&!ov.classList.contains('chat')))return;const bad=t=>{toast(t,'#ffd0d0',331,280);SFX.bad()};if(!PZ)return bad('Сначала возьми основу');
  if(PZS[k]){if(PZ.sc)return bad('Соус уже есть');PZ.sc=k;SFX.pour()}else{if(!PZ.sc)return bad('Сначала соус');if(PZ.ing.includes(k))return bad('Уже есть');PZ.ing.push(k);SFX.put()}toast(PZN[k],'#fff',331,280)}
 function cfRow(){const w=document.getElementById('cfw');if(!w)return;if(w.parentElement.id!='cfrow'){const r=document.createElement('div');r.id='cfrow';w.parentNode.insertBefore(r,w);r.appendChild(w)}const r=w.parentElement,inn=sec.classList.contains('vfs')||!!document.fullscreenElement;['cfpz','cfsm','cfic','cfck','cfvg'].forEach(i=>{const b=document.getElementById(i);if(b&&b.parentElement==r&&!inn)b.style.maxHeight=Math.max(120,w.offsetHeight)+'px'})}
 function draw(){cfRow();pzBar();smBar();icBar();vgBar();ckBar();HZ=null;x.imageSmoothingEnabled=false;drawHall();drawCust();drawTable();drawBubble();drawHint();hud();drawFT();
@@ -6158,15 +6158,15 @@ function startScreen(){const d=S.d,n=Math.min(4+d,12),news=[];
  if(d==4)news.push('Гости заказывают напиток и бутерброд вместе.');
  if(isLD(d))news.push('🍝 Сегодня ОБЕДЕННЫЙ ДЕНЬ! В кастрюле варим макароны и яйца, на доске режем овощи для салата и соуса. Соль и перец — как попросит гость.');
  if(isPD(d))news.push('🥞 Сегодня БЛИННЫЙ ДЕНЬ! Мука, яйца и сахар — в миску, размешай и вылей на сковороду. Готовые блинчики полей мёдом и добавь клубнику, чернику или масло — как попросит гость.');
- if(isVGD(d))news.push('🍲 Сегодня ДЕНЬ СУПОВ! Кнопками под кухней положи овощи в кастрюлю, нажми на кастрюлю — варить, а когда шкала в зелёной зоне — ещё раз, чтобы налить. Рецепты — в книге.');
+ if(isVGD(d))news.push('🍲 Сегодня ДЕНЬ СУПОВ! Кнопками на панели ингредиентов положи овощи в кастрюлю, нажми на кастрюлю — варить, а когда шкала в зелёной зоне — ещё раз, чтобы налить. Рецепты — в книге.');
  if(d>=4&&!isVGD(d))news.push('Следующий день супов — день '+nextD(d,isVGD)+'.');
- if(isID(d))news.push('🍦 Сегодня ДЕНЬ МОРОЖЕНОГО! Кнопками под кухней: рожок, шарик из лотка, соус и посыпки. Потом нажми на рожок — он встанет на поднос. Гости заказывают мороженое по названию — рецепты в книге.');
+ if(isID(d))news.push('🍦 Сегодня ДЕНЬ МОРОЖЕНОГО! Кнопками на панели ингредиентов: рожок, шарик из лотка, соус и посыпки. Потом нажми на рожок — он встанет на поднос. Гости заказывают мороженое по названию — рецепты в книге.');
  if(d>=4&&!isID(d))news.push('Следующий день мороженого — день '+nextD(d,isID)+'.');
- if(isMD(d))news.push('🍹 Сегодня ДЕНЬ КОКТЕЙЛЕЙ! Кнопками под кухней положи фрукты в блендер, нажми на блендер — взбить, потом ещё раз — налить. Гости заказывают коктейль по названию — рецепты в книге.');
+ if(isMD(d))news.push('🍹 Сегодня ДЕНЬ КОКТЕЙЛЕЙ! Кнопками на панели ингредиентов положи фрукты в блендер, нажми на блендер — взбить, потом ещё раз — налить. Гости заказывают коктейль по названию — рецепты в книге.');
  if(d>=4&&!isMD(d))news.push('Следующий день коктейлей — день '+nextD(d,isMD)+'.');
- if(isZD(d))news.push('🍕 Сегодня ДЕНЬ ПИЦЦЫ! Возьми основу, добавь соус, сыр и начинки кнопками под кухней, нажми на пиццу — она уйдёт в духовку. Гости заказывают пиццу по названию — рецепты в книге.');
+ if(isZD(d))news.push('🍕 Сегодня ДЕНЬ ПИЦЦЫ! Возьми основу, добавь соус, сыр и начинки кнопками на панели ингредиентов, нажми на пиццу — она уйдёт в духовку. Гости заказывают пиццу по названию — рецепты в книге.');
  if(d>=4&&!isZD(d))news.push('Следующий день пиццы — день '+nextD(d,isZD)+'.');
- if(isCD(d))news.push('🎂 Сегодня ДЕНЬ ТОРТОВ! Мука, яйца, сахар и масло — в миску, размешай и вылей в форму. Форму — в духовку, испечённый бисквит — на тарелку и укрась по рецепту кнопками под кухней. У кого день рождения — не забудь свечки!');
+ if(isCD(d))news.push('🎂 Сегодня ДЕНЬ ТОРТОВ! Мука, яйца, сахар и масло — в миску, размешай и вылей в форму. Форму — в духовку, испечённый бисквит — на тарелку и укрась по рецепту кнопками на панели ингредиентов. У кого день рождения — не забудь свечки!');
  if(d>=4&&!isPD(d))news.push('Следующий блинный день — день '+nextD(d,isPD)+'.');
  if(d>=4&&!isCD(d))news.push('Следующий день тортов — день '+nextD(d,isCD)+'.');
  openOv(`<h3>ДЕНЬ ${d}</h3>${news.map(t=>'<p>'+t+'</p>').join('')}<p>Гостей: ${n} · Цель: ${Math.ceil(n*.6)} верных заказов</p><p>${CO}${S.c}</p><div><button class="cfb g" data-a="go">${PLAY}Открыть кафе</button><button class="cfb y" data-a="shop">Магазин</button><button class="cfb" data-a="book">${BK}Рецепты</button><button class="cfb" data-a="fr">♥ Друзья</button></div>`)}
