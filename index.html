@@ -1813,7 +1813,7 @@ const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Da
 const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz\d+$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
 const rkMo=()=>{const d=new Date();return d.getFullYear()+'_'+String(d.getMonth()+1).padStart(2,'0')};
 function rkMonth(p){const mo=rkMo(),ks=['an','fc','cd','vb','gu','pz','luck','hv'],RECK=['vb','gu'];let b;try{b=JSON.parse(localStorage.getItem('rk_mb'))}catch(e){}
- if(!b||b.mo!=mo){const z=!b&&mo=='2026_12';b={mo,v:{}};ks.forEach(k=>b.v[k]=z?0:+p[k]||0);try{localStorage.setItem('rk_mb',JSON.stringify(b))}catch(e){}}
+ if(!b||b.mo!=mo||(mo=='2026_12'&&!b.z)){const z=mo=='2026_12';b={mo,z:1,v:{}};ks.forEach(k=>b.v[k]=z?0:+p[k]||0);try{localStorage.setItem('rk_mb',JSON.stringify(b))}catch(e){}}
  const o={};ks.forEach(k=>{const c=+p[k]||0,s=+b.v[k]||0;o[k]=k=='luck'?c:RECK.includes(k)?(c>s?c:0):Math.max(0,c-s);p['m'+mo+'_'+k]=o[k]});return o}
 async function push(force){
  if(!user||!ready||!F)return;
@@ -1890,7 +1890,7 @@ const fthImg=()=>{const s=fthSrc();if(!s)return null;const i=document.createElem
 let rkM=1;function rkTabs(){const m=q('#rkm');if(!m.childElementCount)[['1','📅 Топ за месяц'],['0','🏆 За всё время']].forEach(([v,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.m=v;b.textContent=n;b.onclick=()=>{rkM=v=='1';rank(rk)};m.append(b)});const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;if(k=='fc'){const i=fthImg();if(i){b.textContent=' Перышки';b.prepend(i)}}b.onclick=()=>rank(k);t.append(b)})}
 async function rank(k){
  if(!RKS.some(x=>x[0]==k))k='an';rk=k;rkTabs();q('#rkt').querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk==k));const R=RKS.find(x=>x[0]==k);q('#rk-d').textContent=R[3];q('#rk-in').style.display=user?'none':'';
- q('#rkm').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',(b.dataset.m=='1')==!!rkM));const box=q('#rk'),f=rkM?'m'+rkMo()+'_'+k:k;box.textContent='Загрузка…';
+ q('#rkm').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',(b.dataset.m=='1')==!!rkM));const box=q('#rk'),f=rkM&&rkMo()!='2026_12'?'m'+rkMo()+'_'+k:k;box.textContent='Загрузка…';
  try{
   await load();let r=cache[f];
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
