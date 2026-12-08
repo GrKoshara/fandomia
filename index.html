@@ -243,7 +243,7 @@ img.pf{width:38px;height:auto}
 <div id="ac-in" style="display:none"><p id="ac-hi" style="font-size:26px;margin:0"></p><p id="ac-stt" class="m"></p>
 <div class="row"><input id="ac-nn" placeholder="Новый ник" maxlength="16" style="width:200px"><button class="btn" id="ac-ns" style="font-size:15px;padding:6px 16px">Сменить ник</button></div><button class="btn" id="ac-lo">Выйти</button></div>
 <p id="ac-sy" class="m"></p>
-<div class="row rk-t" id="rkt"></div><p class="m" id="rk-d"></p><ul id="rk"></ul></section>
+<div class="row rk-t" id="rkm"></div><div class="row rk-t" id="rkt"></div><p class="m" id="rk-d"></p><ul id="rk"></ul></section>
 <section id="puzzle" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>Пазл дня</h2><p class="m">Каждый день — новый пазл, угадаешь откуда эта сцена?</p><p id="pzp" class="m"></p><button class="btn" id="pfs">⛶ Полный экран</button><div id="pzw"><div class="pzr"><button class="pza l" data-t="pzu">‹</button><div id="pzu" class="pzs"></div><button class="pza r" data-t="pzu">›</button></div><div id="pzt"></div><div class="pzr"><button class="pza l" data-t="pzd">‹</button><div id="pzd" class="pzs"></div><button class="pza r" data-t="pzd">›</button></div></div><div id="pnext" style="display:none"><b>Приходи завтра за новым пазлом</b><span id="pcd"></span></div><div id="pans"><h3>Угадаешь название фильма или сериала?</h3><input id="pin" placeholder="Название сериала или фильма" autocomplete="off"><button class="btn" id="pgo">Ответить</button><p id="pmsg"></p><button class="btn" id="pshr" style="display:none">📤 Поделиться результатом</button></div></section>
 <section id="guess" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>Угадай-ка</h2>
 <div id="guStart" class="gbox"><p class="m">Угадай фильм по кадру. С каждым уровнем — всё сложнее.</p><ul class="grul"><li><b style="color:#3fd47f">Лёгкий</b> — назови фильм или сериал, можно с небольшой опечаткой</li><li><b style="color:#ecd9a6">Средний</b> — точное название, по-русски или по-английски</li><li><b style="color:#ff9f5a">Сложный</b> — точное название + сезон, если это сериал</li><li><b style="color:#ff6b8a">Ультра</b> — название + сезон + персонаж</li></ul><p class="m">У тебя 3 жизни. Порядок слов в ответе не важен.</p><button class="btn" id="guGo">🎬 Начать</button></div>
@@ -1811,9 +1811,13 @@ const msg=(t,bad)=>{const e=q('#ac-msg');e.textContent=t||'';e.style.color=bad?'
 const sy=(t,bad)=>{const e=q('#ac-sy');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Date();return b.slice(5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz\d+$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
+const rkMo=()=>{const d=new Date();return d.getFullYear()+'_'+String(d.getMonth()+1).padStart(2,'0')};
+function rkMonth(p){const mo=rkMo(),ks=['an','fc','cd','vb','gu','pz','luck','hv'],RECK=['vb','gu'];let b;try{b=JSON.parse(localStorage.getItem('rk_mb'))}catch(e){}
+ if(!b||b.mo!=mo){b={mo,v:{}};ks.forEach(k=>b.v[k]=+p[k]||0);try{localStorage.setItem('rk_mb',JSON.stringify(b))}catch(e){}}
+ const o={};ks.forEach(k=>{const c=+p[k]||0,s=+b.v[k]||0;o[k]=k=='luck'?c:RECK.includes(k)?(c>s?c:0):Math.max(0,c-s);p['m'+mo+'_'+k]=o[k]});return o}
 async function push(force){
  if(!user||!ready||!F)return;
- const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,gu:Math.max(0,+localStorage.getItem('gu_best')||0),hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},key=JSON.stringify([p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.gu,p.hv,p.sv,p.av,p.bd]);
+ const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,gu:Math.max(0,+localStorage.getItem('gu_best')||0),hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},mm=rkMonth(p),key=JSON.stringify([mm,p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.gu,p.hv,p.sv,p.av,p.bd]);
  if(force!==true&&key==lastSent)return;
  try{await F.setDoc(F.doc(F.db,'players',user.uid),p,{merge:true});lastSent=key;lastAt=Date.now();try{localStorage.setItem('cl_uid',user.uid);localStorage.setItem('cl_t',String(p.t))}catch(e){}sy('✓ Сохранено в облаке');cache={}}catch(e){sy('⚠ Не удалось сохранить: '+em(e),1)}
 }
@@ -1883,10 +1887,10 @@ async function boot(){
 const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['gu','🎯 Угадайка','🎯','Лучший рекорд в угадайке'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
 const fthSrc=()=>{try{if(typeof FTH!='undefined'&&FTH)return FTH}catch(e){}const i=document.querySelector('#ftc img.fti,#cln img.fti');return i&&i.getAttribute('src')||''};
 const fthImg=()=>{const s=fthSrc();if(!s)return null;const i=document.createElement('img');i.className='fti rkf';i.alt='';i.src=s;return i};
-function rkTabs(){const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;if(k=='fc'){const i=fthImg();if(i){b.textContent=' Перышки';b.prepend(i)}}b.onclick=()=>rank(k);t.append(b)})}
+let rkM=1;function rkTabs(){const m=q('#rkm');if(!m.childElementCount)[['1','📅 Топ за месяц'],['0','🏆 За всё время']].forEach(([v,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.m=v;b.textContent=n;b.onclick=()=>{rkM=v=='1';rank(rk)};m.append(b)});const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;if(k=='fc'){const i=fthImg();if(i){b.textContent=' Перышки';b.prepend(i)}}b.onclick=()=>rank(k);t.append(b)})}
 async function rank(k){
  if(!RKS.some(x=>x[0]==k))k='an';rk=k;rkTabs();q('#rkt').querySelectorAll('[data-rk]').forEach(b=>b.classList.toggle('on',b.dataset.rk==k));const R=RKS.find(x=>x[0]==k);q('#rk-d').textContent=R[3];q('#rk-in').style.display=user?'none':'';
- const box=q('#rk'),f=k;box.textContent='Загрузка…';
+ q('#rkm').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',(b.dataset.m=='1')==!!rkM));const box=q('#rk'),f=rkM?'m'+rkMo()+'_'+k:k;box.textContent='Загрузка…';
  try{
   await load();let r=cache[f];
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
