@@ -1687,7 +1687,7 @@ function guLoad(){const q=gu.run[gu.i],T=GT[q.t];gu.lock=false;
 function guAns(q){const n=q.n[0]+(q.n[1]?' / '+q.n[1]:'');return '«'+n+'»'+(q.t==4&&q.c.length?', персонаж: '+q.c[0]:'')}
 function guSubmit(){if(gu.lock)return;const q=gu.run[gu.i],v=$('#guIn').value;if(!v.trim()){$('#guMsg').textContent='Напиши ответ 🙂';return}
  const R=gCheck(q,v),ok=R.title&&R.season&&R.char,M=$('#guMsg');
- if(ok){gu.lock=true;gu.done++;if(gu.done>guBest()){try{localStorage.setItem('gu_best',gu.done)}catch(e){}}guRec();
+ if(ok){gu.lock=true;gu.done++;if(gu.done>guBest()){try{localStorage.setItem('gu_best',gu.done)}catch(e){}try{window.cloudPush&&cloudPush()}catch(e){}}guRec();
   M.style.color='#bfffc7';M.textContent='✅ Верно! '+guAns(q);$('#guIn').disabled=$('#guOk').disabled=true;$('#guSkip').style.display='none';
   const nx=$('#guNx');nx.textContent=gu.i+1>=gu.run.length?'Финал 🎉':'Дальше →';nx.style.display='';return}
  gu.lives--;$('#guLife').textContent='❤️'.repeat(gu.lives)+'🖤'.repeat(3-gu.lives);guSkUi();
@@ -1813,7 +1813,7 @@ const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Da
 const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz\d+$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
 async function push(force){
  if(!user||!ready||!F)return;
- const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},key=JSON.stringify([p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.hv,p.sv,p.av,p.bd]);
+ const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,gu:Math.max(0,+localStorage.getItem('gu_best')||0),hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},key=JSON.stringify([p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.gu,p.hv,p.sv,p.av,p.bd]);
  if(force!==true&&key==lastSent)return;
  try{await F.setDoc(F.doc(F.db,'players',user.uid),p,{merge:true});lastSent=key;lastAt=Date.now();try{localStorage.setItem('cl_uid',user.uid);localStorage.setItem('cl_t',String(p.t))}catch(e){}sy('✓ Сохранено в облаке');cache={}}catch(e){sy('⚠ Не удалось сохранить: '+em(e),1)}
 }
@@ -1880,7 +1880,7 @@ async function boot(){
  try{await load();F.onAuthStateChanged(F.auth,async u=>{user=u;ready=false;if(u){amClose();sy('Синхронизация…');try{await sync()}catch(e){sy('⚠ '+em(e),1)}}else amOpen();render()})}
  catch(e){booted=0;sy('⚠ Не удалось подключиться к серверу. Проверь интернет.',1)}
 }
-const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
+const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['gu','🎯 Угадайка','🎯','Лучший рекорд в угадайке'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
 const fthSrc=()=>{try{if(typeof FTH!='undefined'&&FTH)return FTH}catch(e){}const i=document.querySelector('#ftc img.fti,#cln img.fti');return i&&i.getAttribute('src')||''};
 const fthImg=()=>{const s=fthSrc();if(!s)return null;const i=document.createElement('img');i.className='fti rkf';i.alt='';i.src=s;return i};
 function rkTabs(){const t=q('#rkt');if(t.childElementCount)return;RKS.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn';b.dataset.rk=k;b.textContent=n;if(k=='fc'){const i=fthImg();if(i){b.textContent=' Перышки';b.prepend(i)}}b.onclick=()=>rank(k);t.append(b)})}
