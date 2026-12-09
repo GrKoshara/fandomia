@@ -1895,7 +1895,7 @@ async function rank(k){
  try{
   await load();let r=cache[f];
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
-  box.textContent='';const OV=rkM&&rkMo()=='2026_12'&&k=='pz'?{'николас':0,'чай':1,'super lady':0,'superlady':0}:null;const rows=(OV?r.r.map(x=>{const n=String(x.name||'').trim().toLowerCase();return n in OV?Object.assign({},x,{[f]:OV[n]}):x}).sort((a,b)=>b[f]-a[f]):r.r).filter(x=>x[f]>0);
+  box.textContent='';const OV=rkM&&rkMo()=='2026_12'&&k=='pz'?{'николас':2,'чай':1,'super lady':4,'superlady':4}:null;const rows=(OV?r.r.map(x=>{const n=String(x.name||'').trim().toLowerCase();return n in OV?Object.assign({},x,{[f]:Math.max(0,(+x[f]||0)-OV[n])}):x}).sort((a,b)=>b[f]-a[f]):r.r).filter(x=>x[f]>0);
   if(!rows.length){box.textContent='Пока никого — стань первым!';return}
   rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' '+R[2];if(f=='fc'){const fi=fthImg();if(fi){b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' ';b.append(fi)}}li.append(a,b);box.append(li)})
  }catch(e){box.textContent='Не удалось загрузить рейтинг ('+(e.code||'нет связи')+')'}
