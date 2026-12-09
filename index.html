@@ -4787,7 +4787,7 @@ function mpFb(){const c=document.createElement('canvas');c.width=12;c.height=20;
  const r=document.createElement('canvas');r.width=12;r.height=20;const rg=r.getContext('2d');rg.drawImage(c,0,0);rg.globalCompositeOperation='source-atop';rg.fillStyle='rgba(255,0,0,.55)';rg.fillRect(0,0,12,20);return{c,red:r,w:12,h:20}}
 function mpOthers(){if(!MP||!pl)return;const s=2.3,dw=SPR.w*s,dh=SPR.h*s;
  for(const id in MP.o){const o=MP.o[id];if(!o.on||o.out)continue;const cx=o.dx-cam+pl.w/2,by=o.dy+pl.h;if(cx<-90||cx>W+90)continue;const sp=MP.spec&&id===MP.tgt;
-  x.save();x.globalAlpha=sp?1:.85;x.shadowColor=MPC[o.i%MPC.length];x.shadowBlur=14;x.translate(cx,by);x.scale(o.f<0?-1:1,1);x.drawImage(mpTint(o.i),-dw/2,-dh,dw,dh);x.restore();
+  x.save();x.globalAlpha=sp?1:.85;x.shadowColor=MPC[o.i%MPC.length];x.shadowBlur=14;{const run=!o.air&&(Math.abs(o.vx)>30||sp),bob=run?Math.abs(Math.sin(t*16+o.i))*-4:0;let sx=1,sy=1;if(o.air){if((o.vyE||0)<0){sx=.92;sy=1.1}else{sx=1.05;sy=.96}}x.translate(cx,by+bob);x.scale((o.f<0?-1:1)*sx,sy);if(o.spin>0){x.translate(0,-dh/2);x.rotate((1-o.spin/.38)*Math.PI*2*(o.f<0?-1:1));x.translate(0,dh/2)}}x.drawImage(mpTint(o.i),-dw/2,-dh,dw,dh);x.restore();
   x.save();x.font='bold 13px sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.fillStyle=MPC[o.i%MPC.length];x.globalAlpha=sp?1:.8;x.strokeText(o.n,cx,by-dh-6);x.fillText(o.n,cx,by-dh-6);x.restore()}}
 const mpAlive=()=>Object.keys(MP.o).filter(u=>{const o=MP.o[u];return o.on&&!o.out&&!o.fd});
 function mpCycle(){const a=mpAlive();if(!a.length)return;MP.tgt=a[(a.indexOf(MP.tgt)+1)%a.length]}
@@ -4822,7 +4822,7 @@ function mpMount(box,cfg){mpKill();const cvs=box.querySelector('canvas'),mx=cvs.
   const dt=Math.min(.033,(ts-(last2||ts))/1000);last2=ts;const D=cfg.get(),np=performance.now();
   D.ids.forEach((u,i)=>{if(u===cfg.me)return;const p=D.p[u],o=me.o[u]||(me.o[u]={i,n:D.names[u]||'?',dx:0,dy:0,x:0,y:0,vx:0,at:np,f:1,on:0,out:0,fd:0});o.i=i;o.n=D.names[u]||o.n;
    if(p){if(p.x!=null&&p.x!==o.x){const dv=Math.max(.15,(np-o.at)/1000);o.vx=cl((p.x-o.x)/dv,-300,900);o.x=p.x;o.at=np;if(!o.on){o.dx=p.x;o.on=1;o.vx=0}}if(p.y!=null)o.y=p.y;o.f=p.f||1;o.out=p.o!=null;o.fd=!!p.fd}
-   const tx=o.x+(o.out||o.fd?0:o.vx*Math.min(.6,(np-o.at)/1000));o.dx+=(tx-o.dx)*Math.min(1,dt*10);o.dy+=(o.y-o.dy)*Math.min(1,dt*14)});
+   const tx=o.x+(o.out||o.fd?0:o.vx*Math.min(.6,(np-o.at)/1000));o.dx+=(tx-o.dx)*Math.min(1,dt*10);o.dy+=(o.y-o.dy)*Math.min(1,dt*14);{const vy=(o.dy-(o.pdy==null?o.dy:o.pdy))/Math.max(dt,.001);o.pdy=o.dy;o.vyE=vy;const air=Math.abs(vy)>40;if(air){o.airT=(o.airT||0)+dt;if(vy<-300&&o.airT>.14&&!(o.spin>0)&&o.cdS!==1){o.spin=.38;o.cdS=1}}else{o.airT=0;o.cdS=0}if(o.spin>0)o.spin-=dt;o.air=air}});
   const g=go();
   if(g){if(me.spec)mpSpecStep(dt);else{if(st=='play'||st=='die'||st=='win')step(dt);if(st=='win'){me.wt+=dt;if(me.wt>2.5)me.spec=1}}
    if(st=='play'&&np-me.pt>450){me.pt=np;cfg.pos({x:Math.round(pl.x),y:Math.round(pl.y),f:pl.face||1,h:hearts})}}else t+=dt;
