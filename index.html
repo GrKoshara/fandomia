@@ -1811,7 +1811,7 @@ const em=e=>ERR[e&&e.code]||('Ошибка: '+((e&&(e.code||e.message))||e));
 const msg=(t,bad)=>{const e=q('#ac-msg');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const sy=(t,bad)=>{const e=q('#ac-sy');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Date();return b.slice(5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz\d+$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
+const loc=()=>{const ac=(ST.AC||[]).filter(k=>/^pz(d[\w-]+|\d+)$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
 const rkMo=()=>{const d=new Date();return d.getFullYear()+'_'+String(d.getMonth()+1).padStart(2,'0')};
 function rkMonth(p){const mo=rkMo(),ks=['an','fc','cd','vb','gu','pz','luck','hv'],RECK=['vb','gu'];let b;try{b=JSON.parse(localStorage.getItem('rk_mb'))}catch(e){}
  if(!b||b.mo!=mo||(mo=='2026_12'&&!b.z)){const z=mo=='2026_12';b={mo,z:1,v:{}};ks.forEach(k=>b.v[k]=z?0:+p[k]||0);try{localStorage.setItem('rk_mb',JSON.stringify(b))}catch(e){}}
@@ -1860,7 +1860,7 @@ async function sync(){
  const snap=await F.getDoc(F.doc(F.db,'players',user.uid)),c=snap.exists()?snap.data():null;
  let linked=false,ct=0;try{linked=localStorage.getItem('cl_uid')==user.uid;ct=+localStorage.getItem('cl_t')||0}catch(e){}
  if(c){
-  ST.AC=[...new Set([...(ST.AC||[]),...(c.ach||[]).filter(k=>/^(pz\d+|picasso)$/.test(k))])];
+  ST.AC=[...new Set([...(ST.AC||[]),...(c.ach||[]).filter(k=>/^(pz(d[\w-]+|\d+)|picasso)$/.test(k))])];
   if((c.ach||[]).includes('luck'))ST.A=1;
   ST.R=Math.max(+ST.R||0,+c.rec||0);
   if(!linked)ST.L=Math.max(+ST.L||0,+c.luck||0);else if((+c.t||0)>ct)ST.L=+c.luck||0;
