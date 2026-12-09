@@ -4781,13 +4781,13 @@ function loop(ts){raf=requestAnimationFrame(loop);try{mus()}catch(e){}const dt=M
 /* ---------- управление ---------- */
 /* ---------- забег в комнатах: все бегут по одной трассе ---------- */
 const MPC=['#ff4040','#ffd02e','#3fd16b','#3fa4ff','#b46bff','#ff8f3a','#26d9c4','#ff6bd0'],mpTints={};
-function mpTint(i){const col=MPC[i%MPC.length],c0=mpTints[col];if(c0&&c0.s===SPR)return c0.c;const c=document.createElement('canvas');c.width=SPR.w;c.height=SPR.h;const g=c.getContext('2d');g.filter='grayscale(1) brightness(1.15) contrast(.9)';g.drawImage(SPR.c,0,0);g.filter='none';g.globalCompositeOperation='source-atop';g.globalAlpha=.5;g.fillStyle=col;g.fillRect(0,0,c.width,c.height);mpTints[col]={s:SPR,c};return c}
+function mpTint(i){const col=MPC[i%MPC.length],c0=mpTints[col];if(c0&&c0.s===SPR)return c0.c;const c=document.createElement('canvas');c.width=SPR.w;c.height=SPR.h;const g=c.getContext('2d');g.filter='grayscale(.6) brightness(1.7) contrast(1.05)';g.drawImage(SPR.c,0,0);g.filter='none';g.globalCompositeOperation='source-atop';g.globalAlpha=.5;g.fillStyle=col;g.fillRect(0,0,c.width,c.height);mpTints[col]={s:SPR,c};return c}
 function mpFb(){const c=document.createElement('canvas');c.width=12;c.height=20;const g=c.getContext('2d'),f=(col,a,b,w,h)=>{g.fillStyle=col;g.fillRect(a,b,w,h)};
  f('#3b2a48',2,0,8,2);f('#3b2a48',1,2,10,5);f('#f6c9a0',3,4,6,5);f('#3b2a48',3,5,1,1);f('#3b2a48',8,5,1,1);f('#ff7ab8',2,9,8,6);f('#f6c9a0',0,10,2,4);f('#f6c9a0',10,10,2,4);f('#4a6fe0',3,15,3,5);f('#4a6fe0',6,15,3,5);
  const r=document.createElement('canvas');r.width=12;r.height=20;const rg=r.getContext('2d');rg.drawImage(c,0,0);rg.globalCompositeOperation='source-atop';rg.fillStyle='rgba(255,0,0,.55)';rg.fillRect(0,0,12,20);return{c,red:r,w:12,h:20}}
 function mpOthers(){if(!MP||!pl)return;const s=2.3,dw=SPR.w*s,dh=SPR.h*s;
  for(const id in MP.o){const o=MP.o[id];if(!o.on||o.out)continue;const cx=o.dx-cam+pl.w/2,by=o.dy+pl.h;if(cx<-90||cx>W+90)continue;const sp=MP.spec&&id===MP.tgt;
-  x.save();x.globalAlpha=sp?1:.55;x.translate(cx,by);x.scale(o.f<0?-1:1,1);x.drawImage(mpTint(o.i),-dw/2,-dh,dw,dh);x.restore();
+  x.save();x.globalAlpha=sp?1:.85;x.shadowColor=MPC[o.i%MPC.length];x.shadowBlur=14;x.translate(cx,by);x.scale(o.f<0?-1:1,1);x.drawImage(mpTint(o.i),-dw/2,-dh,dw,dh);x.restore();
   x.save();x.font='bold 13px sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.fillStyle=MPC[o.i%MPC.length];x.globalAlpha=sp?1:.8;x.strokeText(o.n,cx,by-dh-6);x.fillText(o.n,cx,by-dh-6);x.restore()}}
 const mpAlive=()=>Object.keys(MP.o).filter(u=>{const o=MP.o[u];return o.on&&!o.out&&!o.fd});
 function mpCycle(){const a=mpAlive();if(!a.length)return;MP.tgt=a[(a.indexOf(MP.tgt)+1)%a.length]}
