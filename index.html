@@ -2851,7 +2851,7 @@ if(RQ)setTimeout(()=>{const b=document.querySelector('[data-go="rooms"]');if(b)b
 function hb(){if(!room||!room.members[me.id])return;const n=Date.now(),o={['members.'+me.id+'.t']:n};if(room.host==me.id){o.upd=n;for(const[i,m]of Object.entries(room.members))if(i!=me.id&&n-m.t>150000)o['members.'+i]=F.deleteField()}upd(o).catch(()=>{})}
 q('#rm-cs').onclick=async()=>{const i=q('#rm-ci'),x=i.value.trim();if(!x||!rid)return;i.value='';try{await F.addDoc(F.collection(F.db,'rooms',rid,'chat'),{u:me.id,n:me.n,x,t:F.serverTimestamp(),b:bdOn()?1:0})}catch(e){fail(e)}};
 q('#rm-ci').onkeydown=e=>{if(e.key=='Enter')q('#rm-cs').click()};
-function onRoom(){const c={...room,upd:0,members:Object.fromEntries(Object.entries(room.members).map(([k,v])=>[k,{...v,t:0,rc:0}]))},sig=JSON.stringify(c);if(sig!=lastSig){lastSig=sig;draw()}if(room.status=='play'&&pSt!==undefined&&pSt!='play')showBan();pSt=room.status;hostWatch()}
+function onRoom(){const c={...room,upd:0,members:Object.fromEntries(Object.entries(room.members).map(([k,v])=>[k,{...v,t:0,rc:0}]))};if(room.game=='vrun'&&room.vr&&room.vr.p)c.vr={...room.vr,p:Object.fromEntries(Object.entries(room.vr.p).map(([k,v])=>[k,{o:v.o,fd:v.fd,ft:v.ft?1:0}]))};const sig=JSON.stringify(c);if(sig!=lastSig){lastSig=sig;draw()}if(room.status=='play'&&pSt!==undefined&&pSt!='play')showBan();pSt=room.status;hostWatch()}
 const rankG=()=>Object.entries(room.members).sort((a,b)=>((b[1].gs||0)-(a[1].gs||0))||((a[1].gt||0)-(b[1].gt||0))).map(x=>x[0]);
 function draw(){const r=room,mem=r.members,ids=Object.keys(mem),host=r.host==me.id,md=r.md||{};
  q('#rm-t').textContent=(r.locked?'🔒 ':'🌐 ')+r.name;
