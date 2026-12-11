@@ -1547,12 +1547,12 @@ async function pzInitTMDB(n){
 if(PZS.d==td()&&PZS.i==-1&&PZS.dyn&&PZS.dyn.img){DYNCUR=PZS.dyn;pzLoadImg(PZS.dyn.img,n,-1);return}
 try{
 const page=1+((n*7919+13)%40);
-const b=await(await pzFetch(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB}&language=ru-RU&sort_by=popularity.desc&certification_country=US&certification.lte=PG-13&include_adult=false&vote_count.gte=600&page=${page}`)).json();
+const b=await(await pzFetch(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB}&language=ru-RU&sort_by=vote_count.desc&certification_country=US&certification.lte=PG-13&include_adult=false&vote_count.gte=600&page=${page}`)).json();
 const res=(b.results||[]).filter(m=>m.backdrop_path||m.poster_path);
 if(!res.length)throw 0;
 const mv=res[((n*97)%res.length+res.length)%res.length];
 const im=await(await pzFetch(`https://api.themoviedb.org/3/movie/${mv.id}/images?api_key=${TMDB}`)).json();
-let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt0=bk.filter(x=>!x.iso_639_1);if(nt0.length)bk=nt0;
+let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt0=bk.filter(x=>!x.iso_639_1);if(nt0.length)bk=nt0;bk=bk.slice().sort((a,b)=>a.file_path<b.file_path?-1:1);
 const path=bk.length?bk[((n*13)%bk.length+bk.length)%bk.length].file_path:(mv.backdrop_path||mv.poster_path);
 const url='https://image.tmdb.org/t/p/w780'+path;
 let alt=[mv.title,mv.original_title];
