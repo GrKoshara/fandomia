@@ -6397,7 +6397,7 @@ function mount(el,cfg){
  const killS=s=>{if(!s.alive)return;s.alive=0;drop(s);if(s.bot){s.respawn=t+2+Math.random()*3}};
  function step(s,dt){
   const can=s.pts.length>6,sp=(s.boost&&can)?BOOST:BASE;
-  const mt=(3.8-Math.min(1.8,s.pts.length/110))*dt;s.a+=Math.max(-mt,Math.min(mt,angD(s.ta,s.a)));
+  const mt=(5.8-Math.min(2.1,s.pts.length/90))*dt;s.a+=Math.max(-mt,Math.min(mt,angD(s.ta,s.a)));
   const h=s.pts[0];h.x+=Math.cos(s.a)*sp*dt;h.y+=Math.sin(s.a)*sp*dt;s.x=h.x;s.y=h.y;
   for(let i=1;i<s.pts.length;i++){const p=s.pts[i],q=s.pts[i-1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy);if(dd>SEG){const k=(dd-SEG)/dd;p.x+=dx*k;p.y+=dy*k}}
   if(s.boost&&can){s.bc+=dt;if(s.bc>.16){s.bc=0;const tl=s.pts.pop();addFood(tl.x,tl.y,1,s.col)}}
@@ -6586,4 +6586,4 @@ const sec=document.getElementById('worm');
 if(sec){let k=null;const box=sec.querySelector('#wmw');const upd=()=>{const on=sec.classList.contains('on');if(on&&!k){let nm='Ты';try{nm=(window.fdMe&&window.fdMe.n)||(window.fdMe&&window.fdMe.name)||'Ты'}catch(e){}k=mount(box,{solo:1,name:String(nm).slice(0,14)})}else if(!on&&k){k();k=null;box.innerHTML=''}};
  new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});upd()}
 })();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.13-10</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.13-11</div></body></html>
