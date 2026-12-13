@@ -2708,7 +2708,7 @@ const DSYNC=()=>{const pg=document.getElementById('detective');return pg&&pg.cla
 setTimeout(()=>{const pg=document.getElementById('detective');if(pg)new MutationObserver(()=>{if(pg.classList.contains('on')){window.MUS&&MUS.enter();DBG.on()}else{window.MUS&&MUS.leave();DBG.off()}}).observe(pg,{attributes:true,attributeFilter:['class']})},0);
 
 ['fog','rebus','chrono','tof','hol','pbat','cmtq','detective'].forEach(id=>main.insertAdjacentHTML('beforeend',`<section id="${id}" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>${GM[id].title}</h2><div class="gslot"></div></section>`));
-const CAB=[['puzzle','🧩','ПАЗЛ','#34d6ff','Собери пазл и угадай из какого фильма эта сцена. За каждый угаданный — достижение!'],['guess','🎬','УГАДАЙ-КА','#ff4fd8','По кадру назови фильм или сериал. Чем больше называешь — тем тяжелее становится.'],['luck','🍀','УДАЧА','#5dff7a','Копи удачу кликами: бывают джекпоты, а бывают потери. Не жми слишком часто!'],['claw','🧸','ХВАТАЛКА','#ff9ad5','Заходи каждый день чтобы выиграть игрушку или одежду для <span class=owlnm>совушки</span>. За проигрыш как утешительный приз разные эффекты на сайт.'],['fog','🌫️','ПОСТЕР В ТУМАНЕ','#b79bff','Попробуй угадать что за фильм, по очертаниям его постера, чем яснее картинка — тем меньше времени на отгадывание.'],['rebus','🧠','ЭМОДЗИ-РЕБУС','#ffd84a','Даётся несколько эмодзи через которые нужно понять о каком фильме идёт речь.'],['chrono','📅','ХРОНОЛОГИЯ','#ff8a3d','Рассортируй факты в нужные ячейки, подходящие по-твоему мнению к фильму.'],['tof','✅','ПРАВДА ИЛИ ВЫМЫСЕЛ','#4dffd2','Даётся любой факт о фильме, требуется угадать правда это или ложь.'],['hol','⚔️','БИТВА РЕЙТИНГОВ','#ff5a5a','Какой фильм люди оценили выше? Угадайте.'],['pbat','📊','БИТВА ПОПУЛЯРНОСТИ','#ff9f1c','Из двух фильмов нужно угадать тот, который люди смотрели больше всего!'],['cmtq','💬','ЧЕЙ КОММЕНТАРИЙ?','#34d6a0','Игра даёт отзыв, написанный реальным человеком, нужно угадать под каким фильмом он был написан.'],['race','🏎️','СУПЕРГОНКА','#3b9cff','Выбери машину, трассу и стань самым настоящим гонщиком! Можно играть с друзьями в «Комнатах».'],['detective','🕵️','ДЕТЕКТИВ','#ffb347','Вы — Детектив, нужно рассортировать улики, к каждому фильму подходит только 3, выбирайте с умом!'],['clr','🖌️','РАСКРАСКИ','#c08bff','По номеркам или без, решать вам! Также есть рандомайзер палитр для любителей экстрима.'],['vrun','🍭','СЛАДКИЙ ЗАБЕГ','#ff5fa2','Помоги Ванилопе добраться домой! Прыгай, топчи монстров, собирай конфеты и приглашай её в гости.'],['ttt','❌','КРЕСТИКИ-НОЛИКИ','#4fc3ff','Классика против совы-компьютера: от «легко» до «непобедимо». Вдвоём с другом — в «Комнатах».'],['cafe','☕','ПИКСЕЛЬНОЕ КАФЕ','#ffb35c','Готовь чай, кофе и бутерброды по рецептам, обслуживай гостей и превращай маленькое кафе в самое уютное место!']];
+const CAB=[['puzzle','🧩','ПАЗЛ','#34d6ff','Собери пазл и угадай из какого фильма эта сцена. За каждый угаданный — достижение!'],['guess','🎬','УГАДАЙ-КА','#ff4fd8','По кадру назови фильм или сериал. Чем больше называешь — тем тяжелее становится.'],['luck','🍀','УДАЧА','#5dff7a','Копи удачу кликами: бывают джекпоты, а бывают потери. Не жми слишком часто!'],['claw','🧸','ХВАТАЛКА','#ff9ad5','Заходи каждый день чтобы выиграть игрушку или одежду для <span class=owlnm>совушки</span>. За проигрыш как утешительный приз разные эффекты на сайт.'],['fog','🌫️','ПОСТЕР В ТУМАНЕ','#b79bff','Попробуй угадать что за фильм, по очертаниям его постера, чем яснее картинка — тем меньше времени на отгадывание.'],['rebus','🧠','ЭМОДЗИ-РЕБУС','#ffd84a','Даётся несколько эмодзи через которые нужно понять о каком фильме идёт речь.'],['chrono','📅','ХРОНОЛОГИЯ','#ff8a3d','Рассортируй факты в нужные ячейки, подходящие по-твоему мнению к фильму.'],['tof','✅','ПРАВДА ИЛИ ВЫМЫСЕЛ','#4dffd2','Даётся любой факт о фильме, требуется угадать правда это или ложь.'],['hol','⚔️','БИТВА РЕЙТИНГОВ','#ff5a5a','Какой фильм люди оценили выше? Угадайте.'],['pbat','📊','БИТВА ПОПУЛЯРНОСТИ','#ff9f1c','Из двух фильмов нужно угадать тот, который люди смотрели больше всего!'],['cmtq','💬','ЧЕЙ КОММЕНТАРИЙ?','#34d6a0','Игра даёт отзыв, написанный реальным человеком, нужно угадать под каким фильмом он был написан.'],['race','🏎️','СУПЕРГОНКА','#3b9cff','Выбери машину, трассу и стань самым настоящим гонщиком! Можно играть с друзьями в «Комнатах».'],['detective','🕵️','ДЕТЕКТИВ','#ffb347','Вы — Детектив, нужно рассортировать улики, к каждому фильму подходит только 3, выбирайте с умом!'],['clr','🖌️','РАСКРАСКИ','#c08bff','По номеркам или без, решать вам! Также есть рандомайзер палитр для любителей экстрима.'],['worm','🐍','ЗМЕЙКИ-ПУШИНКИ','#7cff8a','Ползи, собирай пушинки и расти! Тут — против ботов, а в «Комнатах» — с друзьями и ботами.'],['vrun','🍭','СЛАДКИЙ ЗАБЕГ','#ff5fa2','Помоги Ванилопе добраться домой! Прыгай, топчи монстров, собирай конфеты и приглашай её в гости.'],['ttt','❌','КРЕСТИКИ-НОЛИКИ','#4fc3ff','Классика против совы-компьютера: от «легко» до «непобедимо». Вдвоём с другом — в «Комнатах».'],['cafe','☕','ПИКСЕЛЬНОЕ КАФЕ','#ffb35c','Готовь чай, кофе и бутерброды по рецептам, обслуживай гостей и превращай маленькое кафе в самое уютное место!']];
 main.insertAdjacentHTML('beforeend',`<section id="games" class="pg"><button class="btn bk" data-go="home">← На главную</button><h2>🕹 ИГРЫ</h2><p class="m" style="font-size:18px">Выбери автомат и жми START</p><div class="arcs">${CAB.map(([g,e,t,c,d])=>`<div class="arc" data-go="${g}" style="--c:${c}"><div class="mq">${t}</div><div class="scr2"><span>${e}</span><b>PRESS START</b></div><small class="ad">${d}</small><div class="cp"><i class="jy"></i><i class="bt"></i><i class="bt b2"></i></div><div class="coin"></div></div>`).join('')}</div></section>`);
 ['fog','rebus','chrono','tof','hol','pbat','cmtq','detective'].forEach(solo);
 /* ---- Супергонка (3D) ---- */
@@ -2794,8 +2794,8 @@ GM.race3d={lim:240,n:3,lives:0,title:'🏎️ Супергонка',rules:'3D-г
 (()=>{
 const CFG={apiKey:"AIzaSyBJkR997wUG_MOXIyd2sye35twaypD66BE",authDomain:"fandomia-348e1.firebaseapp.com",projectId:"fandomia-348e1",storageBucket:"fandomia-348e1.firebasestorage.app",messagingSenderId:"92531861106",appId:"1:92531861106:web:3a3ef24e7acb72a58fc4eb"};
 const q=s=>document.querySelector(s),sec=q('#rooms');if(!sec)return;
-const GL=[['puzzle','🧩 Пазл по фильмам'],['guess','🎬 Угадай-ка'],['fog','🌫️ Постер в тумане'],['rebus','🧠 Эмодзи-ребус'],['chrono','📅 Хронология'],['tof','✅ Правда или вымысел'],['hol','⚔️ Битва рейтингов'],['pbat','📊 Битва популярности'],['cmtq','💬 Чей комментарий?'],['race3d','🏎️ Супергонка'],['detective','🕵️ Детектив'],['spy','🕶️ Шпион в кино'],['mafia','🎩 Мафия'],['bunker','☢️ Бункер'],['bluff','🃏 Блеф'],['ttt','❌⭕ Крестики-нолики'],['vrun','🍭 Сладкий забег']],ELIM=g=>g=='guess',LIM={fog:40,rebus:90,chrono:180,tof:20,hol:90,pbat:90,cmtq:120,race3d:240,detective:160,puzzle:600},
-HINT={vrun:'Все бегут по одной трассе одновременно. Кто первым добежит до дома Ванилопы — победил. Кто проиграл (кончились сердечки или отстал) — выбывает и наблюдает за остальными. Игра идёт, пока не проиграет последний игрок. Нужно минимум 2 игрока.',ttt:'Только для двоих. Каждый раунд — новая партия, крестики ходят первыми, роли меняются каждый раунд. За победу в партии — очко, у кого больше очков в конце — получает медаль.',bluff:'Всем показывается вопрос с малоизвестным ответом. Каждый придумывает правдоподобный НЕправильный ответ. Потом все варианты (выдумки + правда) перемешиваются, и каждый голосует, какой из них правильный. +2 очка — угадал правду, +1 — за каждого, кто купился на твою выдумку. В конце раунда показывается правильный ответ и чьи были выдумки.',guess:'Таймер — 40 секунд на кадр. Не успел — выбываешь.',fog:'Постер проясняется. Кто первым угадает — берёт раунд.',rebus:'Кто первым расшифрует эмодзи — берёт раунд.',chrono:'Разложи карточки по ячейкам. Проверять можно в любой момент, раунд заканчивается по таймеру (180 с). Побеждает тот, кто первым собрал без ошибок.',tof:'20 секунд на утверждение. Медаль за раунд получает только тот, кто ответил верно и быстрее всех; остальные — «(не успел)».',race3d:'3D-гонка на 2 круга: у каждого своя машина, все соперники видны на трассе вживую. Руль — стрелки или WASD, нитро — Shift (на телефоне — кнопки). Кто первым финишировал — берёт раунд. Нужен интернет (3D-движок), раундов лучше 1–3.',detective:'Вы — Детектив, нужно рассортировать улики, к каждому фильму подходит только 3, выбирайте с умом! Верно или нет — только по кнопке «Готово». Кто первым правильно разложит все улики — берёт раунд. Таймер общий (2:20).',cmtq:'Читай комментарий с Trakt и выбери постер фильма, под которым он оставлен (60 секунд). Медаль за раунд получает тот, кто ответил верно и быстрее всех.',pbat:'Два фильма, 1,5 минуты: выбери тот, который посмотрело больше зрителей (по данным Trakt). Медаль за раунд получает тот, кто ответил верно и быстрее всех.',hol:'Два фильма, 1,5 минуты: выбери тот, у которого выше рейтинг. Ошибся — ждёшь остальных: раунд идёт, пока кто-то не ответит верно или пока не ошибутся все. Медаль за раунд получает тот, кто ответил верно и быстрее всех.',puzzle:'Пазл 5×5 — 25 кусочков. Собери кадр из фильма за 10 минут: нажимай две плитки, чтобы поменять их местами.'};
+const GL=[['puzzle','🧩 Пазл по фильмам'],['guess','🎬 Угадай-ка'],['fog','🌫️ Постер в тумане'],['rebus','🧠 Эмодзи-ребус'],['chrono','📅 Хронология'],['tof','✅ Правда или вымысел'],['hol','⚔️ Битва рейтингов'],['pbat','📊 Битва популярности'],['cmtq','💬 Чей комментарий?'],['race3d','🏎️ Супергонка'],['detective','🕵️ Детектив'],['spy','🕶️ Шпион в кино'],['mafia','🎩 Мафия'],['bunker','☢️ Бункер'],['bluff','🃏 Блеф'],['ttt','❌⭕ Крестики-нолики'],['vrun','🍭 Сладкий забег'],['worm','🐍 Змейки-пушинки']],ELIM=g=>g=='guess',LIM={fog:40,rebus:90,chrono:180,tof:20,hol:90,pbat:90,cmtq:120,race3d:240,detective:160,puzzle:600},
+HINT={worm:'Все ползают по одной арене вместе с ботами. Собирай пушинки и расти, врезался в чужое тело — тебя съели (возродишься с нуля). Зажми ЛКМ или ⚡ — ускорение, но оно тратит длину. Когда время выйдет, побеждает самая длинная змейка (учитывается лучшая длина за раунд).',vrun:'Все бегут по одной трассе одновременно. Кто первым добежит до дома Ванилопы — победил. Кто проиграл (кончились сердечки или отстал) — выбывает и наблюдает за остальными. Игра идёт, пока не проиграет последний игрок. Нужно минимум 2 игрока.',ttt:'Только для двоих. Каждый раунд — новая партия, крестики ходят первыми, роли меняются каждый раунд. За победу в партии — очко, у кого больше очков в конце — получает медаль.',bluff:'Всем показывается вопрос с малоизвестным ответом. Каждый придумывает правдоподобный НЕправильный ответ. Потом все варианты (выдумки + правда) перемешиваются, и каждый голосует, какой из них правильный. +2 очка — угадал правду, +1 — за каждого, кто купился на твою выдумку. В конце раунда показывается правильный ответ и чьи были выдумки.',guess:'Таймер — 40 секунд на кадр. Не успел — выбываешь.',fog:'Постер проясняется. Кто первым угадает — берёт раунд.',rebus:'Кто первым расшифрует эмодзи — берёт раунд.',chrono:'Разложи карточки по ячейкам. Проверять можно в любой момент, раунд заканчивается по таймеру (180 с). Побеждает тот, кто первым собрал без ошибок.',tof:'20 секунд на утверждение. Медаль за раунд получает только тот, кто ответил верно и быстрее всех; остальные — «(не успел)».',race3d:'3D-гонка на 2 круга: у каждого своя машина, все соперники видны на трассе вживую. Руль — стрелки или WASD, нитро — Shift (на телефоне — кнопки). Кто первым финишировал — берёт раунд. Нужен интернет (3D-движок), раундов лучше 1–3.',detective:'Вы — Детектив, нужно рассортировать улики, к каждому фильму подходит только 3, выбирайте с умом! Верно или нет — только по кнопке «Готово». Кто первым правильно разложит все улики — берёт раунд. Таймер общий (2:20).',cmtq:'Читай комментарий с Trakt и выбери постер фильма, под которым он оставлен (60 секунд). Медаль за раунд получает тот, кто ответил верно и быстрее всех.',pbat:'Два фильма, 1,5 минуты: выбери тот, который посмотрело больше зрителей (по данным Trakt). Медаль за раунд получает тот, кто ответил верно и быстрее всех.',hol:'Два фильма, 1,5 минуты: выбери тот, у которого выше рейтинг. Ошибся — ждёшь остальных: раунд идёт, пока кто-то не ответит верно или пока не ошибутся все. Медаль за раунд получает тот, кто ответил верно и быстрее всех.',puzzle:'Пазл 5×5 — 25 кусочков. Собери кадр из фильма за 10 минут: нажимай две плитки, чтобы поменять их местами.'};
 let wK=null;const wKill=()=>{try{vrFsOff()}catch(e){}if(wK){try{wK()}catch(e){}wK=null}};
 function vrFsOff(){const g=document.getElementById('rm-g');if(g)g.classList.remove('vrFS','vrrot');document.documentElement.classList.remove('vfsb');const b=document.getElementById('vr-fs');if(b)b.textContent='⛶ На весь экран';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
 function vrFsOn(){const g=document.getElementById('rm-g');if(!g)return;g.classList.add('vrFS');document.documentElement.classList.add('vfsb');const b=document.getElementById('vr-fs');if(b)b.textContent='✕ Выйти';try{const r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
@@ -2870,7 +2870,7 @@ if(RQ)setTimeout(()=>{const b=document.querySelector('[data-go="rooms"]');if(b)b
 function hb(){if(!room||!room.members[me.id])return;const n=Date.now(),o={['members.'+me.id+'.t']:n};if(room.host==me.id){o.upd=n;for(const[i,m]of Object.entries(room.members))if(i!=me.id){if(m.go){if(n-m.t>1800000)o['members.'+i]=F.deleteField()}else if(n-m.t>120000){o['members.'+i+'.go']=m.out?2:1;o['members.'+i+'.out']=true}}}{const mm=room.members[me.id];if(mm&&mm.go){o['members.'+me.id+'.go']=F.deleteField();o['members.'+me.id+'.out']=mm.go==2}}upd(o).catch(()=>{})}
 q('#rm-cs').onclick=async()=>{const i=q('#rm-ci'),x=i.value.trim();if(!x||!rid)return;i.value='';try{await F.addDoc(F.collection(F.db,'rooms',rid,'chat'),{u:me.id,n:me.n,x,t:F.serverTimestamp(),b:bdOn()?1:0})}catch(e){fail(e)}};
 q('#rm-ci').onkeydown=e=>{if(e.key=='Enter')q('#rm-cs').click()};
-function onRoom(){const c={...room,upd:0,members:Object.fromEntries(Object.entries(room.members).map(([k,v])=>[k,{...v,t:0,rc:0}]))};if(room.game=='vrun'&&room.vr&&room.vr.p)c.vr={...room.vr,p:Object.fromEntries(Object.entries(room.vr.p).map(([k,v])=>[k,{o:v.o,fd:v.fd,ft:v.ft?1:0}]))};const sig=JSON.stringify(c);if(sig!=lastSig){lastSig=sig;draw()}if(room.status=='play'&&pSt!==undefined&&pSt!='play')showBan();pSt=room.status;hostWatch()}
+function onRoom(){const c={...room,upd:0,members:Object.fromEntries(Object.entries(room.members).map(([k,v])=>[k,{...v,t:0,rc:0}]))};if(room.game=='worm'&&room.wm&&room.wm.p)c.wm={...room.wm,p:Object.fromEntries(Object.entries(room.wm.p).map(([k,v])=>[k,{fd:v.fd,s:v.fd?v.s:0}]))};if(room.game=='vrun'&&room.vr&&room.vr.p)c.vr={...room.vr,p:Object.fromEntries(Object.entries(room.vr.p).map(([k,v])=>[k,{o:v.o,fd:v.fd,ft:v.ft?1:0}]))};const sig=JSON.stringify(c);if(sig!=lastSig){lastSig=sig;draw()}if(room.status=='play'&&pSt!==undefined&&pSt!='play')showBan();pSt=room.status;hostWatch()}
 const rankG=()=>Object.entries(room.members).sort((a,b)=>((b[1].gs||0)-(a[1].gs||0))||((a[1].gt||0)-(b[1].gt||0))).map(x=>x[0]);
 function draw(){const r=room,mem=r.members,ids=Object.keys(mem),host=r.host==me.id,md=r.md||{};
  q('#rm-t').textContent=(r.locked?'🔒 ':'🌐 ')+r.name;
@@ -2886,7 +2886,7 @@ function lobbyHost(n){return `<b>Выбор игры</b><div class="row">${GL.ma
 ${sel.game=='bunker'?'<p class="m">'+BKHINT+'</p>':sel.game=='mafia'?'<p class="m">'+MFHINT+'</p>':sel.game=='spy'?'<p class="m">Всем, кроме одного, выпадает один и тот же фильм с кратким пересказом сюжета. Шпион видит только «Ты шпион» и должен притворяться, что знает фильм. По очереди каждый говорит один факт о фильме, затем все голосуют, кто шпион. Выбыл не шпион — игра продолжается: новый круг фактов и снова голосование. Шпион побеждает, если останется вдвоём с последним игроком. Нужно минимум 3 игрока.</p>':`<label>Раундов за раз: <select id="rm-rn">${[1,2,3,4,5,7,10].map(k=>`<option ${k==sel.rounds?'selected':''}>${k}</option>`).join('')}</select></label>`}
 ${sel.game=='spy'||sel.game=='mafia'||sel.game=='bunker'?'':sel.game=='puzzle'?`<label>Режим: <select id="rm-md"><option value="solo">Каждый сам</option><option value="pair" ${sel.mode=='pair'?'selected':''}>В паре — собираем вместе</option></select></label>`:'<p class="m">'+(HINT[sel.game]||'')+'</p>'}
 ${(()=>{const mn=sel.game=='spy'?3:sel.game=='mafia'||sel.game=='bunker'?4:2,mx=sel.game=='ttt'&&n>2;return `<button class="btn" data-a="start" ${n<mn||mx?'disabled':''}>▶ Запустить игру</button>${n<mn?'<p class="m">Нужно минимум '+mn+' игрока — ждём, пока кто-то подключится.</p>':mx?'<p class="m">Крестики-нолики — только вдвоём, а в комнате сейчас '+n+' игрока.</p>':''}`})()}`}
-function drawSt(){if(room.game=='vrun'&&room.vr){const P=room.vr.p||{},ids=Object.keys(room.members),run=ids.filter(i=>!(P[i]&&(P[i].o!=null||P[i].fd))).length;q('#rm-st').innerHTML='<p class=\"m\">🍭 Сладкий забег · бегут: '+run+' из '+ids.length+'</p>';return}if(room.game=='bunker'&&room.bk){q('#rm-st').innerHTML='<p class="m">☢️ Бункер · '+(room.bk.ph=='vote'?'голосование':'раунд '+room.bk.rd)+' · осталось: '+bkAl(room).length+', мест: '+room.bk.cap+'</p>';return}if(room.game=='mafia'&&room.mf){q('#rm-st').innerHTML='<p class="m">🎩 Мафия · '+(room.mf.ph=='night'?'ночь ':'день ')+room.mf.d+' · живых: '+mfAl(room).length+'</p>';return}if(room.game=='ttt'&&room.tt){const T=room.tt,sc=T.sc||{},nm=i=>esc((room.members[i]||{}).n||'?');q('#rm-st').innerHTML='<p class="m">❌⭕ Крестики-нолики · партия '+room.rid+' из '+room.total+'</p>'+T.p.map(i=>'<span class="rmp">'+nm(i)+' 🏆'+(sc[i]||0)+'</span>').join('');return}if(room.game=='bluff'&&room.bl){const sc=room.bl.sc||{};q('#rm-st').innerHTML='<p class="m">🃏 Блеф · раунд '+room.rid+' из '+room.total+'</p>'+Object.entries(room.members).map(([i,m])=>`<span class="rmp">${esc(m.n)} ⭐${sc[i]||0}</span>`).join('');return}if(room.game=='spy'&&room.spy){q('#rm-st').innerHTML='<p class="m">🕶️ Шпион в кино · круг '+room.spy.rnd+' · в игре: '+spyAl(room).length+'</p>';return}const r=room,mem=r.members,E=ELIM(r.game),nm=(GL.find(x=>x[0]==r.game)||[0,r.game])[1];q('#rm-st').innerHTML=`<p class="m">${nm} · раунд ${r.rid} из ${r.total}${lwT(r.lw)}</p>`+(E?'':'<p class="m" style="font-size:13px">✔ верно · ✖ неверно · ⌛ не успел · ⏳ думает</p>')+Object.entries(mem).map(([i,m])=>`<span class="rmp">${E?'':sIco(m,r)}${esc(m.n)} ${E?(m.out?'❌':(m.gr==r.rid?'✅':'⏳'))+' '+(m.gs||0):'🏆'+(m.gw||0)}</span>`).join('')}
+function drawSt(){if(room.game=='worm'&&room.wm){const P=room.wm.p||{},ids=Object.keys(room.members),n=ids.filter(i=>P[i]&&P[i].fd).length;q('#rm-st').innerHTML='<p class="m">🐍 Змейки-пушинки · закончили: '+n+' из '+ids.length+'</p>';return}if(room.game=='vrun'&&room.vr){const P=room.vr.p||{},ids=Object.keys(room.members),run=ids.filter(i=>!(P[i]&&(P[i].o!=null||P[i].fd))).length;q('#rm-st').innerHTML='<p class=\"m\">🍭 Сладкий забег · бегут: '+run+' из '+ids.length+'</p>';return}if(room.game=='bunker'&&room.bk){q('#rm-st').innerHTML='<p class="m">☢️ Бункер · '+(room.bk.ph=='vote'?'голосование':'раунд '+room.bk.rd)+' · осталось: '+bkAl(room).length+', мест: '+room.bk.cap+'</p>';return}if(room.game=='mafia'&&room.mf){q('#rm-st').innerHTML='<p class="m">🎩 Мафия · '+(room.mf.ph=='night'?'ночь ':'день ')+room.mf.d+' · живых: '+mfAl(room).length+'</p>';return}if(room.game=='ttt'&&room.tt){const T=room.tt,sc=T.sc||{},nm=i=>esc((room.members[i]||{}).n||'?');q('#rm-st').innerHTML='<p class="m">❌⭕ Крестики-нолики · партия '+room.rid+' из '+room.total+'</p>'+T.p.map(i=>'<span class="rmp">'+nm(i)+' 🏆'+(sc[i]||0)+'</span>').join('');return}if(room.game=='bluff'&&room.bl){const sc=room.bl.sc||{};q('#rm-st').innerHTML='<p class="m">🃏 Блеф · раунд '+room.rid+' из '+room.total+'</p>'+Object.entries(room.members).map(([i,m])=>`<span class="rmp">${esc(m.n)} ⭐${sc[i]||0}</span>`).join('');return}if(room.game=='spy'&&room.spy){q('#rm-st').innerHTML='<p class="m">🕶️ Шпион в кино · круг '+room.spy.rnd+' · в игре: '+spyAl(room).length+'</p>';return}const r=room,mem=r.members,E=ELIM(r.game),nm=(GL.find(x=>x[0]==r.game)||[0,r.game])[1];q('#rm-st').innerHTML=`<p class="m">${nm} · раунд ${r.rid} из ${r.total}${lwT(r.lw)}</p>`+(E?'':'<p class="m" style="font-size:13px">✔ верно · ✖ неверно · ⌛ не успел · ⏳ думает</p>')+Object.entries(mem).map(([i,m])=>`<span class="rmp">${E?'':sIco(m,r)}${esc(m.n)} ${E?(m.out?'❌':(m.gr==r.rid?'✅':'⏳'))+' '+(m.gs||0):'🏆'+(m.gw||0)}</span>`).join('')}
 const BARG=['fog','puzzle'];let barWaiting=0,rdK='',barPreK='';
 const barOk=r=>{if(!BARG.includes(r.game))return true;const al=Object.values(r.members).filter(m=>!m.go&&!m.out);if(al.every(m=>m.rd==r.rid))return true;return Date.now()-(r.rs||Date.now())>15000};
 function barMark(r){const k=r.game+r.rid+':'+r.seed;if(rdK==k)return;rdK=k;upd({['members.'+me.id+'.rd']:r.rid}).catch(()=>{})}
@@ -2926,7 +2926,7 @@ const NX=(X,x0)=>((X-x0)/Wp).toFixed(4),NY=(Y,y0)=>((Y-y0)/Hp).toFixed(4);
  S.onpointermove=e=>{if(!drag)return;const rc=S.getBoundingClientRect();let fx=(e.clientX-rc.left-drag.ox)/rc.width+mx,fy=(e.clientY-rc.top-drag.oy)/rc.height+myS;fx=Math.max(0,Math.min(1-cw,fx));fy=Math.max(0,Math.min(1-ch/SH,fy));pos(drag.el,fx,fy);const p=pzSt.pc[drag.i];p.fx=fx;p.fy=fy};
  const end=e=>{if(!drag){if(tapS&&e&&e.clientX!=null){const s=tapS;tapS=null;if(sel&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<10){const el=sel;setSel(null);moveTo(el,e.clientX,e.clientY)}}return}if(e&&e.clientX!=null&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<10){const el=drag.el;el.classList.remove('dg');drag=null;setSel(sel===el?null:el);return}const rc=S.getBoundingClientRect(),p=pzSt.pc[drag.i],dx=(p.fx-cellX(drag.i))*rc.width,dy=(p.fy-cellY(drag.i))*rc.height;drag.el.classList.remove('dg');const i=drag.i;drag=null;if(Math.hypot(dx,dy)<rc.width*cw*.4)place(i,false)};
  S.onpointerup=e=>end(e);S.onpointercancel=()=>end();pzSync(r)}function pzSync(r){if(!pzSt||!pzSt.place)return;if(r.mode=='pair')(r.board||[]).forEach(i=>{if(pzSt.pc[i]&&!pzSt.pc[i].pl)pzSt.place(i,true)});if(pzSt.pc.every(x=>x.pl)&&!pDone){pDone=true}pzNote()}
-function drawG(){const r=room,g=q('#rm-g');if(!g)return;if(r.game=='mafia')return r.mf&&mfDraw(r,g);if(r.game=='bunker')return r.bk&&bkDraw(r,g);if(r.game=='spy')return r.spy&&spyDraw(r,g);if(r.game=='bluff')return r.bl&&blDraw(r,g);if(r.game=='ttt')return r.tt&&tttDraw(r,g);if(r.game=='vrun')return r.vr&&vrDraw(r,g);if(r.game!='puzzle'&&r.game!='guess')return wGame(r,g);
+function drawG(){const r=room,g=q('#rm-g');if(!g)return;if(r.game=='mafia')return r.mf&&mfDraw(r,g);if(r.game=='bunker')return r.bk&&bkDraw(r,g);if(r.game=='spy')return r.spy&&spyDraw(r,g);if(r.game=='bluff')return r.bl&&blDraw(r,g);if(r.game=='ttt')return r.tt&&tttDraw(r,g);if(r.game=='vrun')return r.vr&&vrDraw(r,g);if(r.game=='worm')return r.wm&&wmDraw(r,g);if(r.game!='puzzle'&&r.game!='guess')return wGame(r,g);
  if(r.game=='puzzle'){const k='p'+r.rid+':'+r.seed;if(lk!=k){lk=k;pSel=-1;t0=Date.now();pDone=false;const pi=pzPick(r.seed,r.rid);pImg=pi.img;pT=pi.t;pzAr(pi);pzSt=null}
   if(PLD[pImg.length])barMark(r);if(!barOk(r)){barWait(r,g);return}if(barWaiting){barWaiting=0;window.__barT=Date.now()}
   const ar=pAR[pImg.length]||1;if(!pzSt||pzSt.k!=k||pzSt.img!=pImg||pzSt.ar!=ar){if(!pzSt||pzSt.k!=k)t0=Date.now();pzMake(r,k,ar)}else pzSync(r);return}
@@ -2940,7 +2940,7 @@ async function gLoad(k){const ids=[];GQ.forEach((x,i)=>{if(x.t<=2)ids.push(i)});
 function answer(){if(!gs.q||gs.done||!gs.start)return;if(room&&room.rv&&room.rv.r==room.rid)return;const v=q('#rm-ga').value.trim();if(!v)return;const R=gCheck(gs.q,v),m=q('#rm-gm');
  if(R.title&&R.season&&R.char){gs.done=true;m.style.color='#bfffc7';m.textContent='✅ Верно!';upd({['members.'+me.id+'.fr']:room.rid,['members.'+me.id+'.ft']:Date.now()-gs.start,['members.'+me.id+'.gs']:F.increment(1),['members.'+me.id+'.gt']:F.increment(Date.now()-gs.start),['members.'+me.id+'.gr']:room.rid}).catch(fail)}else{m.style.color='#ff9a9a';m.textContent='❌ Не то — пробуй ещё, пока идёт время'}}
 function tick(){if(barWaiting&&room&&room.status=='play'&&barOk(room)){try{drawG()}catch(e){}}tickRv();updNote();mfTick();bkTick();if(room&&room.status=='play'&&room.game=='bluff'&&room.bl){const e=q('#bl-tm'),B=room.bl;if(e){const l=Math.max(0,Math.ceil((BLT[B.ph]-(Date.now()-B.t0))/1000));e.textContent=(B.ph=='s'?'⏭ Дальше через ':'⏱ ')+l+' с'}}if(room&&room.status=='play'&&room.game!='guess'){const e=q('#rm-ptm');if(e&&room.rs){const l=Math.max(0,Math.ceil(LIM.puzzle-(Date.now()-Math.max(room.rs,window.__barT||0))/1000));e.textContent='⏱ '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0')}return hostWatch()}if(!room||room.status!='play'||room.game!='guess')return;if(gs.start&&!gs.done&&!(room.rv&&room.rv.r==room.rid)){const l=40-(Date.now()-gs.start)/1000,t=q('#rm-tm');if(t)t.textContent='⏱ '+Math.max(0,Math.ceil(l));if(l<=0){gs.done=true;const m=q('#rm-gm');if(m){m.style.color='#ff9a9a';m.textContent='⌛ Время вышло — ты выбываешь'}upd({['members.'+me.id+'.out']:true}).catch(fail)}}hostWatch()}
-function results(){if(room.game=='mafia'&&room.mf)return mfResH(room);if(room.game=='bunker'&&room.bk)return bkResH(room);if(room.game=='spy'&&room.spy)return spyResH(room);if(room.game=='ttt'&&room.tt)return tttResH(room);if(room.game=='vrun'&&room.vr)return vrResH(room);if(room.game=='bluff'&&room.bl)return blResH(room);const r=room,E=ELIM(r.game),rk=Object.entries(r.members).sort((a,b)=>E?((b[1].gs||0)-(a[1].gs||0))||((a[1].gt||0)-(b[1].gt||0)):(b[1].gw||0)-(a[1].gw||0));
+function results(){if(room.game=='mafia'&&room.mf)return mfResH(room);if(room.game=='bunker'&&room.bk)return bkResH(room);if(room.game=='spy'&&room.spy)return spyResH(room);if(room.game=='ttt'&&room.tt)return tttResH(room);if(room.game=='vrun'&&room.vr)return vrResH(room);if(room.game=='worm'&&room.wm)return wmResH(room);if(room.game=='bluff'&&room.bl)return blResH(room);const r=room,E=ELIM(r.game),rk=Object.entries(r.members).sort((a,b)=>E?((b[1].gs||0)-(a[1].gs||0))||((a[1].gt||0)-(b[1].gt||0)):(b[1].gw||0)-(a[1].gw||0));
  return '<h3>🏁 Итоги игры</h3>'+(r.lw?'<p class="m">Последний раунд'+lwT(r.lw)+'</p>':'')+rk.map(([i,m],n)=>`<p style="margin:3px 0">${n==0?'🏆':n+1+'.'} ${esc(m.n)} — ${E?(m.gs||0)+' баллов'+((m.gs||0)?' · '+((m.gt||0)/1000).toFixed(1)+' с':'')+(m.out?' (выбыл)':''):(m.gw||0)+' 🏅'}</p>`).join('')+recap()}
 /* ---- шпион в кино ---- */
 const SPYF=[
@@ -3021,6 +3021,18 @@ function vrDraw(r,g){const key='vr'+r.seed;
    get:()=>{const R=room||r,P=(R.vr||{}).p||{},ids=Object.keys(R.members).sort(),ft={};ids.forEach(i=>{if(P[i]&&P[i].fd)ft[i]=vrT(P[i].ft)});return{ids,names:Object.fromEntries(ids.map(i=>[i,R.members[i].n])),p:P,ft}},
    pos:o=>{const k='vr.p.'+me.id+'.';upd({[k+'x']:o.x,[k+'y']:o.y,[k+'f']:o.f,[k+'h']:o.h}).catch(()=>{})},
    end:e=>{const k='vr.p.'+me.id+'.';upd(e.t=='fin'?{[k+'fd']:1,[k+'ft']:F.serverTimestamp()}:{[k+'o']:e.o}).catch(fail)}})}}
+function wmDraw(r,g){const key='wm'+r.seed;
+ if(g.dataset.k!=key){g.dataset.k=key;wKill();g.innerHTML='<div class="wmbox"></div><p class="m" style="text-align:center">Мышь или палец — куда ползти, зажми ЛКМ (или кнопку ⚡) — ускорение. Своя змейка жёлтая в таблице, остальные — разных цветов.</p>';
+  if(!window.wmMP){g.textContent='Игра не загрузилась';return}
+  const sd=r.seed;
+  wK=window.wmMP.mount(g.querySelector('.wmbox'),{room:1,seed:sd,t0:r.wm.t0,dur:r.wm.dur,me:me.id,name:(r.members[me.id]||{}).n||'Игрок',
+   alive:()=>!!room&&room.status=='play'&&room.game=='worm'&&room.seed==sd,
+   get:()=>{const R=room||r,ids=Object.keys(R.members).filter(i=>!R.members[i].go);return{ids,names:Object.fromEntries(ids.map(i=>[i,R.members[i].n])),p:(R.wm||{}).p||{}}},
+   pos:o=>{const k='wm.p.'+me.id+'.';upd({[k+'x']:o.x,[k+'y']:o.y,[k+'a']:o.a,[k+'n']:o.n,[k+'v']:o.v,[k+'d']:o.d}).catch(()=>{})},
+   end:e=>{const k='wm.p.'+me.id+'.';upd({[k+'fd']:1,[k+'s']:e.s}).catch(fail)}})}}
+function wmWin(r){const P=(r.wm||{}).p||{},ids=Object.keys(r.members).filter(i=>P[i]&&P[i].fd).sort((a,b)=>(P[b].s||0)-(P[a].s||0));return ids[0]||null}
+function wmHost(r){const V=r.wm;if(!V)return;const K='wm'+r.seed;if(hand==K)return;const ids=Object.keys(r.members).filter(i=>!r.members[i].go);if(!ids.length)return;const P=V.p||{},late=Date.now()>V.t0+V.dur+25000;if(Date.now()<V.t0+V.dur)return;if(!late&&!ids.every(i=>P[i]&&P[i].fd))return;hand=K;const w=wmWin(r),o={status:'done'};if(w){o['md.'+w+'.c']=F.increment(1);o['md.'+w+'.n']=r.members[w].n}upd(o).catch(fail)}
+function wmResH(r){const P=(r.wm||{}).p||{},nm=i=>esc(((r.members[i]||(r.md||{})[i])||{}).n||'игрок'),ids=Object.keys(r.members).sort((a,b)=>((P[b]||{}).s||0)-((P[a]||{}).s||0));let n=0;return '<h3>🐍 Итоги: Змейки-пушинки</h3>'+ids.map(i=>{n++;return '<p style="margin:3px 0">'+(n==1&&(P[i]||{}).s?'🏆':n+'.')+' '+nm(i)+' — длина '+((P[i]||{}).s||0)+'</p>'}).join('')}
 function vrHost(r){const V=r.vr;if(!V)return;const K='vr'+r.seed;if(hand==K)return;const ids=Object.keys(r.members);if(!ids.length)return;const P=V.p||{},late=Date.now()>V.t0+12*60*1000;if(!late&&(Date.now()<V.t0+4000||!ids.every(i=>P[i]&&(P[i].o!=null||P[i].fd))))return;hand=K;const w=vrWin(r),o={status:'done'};if(w){o['md.'+w+'.c']=F.increment(1);o['md.'+w+'.n']=r.members[w].n}upd(o).catch(fail)}
 function vrResH(r){const P=(r.vr||{}).p||{},nm=i=>esc(((r.members[i]||(r.md||{})[i])||{}).n||'игрок'),ids=Object.keys(r.members),t0=(r.vr||{}).t0||0,fin=ids.filter(i=>P[i]&&P[i].fd).sort((a,b)=>vrT(P[a].ft)-vrT(P[b].ft)),out=ids.filter(i=>!(P[i]&&P[i].fd)).sort((a,b)=>((P[b]||{}).o||0)-((P[a]||{}).o||0));let n=0;return '<h3>🏁 Итоги: Сладкий забег</h3>'+fin.map(i=>{n++;return '<p style="margin:3px 0">'+(n==1?'🏆':n+'.')+' '+nm(i)+' — 🏠 добежал(а) за '+Math.max(0,(vrT(P[i].ft)-t0)/1000).toFixed(1)+' с</p>'}).join('')+out.map(i=>{n++;return '<p style="margin:3px 0">'+n+'. '+nm(i)+' — ✖ '+((P[i]||{}).o||0)+' м</p>'}).join('')}
 /* ---- блеф ---- */
@@ -3165,7 +3177,7 @@ function bkResH(r){const B=r.bk,al=B.al||[];const row=i=>`<div class="bkp${al.in
 /*}MF*/
 /* ---- организатор ---- */
 function advance(o,end){const r=room;if(end||r.rid>=r.total){if(ELIM(r.game)){const w=rankG()[0];if(w&&r.members[w].gs){o['md.'+w+'.c']=F.increment(1);o['md.'+w+'.n']=r.members[w].n}}o.status='done'}else{o.rid=r.rid+1;o.rs=Date.now();if(r.game=='puzzle'&&r.mode=='pair')o.board=[]}upd(o).catch(fail)}
-function hostWatch(){const r=room;if(!r||r.host!=me.id||r.status!='play')return;if(r.game=='mafia'){mfHost(r);return}if(r.game=='bunker'){bkHost(r);return}if(r.game=='bluff'){blHost(r);return}if(r.game=='ttt'){tttHost(r);return}if(r.game=='vrun'){vrHost(r);return}if(r.game=='spy'){if(!r.spy)return;const S=r.spy;if(!r.members[S.s]){if(hand!='spyl'+r.seed){hand='spyl'+r.seed;upd({status:'done','spy.res':'l'}).catch(fail)}return}if(spyAl(r).length<3&&hand!='spye'+r.seed){hand='spye'+r.seed;const o={status:'done','spy.res':'s'};o['md.'+S.s+'.c']=F.increment(1);o['md.'+S.s+'.n']=r.members[S.s].n;upd(o).catch(fail);return}if(S.ph=='talk'&&S.t>=spyAl(r).length&&hand!='spyt'+r.seed+S.rnd){hand='spyt'+r.seed+S.rnd;upd({'spy.t':0,'spy.ph':'vote','spy.v':{}}).catch(fail);return}if(S.ph=='vote')spyRes();return}const mem=r.members,k=r.game+r.rid+':'+r.seed;if(hand==k)return;
+function hostWatch(){const r=room;if(!r||r.host!=me.id||r.status!='play')return;if(r.game=='mafia'){mfHost(r);return}if(r.game=='bunker'){bkHost(r);return}if(r.game=='bluff'){blHost(r);return}if(r.game=='ttt'){tttHost(r);return}if(r.game=='vrun'){vrHost(r);return}if(r.game=='worm'){wmHost(r);return}if(r.game=='spy'){if(!r.spy)return;const S=r.spy;if(!r.members[S.s]){if(hand!='spyl'+r.seed){hand='spyl'+r.seed;upd({status:'done','spy.res':'l'}).catch(fail)}return}if(spyAl(r).length<3&&hand!='spye'+r.seed){hand='spye'+r.seed;const o={status:'done','spy.res':'s'};o['md.'+S.s+'.c']=F.increment(1);o['md.'+S.s+'.n']=r.members[S.s].n;upd(o).catch(fail);return}if(S.ph=='talk'&&S.t>=spyAl(r).length&&hand!='spyt'+r.seed+S.rnd){hand='spyt'+r.seed+S.rnd;upd({'spy.t':0,'spy.ph':'vote','spy.v':{}}).catch(fail);return}if(S.ph=='vote')spyRes();return}const mem=r.members,k=r.game+r.rid+':'+r.seed;if(hand==k)return;
  if(!ELIM(r.game)){const rv=r.rv&&r.rv.r==r.rid?r.rv:null,pair=r.mode=='pair',ans=ansRound(r,r.rid-1).a||'';
   if(!rv){if(hrv.k==k)return;const f=Object.entries(mem).filter(([i,m])=>m.fr==r.rid).sort((a,b)=>a[1].ft-b[1].ft)[0],lm=LIM[r.game],all=Object.values(mem).every(m=>m.gr==r.rid||m.fr==r.rid),late=lm&&Date.now()-(r.rs||0)-(BARG.includes(r.game)?15000:0)>lm*1000+5000;if(!f&&!(lm&&(late||all)))return;hrv={k,t:Date.now()};upd({rv:{r:r.rid,w:f?f[0]:null,a:ans,t:Date.now()}}).catch(fail);return}
   if(hrv.k!=k)hrv={k,t:Date.now()};if(Date.now()-hrv.t<RVD+rvPre(r.game))return;hand=k;const w=rv.w&&mem[rv.w]?rv.w:null;
@@ -3187,7 +3199,7 @@ q('#rm-ctl').onclick=e=>{if(!room)return;const r=room,host=r.host==me.id,t=e.tar
  if(r.game=='bunker'&&r.status=='play'&&r.bk){if(bkClick(e,act))return}
  if(r.game=='spy'&&r.status=='play'&&r.spy){const S=r.spy,al=spyAl(r),sv=e.target.closest('[data-spv]');if(act=='spyhide'){spyHid=!spyHid;drawG();return}if(sv&&S.ph=='vote'&&al.includes(me.id)){upd({['spy.v.'+me.id]:sv.dataset.spv}).catch(fail);return}if(act=='spyok'&&S.ph=='talk'&&al[S.t]==me.id){upd(S.t+1>=al.length?{'spy.t':0,'spy.ph':'vote','spy.v':{}}:{'spy.t':S.t+1}).catch(fail);return}if(act=='skp'&&host){if(S.ph=='talk')upd(S.t+1>=al.length?{'spy.t':0,'spy.ph':'vote','spy.v':{}}:{'spy.t':S.t+1}).catch(fail);else if(confirm('Подвести итог голосования по уже отданным голосам?'))spyRes(1);return}}
  if(act=='ans')return answer();if(!host)return;
- if(act=='start'){const ids=Object.keys(r.members);if(ids.length<(sel.game=='spy'?3:sel.game=='mafia'||sel.game=='bunker'?4:2))return;if(sel.game=='ttt'&&ids.length!=2)return;const seed=Math.random()*1e9|0,o={status:'play',game:sel.game,rid:1,total:sel.rounds,seed,mode:sel.game=='puzzle'?sel.mode:'solo',rs:Date.now(),board:sel.game=='puzzle'&&sel.mode=='pair'?[]:null,lw:null,rv:null};ids.forEach(i=>{const p='members.'+i+'.';o[p+'gw']=0;o[p+'gs']=0;o[p+'gt']=0;o[p+'rd']=0;o[p+'out']=false;o[p+'gr']=0;o[p+'fr']=0;o[p+'ft']=0});if(sel.game=='ttt')o.tt={b:'.........',turn:'x',w:'',t0:0,p:shuf2(ids,seed),sc:{}};if(sel.game=='vrun'){o.vr={t0:Date.now()+6000,p:{}};o.total=1}if(sel.game=='bluff')o.bl={ph:'w',t0:Date.now(),a:{},v:{},o:[],g:{},sc:{}};if(sel.game=='mafia'){o.mf=mfDeal(ids,seed);o.total=1}if(sel.game=='bunker'){o.bk=bkDeal(ids,seed);o.total=1}if(sel.game=='spy'){const al=shuf2(ids,seed);let f=seed%SPYF.length;const pv=r.spy&&r.spy.f;if(f===pv)f=(f+1)%SPYF.length;o.spy={f,s:al[(seed>>>4)%al.length],ph:'talk',t:0,rnd:1,al,v:{},last:'',res:''};o.total=1}hand='';upd(o).catch(fail)}
+ if(act=='start'){const ids=Object.keys(r.members);if(ids.length<(sel.game=='spy'?3:sel.game=='mafia'||sel.game=='bunker'?4:2))return;if(sel.game=='ttt'&&ids.length!=2)return;const seed=Math.random()*1e9|0,o={status:'play',game:sel.game,rid:1,total:sel.rounds,seed,mode:sel.game=='puzzle'?sel.mode:'solo',rs:Date.now(),board:sel.game=='puzzle'&&sel.mode=='pair'?[]:null,lw:null,rv:null};ids.forEach(i=>{const p='members.'+i+'.';o[p+'gw']=0;o[p+'gs']=0;o[p+'gt']=0;o[p+'rd']=0;o[p+'out']=false;o[p+'gr']=0;o[p+'fr']=0;o[p+'ft']=0});if(sel.game=='ttt')o.tt={b:'.........',turn:'x',w:'',t0:0,p:shuf2(ids,seed),sc:{}};if(sel.game=='vrun'){o.vr={t0:Date.now()+6000,p:{}};o.total=1}if(sel.game=='worm'){o.wm={t0:Date.now()+6000,dur:150000,p:{}};o.total=1}if(sel.game=='bluff')o.bl={ph:'w',t0:Date.now(),a:{},v:{},o:[],g:{},sc:{}};if(sel.game=='mafia'){o.mf=mfDeal(ids,seed);o.total=1}if(sel.game=='bunker'){o.bk=bkDeal(ids,seed);o.total=1}if(sel.game=='spy'){const al=shuf2(ids,seed);let f=seed%SPYF.length;const pv=r.spy&&r.spy.f;if(f===pv)f=(f+1)%SPYF.length;o.spy={f,s:al[(seed>>>4)%al.length],ph:'talk',t:0,rnd:1,al,v:{},last:'',res:''};o.total=1}hand='';upd(o).catch(fail)}
  if(act=='fin'){hand=r.game+r.rid+':'+r.seed;advance({},true)}
  if(act=='skp'){if(!confirm('⚠️ Раунд будет пропущен у ВСЕХ игроков, а не только у тебя. Продолжить?'))return;const k=r.game+r.rid+':'+r.seed;if(ELIM(r.game)){hand=k;advance({})}else{hrv={k,t:Date.now()};upd({rv:{r:r.rid,w:null,s:1,a:ansRound(r,r.rid-1).a||'',t:Date.now()}}).catch(fail)}}
  if(act=='again'){upd({status:'lobby',rid:0,board:null,lw:null,rv:null}).catch(fail)}};
@@ -3225,7 +3237,7 @@ body.games-bg .pg>.m{text-shadow:0 1px 6px #05010f,0 0 14px #05010f}
 (()=>{
 const bg=document.getElementById('bgf');if(!bg)return;
 const L=document.createElement('div');L.id='bgcas';bg.appendChild(L);
-const IDS=['cafe','ttt','vrun','games','puzzle','guess','luck','claw','fog','rebus','chrono','tof','hol','pbat','cmtq','race','detective','cbn','clr'];
+const IDS=['cafe','ttt','vrun','worm','games','puzzle','guess','luck','claw','fog','rebus','chrono','tof','hol','pbat','cmtq','race','detective','cbn','clr'];
 const upd=()=>{const a=document.querySelector('.pg.on');const on=!!a&&IDS.indexOf(a.id)>-1;L.classList.toggle('on',on);document.body.classList.toggle('games-bg',on)};
 const mo=new MutationObserver(upd);
 document.querySelectorAll('.pg').forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));
@@ -6294,7 +6306,7 @@ document.addEventListener('keydown',e=>{if(!sec.classList.contains('on'))return;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.ph=='play'&&!ovOn)pauseScreen()});
 new MutationObserver(()=>{if(sec.classList.contains('on')){S=ldS();SEATS=seats();HALL=null;sb();if(!G&&!ovOn)startScreen()}else{if(G&&G.ph=='play'&&!ovOn)pauseScreen();if(sec.classList.contains('vfs'))fs()}}).observe(sec,{attributes:true,attributeFilter:['class']});
 })();
-</script><style id="shop-css">.ny-wear.ny-cup{pointer-events:auto;cursor:pointer;z-index:9}.ny-wear.ny-cup img{transform-origin:70% 85%}.ny-wear.sip img{animation:nysip 1.2s ease-in-out}@keyframes nysip{0%{transform:none}25%,65%{transform:translate(-30%,-34%) rotate(-24deg)}100%{transform:none}}#ow.nyj{animation:nyjump .8s ease-out}@keyframes nyjump{0%{transform:none}30%{transform:translateY(-4%) scale(1.03)}55%{transform:translateY(0) rotate(-1.5deg)}80%{transform:rotate(1.5deg)}100%{transform:none}}button,a,.btn,select,summary,[role=button],[data-go]{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@media (pointer:coarse){nav button,#fb,#fp-b,#sh-b,#nb{min-width:40px;min-height:40px}#nme,#nms{min-width:40px;min-height:36px}#web,#accb,.btn.sm,#wnb{min-height:40px}.rmk{min-width:34px;min-height:34px}.rmp{padding-top:4px;padding-bottom:4px}#sh-m .shc button{min-height:42px}#sh-m .shx{min-width:44px;min-height:44px}}.rmg{opacity:.45;filter:grayscale(1)}.rjw{position:absolute;pointer-events:none;z-index:5;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 1px 2px #0009)}.rji{position:absolute;inset:0;display:block;pointer-events:auto;cursor:grab;background-repeat:no-repeat;touch-action:none}.rjw.dg{z-index:50}.rjw.dg .rji{cursor:grabbing}.rjw.sel{z-index:40;filter:drop-shadow(0 0 3px #ffd98a) drop-shadow(0 0 8px #ffd98a)}.rjw.pl{z-index:2;filter:none;transition:left .12s,top .12s}.rjw.pl .rji{pointer-events:none;cursor:default}
+</script><style id="shop-css">#wmw,.wmw{position:relative;width:min(960px,100%);margin:8px auto;border-radius:14px;overflow:hidden;background:#06101f;box-shadow:0 0 0 1px #2a3d70}.wmc{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}.wmo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,10,25,.62);color:#fff;text-align:center;padding:14px;font-family:"PT Sans",Arial,sans-serif}.wmo h3{margin:0;font-size:26px}.wmo p{margin:0;max-width:520px}.wmb{position:absolute;left:12px;bottom:12px;width:72px;height:72px;border-radius:50%;border:2px solid #ffd84a;background:#ffd84a33;color:#fff;font-size:34px;touch-action:none;z-index:3}.ny-wear.ny-cup{pointer-events:auto;cursor:pointer;z-index:9}.ny-wear.ny-cup img{transform-origin:70% 85%}.ny-wear.sip img{animation:nysip 1.2s ease-in-out}@keyframes nysip{0%{transform:none}25%,65%{transform:translate(-30%,-34%) rotate(-24deg)}100%{transform:none}}#ow.nyj{animation:nyjump .8s ease-out}@keyframes nyjump{0%{transform:none}30%{transform:translateY(-4%) scale(1.03)}55%{transform:translateY(0) rotate(-1.5deg)}80%{transform:rotate(1.5deg)}100%{transform:none}}button,a,.btn,select,summary,[role=button],[data-go]{touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@media (pointer:coarse){nav button,#fb,#fp-b,#sh-b,#nb{min-width:40px;min-height:40px}#nme,#nms{min-width:40px;min-height:36px}#web,#accb,.btn.sm,#wnb{min-height:40px}.rmk{min-width:34px;min-height:34px}.rmp{padding-top:4px;padding-bottom:4px}#sh-m .shc button{min-height:42px}#sh-m .shx{min-width:44px;min-height:44px}}.rmg{opacity:.45;filter:grayscale(1)}.rjw{position:absolute;pointer-events:none;z-index:5;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 1px 2px #0009)}.rji{position:absolute;inset:0;display:block;pointer-events:auto;cursor:grab;background-repeat:no-repeat;touch-action:none}.rjw.dg{z-index:50}.rjw.dg .rji{cursor:grabbing}.rjw.sel{z-index:40;filter:drop-shadow(0 0 3px #ffd98a) drop-shadow(0 0 8px #ffd98a)}.rjw.pl{z-index:2;filter:none;transition:left .12s,top .12s}.rjw.pl .rji{pointer-events:none;cursor:default}
 #sh-b{position:fixed;top:24px;left:12px;z-index:8;background:#07122ccc;backdrop-filter:blur(8px);border:1px solid #2b4880;border-radius:30px;padding:6px 14px;color:var(--g);font-size:14px;cursor:pointer}
 #sh-b:hover{border-color:#ffd98a}
 #sh-m{position:fixed;inset:0;z-index:40;background:#000a;display:none;align-items:center;justify-content:center;padding:10px}
@@ -6353,4 +6365,179 @@ async function buy(id){const it=IT.find(x=>x.id==id),m=me();note='';
  equip(id);note='Куплено: '+it.n+' 🎉';render()}
 function equip(id){const m=me();if(!m||!m.uid)return;const o=ST.SWO||{};if(id&&!o[id])return;ST.SK=id;ST.SKC=1;try{localStorage.setItem('fdSK_'+m.uid,id);localStorage.setItem('fdSK',id)}catch(e){}try{sv()}catch(e){}render()}
 if(document.body)build();else addEventListener('DOMContentLoaded',build)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.13-5</div></body></html>
+</script><script id="worm-js">
+(()=>{
+const mn=document.querySelector('main');if(mn&&!document.getElementById('worm'))mn.insertAdjacentHTML('beforeend','<section id="worm" class="pg"><button class="btn bk" data-go="games">← К автоматам</button><h2>🐍 ЗМЕЙКИ-ПУШИНКИ</h2><p class="m">Собирай пушинки, расти и не дай другим змейкам себя съесть. Против ботов — здесь, с друзьями — в «Комнатах».</p><div id="wmw"></div></section>');
+const W=960,H=540,AR=1800,TAU=Math.PI*2,SEG=8,BASE=135,BOOST=250;
+const COLS=['#ff6b9d','#ffd84a','#6be3ff','#8aff7a','#c08bff','#ff9a4a','#4affd8','#ff5a5a','#a0a8ff','#f5f5f5'];
+const FC=['#fff6b0','#ffd0e8','#c9f4ff','#d8ffc9','#e6d4ff','#ffe0b5'];
+const NAMES=['Пушок','Шнурок','Клубок','Ниточка','Мохнатик','Одуван','Тополёк','Кисточка','Помпон','Комочек','Ворсинка','Пёрышко','Лапоть','Бублик','Мяфка','Пух'];
+const rad=s=>6+Math.min(13,Math.sqrt(s.pts.length)*.95);
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d};
+const BK=()=>{try{return +localStorage.getItem('wm_best')||0}catch(e){return 0}};
+const BS=v=>{try{localStorage.setItem('wm_best',String(v))}catch(e){}};
+function mount(el,cfg){
+ const room=!!cfg.room;
+ el.innerHTML='';el.classList.add('wmw');
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.className='wmc';el.append(cv);
+ const bt=document.createElement('button');bt.type='button';bt.className='wmb';bt.textContent='⚡';bt.style.display=('ontouchstart' in window||navigator.maxTouchPoints>0)?'block':'none';el.append(bt);
+ const ov=document.createElement('div');ov.className='wmo';el.append(ov);
+ const x=cv.getContext('2d');
+ let food=[],snakes=[],me=null,rem={},bots=[],t=0,raf=0,last=0,dead=false,over=false,ended=false,boostKey=0,boostBtn=0,boostMouse=0,keyT=0,pubT=0,pollT=0,ids=[],names={},best=BK(),run=false,respT=0,msgT=0,msg='';
+ const ptr={ok:false,a:0};
+ const mk=(px,py,a,n,col,name)=>{const s={x:px,y:py,a,ta:a,n,col,name,pts:[],grow:0,boost:0,alive:1,bc:0,ait:0,tf:null};for(let i=0;i<n;i++)s.pts.push({x:px-Math.cos(a)*i*SEG,y:py-Math.sin(a)*i*SEG});return s};
+ const rp=()=>{const r=AR*.7*Math.sqrt(Math.random()),a=Math.random()*TAU;return{x:Math.cos(a)*r,y:Math.sin(a)*r}};
+ const addFood=(px,py,v,c)=>{food.push({x:px,y:py,v:v||1,c:c||FC[Math.random()*FC.length|0],r:(v>1?5.5:3.6)+Math.random()*1.6,ph:Math.random()*6})};
+ const fillFood=()=>{while(food.length<1500){const p=rp();const r=Math.sqrt(Math.random())*(AR-60),a=Math.random()*TAU;addFood(Math.cos(a)*r,Math.sin(a)*r,Math.random()<.08?2.2:1)}};
+ const colOf=id=>COLS[Math.max(0,ids.indexOf(id))%COLS.length];
+ const drop=s=>{for(let i=0;i<s.pts.length;i+=2){const p=s.pts[i];addFood(p.x+(Math.random()-.5)*10,p.y+(Math.random()-.5)*10,1.6,s.col)}};
+ const spawnMe=()=>{const p=rp();const c=room?colOf(cfg.me):COLS[0];me=mk(p.x,p.y,Math.random()*TAU,10,c,cfg.name||'Ты');me.me=1;me.t0=t;snakes=snakes.filter(s=>!s.me);snakes.push(me)};
+ const spawnBot=()=>{let p,tries=0;do{p=rp();tries++}while(me&&me.alive&&Math.hypot(p.x-me.x,p.y-me.y)<500&&tries<8);const b=mk(p.x,p.y,Math.random()*TAU,10+(Math.random()*12|0),COLS[Math.random()*COLS.length|0],NAMES[Math.random()*NAMES.length|0]);b.bot=1;snakes.push(b);return b};
+ const killS=s=>{if(!s.alive)return;s.alive=0;drop(s);if(s.bot){s.respawn=t+2+Math.random()*3}};
+ function step(s,dt){
+  const can=s.pts.length>6,sp=(s.boost&&can)?BOOST:BASE;
+  const mt=(3.8-Math.min(1.8,s.pts.length/110))*dt;s.a+=Math.max(-mt,Math.min(mt,angD(s.ta,s.a)));
+  const h=s.pts[0];h.x+=Math.cos(s.a)*sp*dt;h.y+=Math.sin(s.a)*sp*dt;s.x=h.x;s.y=h.y;
+  for(let i=1;i<s.pts.length;i++){const p=s.pts[i],q=s.pts[i-1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy);if(dd>SEG){const k=(dd-SEG)/dd;p.x+=dx*k;p.y+=dy*k}}
+  if(s.boost&&can){s.bc+=dt;if(s.bc>.16){s.bc=0;const tl=s.pts.pop();addFood(tl.x,tl.y,1,s.col)}}
+  if(s.grow>=1){s.grow-=1;const tl=s.pts[s.pts.length-1];s.pts.push({x:tl.x,y:tl.y})}
+ }
+ function eat(s){const h=s.pts[0],r=rad(s)+9,r2=r*r;for(let i=food.length-1;i>=0;i--){const f=food[i],dx=f.x-h.x,dy=f.y-h.y;if(dx*dx+dy*dy<r2){s.grow+=f.v*.5;food[i]=food[food.length-1];food.pop()}}}
+ function ai(s){
+  const h=s.pts[0],dc=Math.hypot(h.x,h.y);
+  if(dc>AR-260){s.ta=Math.atan2(-h.y,-h.x);return}
+  const ax=h.x+Math.cos(s.a)*70,ay=h.y+Math.sin(s.a)*70;let dg=null;
+  for(const o of snakes){if(o===s||!o.alive)continue;const lim=(rad(o)+rad(s)+26)*(rad(o)+rad(s)+26);for(let i=0;i<o.pts.length;i+=2){const p=o.pts[i],dx=p.x-ax,dy=p.y-ay;if(dx*dx+dy*dy<lim){dg=p;break}}if(dg)break}
+  if(!dg)for(const k in rem){const o=rem[k];if(!o.alive)continue;for(let i=0;i<o.pts.length;i+=2){const p=o.pts[i],dx=p.x-ax,dy=p.y-ay;if(dx*dx+dy*dy<1500){dg=p;break}}if(dg)break}
+  if(dg){s.ta=Math.atan2(h.y-dg.y,h.x-dg.x)+(s.name.length%2?.5:-.5);s.boost=0;return}
+  if(!s.tf||s.tf.gone||Math.random()<.04){let b=null,bd=420*420;for(let i=0;i<food.length;i+=2){const f=food[i],dx=f.x-h.x,dy=f.y-h.y,d=dx*dx+dy*dy;if(d<bd){bd=d;b=f}}s.tf=b}
+  if(s.tf){s.ta=Math.atan2(s.tf.y-h.y,s.tf.x-h.x)+Math.sin(t*2+s.n)*.15}else s.ta+=(Math.random()-.5)*.6;
+  s.boost=0;
+ }
+ function crash(s,list){
+  const h=s.pts[0],r=rad(s);
+  if(Math.hypot(h.x,h.y)>AR){return true}
+  for(const o of list){if(o===s||!o.alive)continue;const lim=(rad(o)*.85+r*.55);const l2=lim*lim;for(let i=1;i<o.pts.length;i++){const p=o.pts[i],dx=p.x-h.x,dy=p.y-h.y;if(dx*dx+dy*dy<l2)return true}}
+  return false;
+ }
+ function pollRoom(){
+  if(!room)return;const g=cfg.get();ids=g.ids.slice().sort();names=g.names;const P=g.p||{};
+  ids.forEach(id=>{if(id===cfg.me)return;const p=P[id];if(!p||p.x==null)return;let r=rem[id];
+   if(!r){r=rem[id]=mk(p.x,p.y,p.a||0,Math.max(6,p.n||10),colOf(id),names[id]||'Игрок');r.rem=1;r.tx=p.x;r.ty=p.y;r.tn=r.pts.length}
+   r.name=names[id]||r.name;r.col=colOf(id);r.tx=p.x;r.ty=p.y;r.ta=p.a||0;r.a=r.ta;r.boost=p.v?1:0;r.tn=Math.max(6,p.n||10);r.pk=t;
+   if(p.d&&r.alive){killS(r)}else if(!p.d&&!r.alive){const pp=mk(p.x,p.y,p.a||0,r.tn,r.col,r.name);pp.rem=1;pp.tx=p.x;pp.ty=p.y;pp.tn=r.tn;pp.pk=t;rem[id]=pp}});
+  for(const id in rem){if(ids.indexOf(id)<0)delete rem[id]}
+ }
+ function stepRem(r,dt){
+  if(!r.alive)return;const sp=r.boost?BOOST:BASE;r.tx+=Math.cos(r.ta)*sp*dt;r.ty+=Math.sin(r.ta)*sp*dt;
+  const h=r.pts[0],k=Math.min(1,dt*7);h.x+=(r.tx-h.x)*k;h.y+=(r.ty-h.y)*k;r.x=h.x;r.y=h.y;
+  for(let i=1;i<r.pts.length;i++){const p=r.pts[i],q=r.pts[i-1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy);if(dd>SEG){const kk=(dd-SEG)/dd;p.x+=dx*kk;p.y+=dy*kk}}
+  if(r.pts.length<r.tn){const tl=r.pts[r.pts.length-1];r.pts.push({x:tl.x,y:tl.y})}else if(r.pts.length>r.tn&&r.pts.length>6)r.pts.pop();
+ }
+ const rank=()=>{const a=[];snakes.forEach(s=>{if(s.alive)a.push({n:s.name,l:s.pts.length,me:!!s.me})});for(const k in rem){const s=rem[k];if(s.alive)a.push({n:s.name,l:s.pts.length})}return a.sort((p,q)=>q.l-p.l)};
+ function showOv(html,btn,fn){ov.innerHTML=html+(btn?'<button type="button" class="btn">'+btn+'</button>':'');ov.style.display='flex';const b=ov.querySelector('button');if(b)b.onclick=()=>{ov.style.display='none';fn()}}
+ function begin(){
+  food=[];snakes=[];rem={};over=false;ended=false;best=BK();fillFood();ids=room?cfg.get().ids.slice().sort():[];
+  spawnMe();const nb=room?5:14;for(let i=0;i<nb;i++)spawnBot();run=true;dead=false;
+  if(room)pollRoom();
+ }
+ function die(){
+  if(!me.alive)return;killS(me);dead=true;
+  if(room){respT=t+1.6;return}
+  run=false;const L=me.pts.length;if(L>BK()){BS(L)}
+  setTimeout(()=>{showOv('<h3>Тебя съели 🐛</h3><p>Длина: <b>'+L+'</b> · рекорд: <b>'+BK()+'</b></p>','↻ Ещё раз',begin)},500);
+ }
+ function update(dt){
+  if(!run)return;t+=dt;
+  const now=Date.now();
+  if(room){
+   if(now<cfg.t0){return}
+   if(now>=cfg.t0+cfg.dur&&!ended){ended=true;run=false;const L=Math.max(best,me.alive?me.pts.length:0);try{cfg.end({s:L})}catch(e){}showOv('<h3>⏱ Время вышло!</h3><p>Твоя длина: <b>'+L+'</b></p><p class="m">Ждём остальных игроков…</p>');return}
+  }
+  // me
+  if(me.alive){
+   if(ptr.ok)me.ta=ptr.a;
+   if(keyT){me.ta+=keyT*dt*3.4}
+   me.boost=(boostKey||boostBtn||boostMouse)&&me.pts.length>6?1:0;
+   step(me,dt);eat(me);best=Math.max(best,me.pts.length);
+   if(crash(me,snakes.concat(Object.values(rem))))die();
+  }else if(room&&t>=respT){spawnMe();dead=false}
+  for(const s of snakes){
+   if(s.me)continue;
+   if(!s.alive){if(s.respawn&&t>=s.respawn){snakes.splice(snakes.indexOf(s),1);spawnBot()}continue}
+   s.ait-=dt;if(s.ait<=0){s.ait=.12;ai(s)}
+   step(s,dt);eat(s);if(s.tf&&food.indexOf(s.tf)<0)s.tf=null;
+   if(crash(s,snakes.concat(Object.values(rem))))killS(s);
+  }
+  for(const k in rem)stepRem(rem[k],dt);
+  if(room){pollT-=dt;if(pollT<=0){pollT=.3;pollRoom()}
+   pubT-=dt;if(pubT<=0){pubT=.5;try{cfg.pos({x:Math.round(me.x),y:Math.round(me.y),a:Math.round(me.a*100)/100,n:me.pts.length,v:me.boost?1:0,d:me.alive?0:1})}catch(e){}}}
+  if(food.length<1400)fillFood();
+ }
+ const eyes=(s,r)=>{const a=s.a,ex=Math.cos(a),ey=Math.sin(a),px=-ey,py=ex,h=s.pts[0];for(const sg of[-1,1]){const cx=h.x+ex*r*.35+px*r*.5*sg,cy=h.y+ey*r*.35+py*r*.5*sg;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r*.38,0,TAU);x.fill();x.fillStyle='#111';x.beginPath();x.arc(cx+ex*r*.14,cy+ey*r*.14,r*.2,0,TAU);x.fill()}};
+ function drawSnake(s,z,cx,cy){
+  const r=rad(s),n=s.pts.length;x.save();
+  if(s.boost&&n>6){x.shadowColor=s.col;x.shadowBlur=18}
+  for(let i=n-1;i>=0;i--){const p=s.pts[i];if(Math.abs(p.x-cx)>W/2/z+30||Math.abs(p.y-cy)>H/2/z+30)continue;const rr=r*(i>n-6?.6+.08*(n-i):1);x.fillStyle=(i%4<2)?s.col:'#ffffffcc';x.globalAlpha=1;x.beginPath();x.arc(p.x,p.y,rr,0,TAU);x.fill();if(i%4<2){x.fillStyle='rgba(255,255,255,.28)';x.beginPath();x.arc(p.x-rr*.25,p.y-rr*.3,rr*.5,0,TAU);x.fill()}}
+  x.restore();eyes(s,r);
+  if(!s.me){const h=s.pts[0];x.font='bold 13px sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000b';x.fillStyle='#fff';x.strokeText(s.name,h.x,h.y-r-8);x.fillText(s.name,h.x,h.y-r-8)}
+ }
+ function draw(){
+  const z=Math.max(.5,1.02-(me?me.pts.length:10)*.0026),cx=me?me.x:0,cy=me?me.y:0;
+  x.fillStyle='#050b1c';x.fillRect(0,0,W,H);
+  x.save();x.translate(W/2,H/2);x.scale(z,z);x.translate(-cx,-cy);
+  // арена
+  x.beginPath();x.arc(0,0,AR,0,TAU);x.fillStyle='#0a1630';x.fill();
+  x.save();x.clip();x.strokeStyle='rgba(120,160,255,.07)';x.lineWidth=1;const gs=110,x0=Math.floor((cx-W/2/z)/gs)*gs,y0=Math.floor((cy-H/2/z)/gs)*gs;
+  for(let gx=x0;gx<cx+W/2/z+gs;gx+=gs){x.beginPath();x.moveTo(gx,y0);x.lineTo(gx,cy+H/2/z+gs);x.stroke()}
+  for(let gy=y0;gy<cy+H/2/z+gs;gy+=gs){x.beginPath();x.moveTo(x0,gy);x.lineTo(cx+W/2/z+gs,gy);x.stroke()}
+  x.restore();
+  x.lineWidth=10;x.strokeStyle='#ff4a6a';x.shadowColor='#ff2a55';x.shadowBlur=24;x.beginPath();x.arc(0,0,AR,0,TAU);x.stroke();x.shadowBlur=0;
+  // пушинки
+  for(const f of food){if(Math.abs(f.x-cx)>W/2/z+12||Math.abs(f.y-cy)>H/2/z+12)continue;const pr=f.r*(1+.14*Math.sin(t*3+f.ph));x.globalAlpha=.22;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,pr*2.1,0,TAU);x.fill();x.globalAlpha=.95;x.beginPath();x.arc(f.x,f.y,pr,0,TAU);x.fill();x.globalAlpha=.7;x.fillStyle='#fff';x.beginPath();x.arc(f.x-pr*.3,f.y-pr*.3,pr*.4,0,TAU);x.fill()}
+  x.globalAlpha=1;
+  const all=snakes.concat(Object.values(rem)).filter(s=>s.alive).sort((a,b)=>a.pts.length-b.pts.length);
+  for(const s of all)drawSnake(s,z,cx,cy);
+  x.restore();
+  // HUD
+  x.textAlign='left';x.font='bold 20px sans-serif';x.lineWidth=4;x.strokeStyle='#000';x.fillStyle='#fff';const L=me&&me.alive?me.pts.length:0;
+  x.strokeText('Длина: '+L,14,30);x.fillText('Длина: '+L,14,30);
+  x.font='bold 14px sans-serif';const rk=rank().slice(0,6);x.textAlign='right';
+  rk.forEach((r,i)=>{const tx=(i+1)+'. '+r.n+' — '+r.l;x.fillStyle=r.me?'#ffd84a':'#fff';x.strokeText(tx,W-12,26+i*19);x.fillText(tx,W-12,26+i*19)});
+  if(room){const left=Math.max(0,cfg.t0+cfg.dur-Date.now());x.textAlign='left';x.font='bold 18px sans-serif';x.fillStyle='#fff';const tx='⏱ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');x.strokeText(tx,14,56);x.fillText(tx,14,56);
+   if(Date.now()<cfg.t0){x.textAlign='center';x.font='bold 54px sans-serif';const c=Math.ceil((cfg.t0-Date.now())/1000);x.strokeText('Старт через '+c,W/2,H/2);x.fillText('Старт через '+c,W/2,H/2)}
+   if(!me.alive&&run){x.textAlign='center';x.font='bold 30px sans-serif';x.strokeText('Тебя съели! Возрождение…',W/2,H/2);x.fillText('Тебя съели! Возрождение…',W/2,H/2)}}
+  // миникарта
+  const mr=48,mx=W-mr-12,my=H-mr-12;x.globalAlpha=.55;x.fillStyle='#000';x.beginPath();x.arc(mx,my,mr,0,TAU);x.fill();x.globalAlpha=1;x.strokeStyle='#ff4a6a';x.lineWidth=2;x.stroke();
+  const mp=(s,c,rr)=>{x.fillStyle=c;x.beginPath();x.arc(mx+s.x/AR*mr,my+s.y/AR*mr,rr,0,TAU);x.fill()};
+  snakes.forEach(s=>{if(s.alive&&!s.me)mp(s,'#9aa7c8',1.8)});for(const k in rem)if(rem[k].alive)mp(rem[k],rem[k].col,2.4);if(me&&me.alive)mp(me,'#ffd84a',3);
+ }
+ function loop(ts){
+  raf=requestAnimationFrame(loop);
+  if(cfg.alive&&!cfg.alive()){kill();return}
+  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  if(!(room&&Date.now()<cfg.t0&&!me)){}
+  update(dt);draw();
+ }
+ // управление
+ const toA=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W-W/2,py=(e.clientY-r.top)/r.height*H-H/2;if(Math.abs(px)+Math.abs(py)<8)return;ptr.a=Math.atan2(py,px);ptr.ok=true};
+ cv.addEventListener('pointermove',toA);
+ cv.addEventListener('pointerdown',e=>{toA(e);if(e.pointerType=='mouse'){boostMouse=1}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ const up=e=>{boostMouse=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
+ bt.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boostBtn=1});['pointerup','pointercancel','pointerleave'].forEach(n=>bt.addEventListener(n,()=>{boostBtn=0}));
+ const kd=e=>{const k=e.key;if(k==' '||k=='Shift'){boostKey=1;if(k==' ')e.preventDefault()}else if(k=='ArrowLeft'||k=='a'||k=='A'){keyT=-1;ptr.ok=false}else if(k=='ArrowRight'||k=='d'||k=='D'){keyT=1;ptr.ok=false}};
+ const ku=e=>{const k=e.key;if(k==' '||k=='Shift')boostKey=0;else if(k=='ArrowLeft'||k=='a'||k=='A'||k=='ArrowRight'||k=='d'||k=='D')keyT=0};
+ document.addEventListener('keydown',kd);document.addEventListener('keyup',ku);
+ function kill(){cancelAnimationFrame(raf);raf=0;document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku)}
+ begin();
+ if(room){run=true}else{run=false;showOv('<h3>🐍 Змейки-пушинки</h3><p>Собирай пушинки, расти и не врезайся в чужие тела. Мышь или палец — куда ползти, ЛКМ / ⚡ — ускорение (тратит длину).</p><p class="m">Рекорд: '+BK()+'</p>','▶ Играть',()=>{run=true})}
+ raf=requestAnimationFrame(loop);
+ return kill;
+}
+window.wmMP={mount};
+// одиночная игра в разделе «Игры»
+const sec=document.getElementById('worm');
+if(sec){let k=null;const box=sec.querySelector('#wmw');const upd=()=>{const on=sec.classList.contains('on');if(on&&!k){let nm='Ты';try{nm=(window.fdMe&&window.fdMe.n)||(window.fdMe&&window.fdMe.name)||'Ты'}catch(e){}k=mount(box,{solo:1,name:String(nm).slice(0,14)})}else if(!on&&k){k();k=null;box.innerHTML=''}};
+ new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});upd()}
+})();
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.13-7</div></body></html>
