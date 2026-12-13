@@ -1820,7 +1820,7 @@ const em=e=>ERR[e&&e.code]||('Ошибка: '+((e&&(e.code||e.message))||e));
 const msg=(t,bad)=>{const e=q('#ac-msg');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const sy=(t,bad)=>{const e=q('#ac-sy');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const isBd=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||''))return false;const d=new Date();return b.slice(5)==String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const RMK={'FTaQ4ApoV7XuCLMB8MGFJ4oN04g1':['pzd176']};
+const RMK={};
 const loc=()=>{try{const rm=user&&RMK[user.uid];if(rm&&ST.AC&&ST.AC.some(k=>rm.includes(k))){ST.AC=ST.AC.filter(k=>!rm.includes(k));rm.forEach(k=>{if(ST.DYNACH)delete ST.DYNACH[k];if(ST.ACD)delete ST.ACD[k];if(ST.ACT)delete ST.ACT[k]});try{sv()}catch(e){}}}catch(e){}const ac=(ST.AC||[]).filter(k=>/^pz(d[\w-]+|\d+)$/.test(k)),ex=(ST.AC||[]).includes('picasso')?['picasso']:[];return{pz:ac.length,luck:Math.max(0,Math.floor(+ST.L)||0),rec:Math.max(0,Math.floor(+ST.R)||0),ach:ac.concat(ex,ST.A?['luck']:[])}};
 const rkMo=()=>{const d=new Date();return d.getFullYear()+'_'+String(d.getMonth()+1).padStart(2,'0')};
 function rkMonth(p){const mo=rkMo(),ks=['an','fc','cd','vb','gu','pz','luck','hv'],RECK=['vb','gu'];let b;try{b=JSON.parse(localStorage.getItem('rk_mb'))}catch(e){}
@@ -1905,7 +1905,7 @@ async function rank(k){
  try{
   await load();let r=cache[f];
   if(!r||Date.now()-r.t>180000){const s=await F.getDocs(F.query(F.collection(F.db,'players'),F.orderBy(f,'desc'),F.limit(20)));r=cache[f]={t:Date.now(),r:s.docs.map(d=>Object.assign({id:d.id},d.data()))}}
-  box.textContent='';const OV=rkM&&rkMo()=='2026_12'&&k=='pz'?{'николас':2,'чай':1,'super lady':4,'superlady':4}:null;const rows=(OV?r.r.map(x=>{const n=String(x.name||'').trim().toLowerCase();return n in OV?Object.assign({},x,{[f]:Math.max(0,(+x[f]||0)-OV[n])}):x}).sort((a,b)=>b[f]-a[f]):r.r).filter(x=>x[f]>0);
+  box.textContent='';const OV=rkM&&rkMo()=='2026_12'&&k=='pz'?{'николас':2,'чай':3,'super lady':4,'superlady':4}:null;const rows=(OV?r.r.map(x=>{const n=String(x.name||'').trim().toLowerCase();return n in OV?Object.assign({},x,{[f]:Math.max(0,(+x[f]||0)-OV[n])}):x}).sort((a,b)=>b[f]-a[f]):r.r).filter(x=>x[f]>0);
   if(!rows.length){box.textContent='Пока никого — стань первым!';return}
   rows.forEach((x,i)=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');if(user&&x.id==user.uid)li.className='me';a.textContent=(i+1)+'. '+(isBd(x.bd)?'🎂 ':'')+String(x.name||'Игрок').slice(0,16);a.prepend(avEl(x.av,x.name));b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' '+R[2];if(f=='fc'){const fi=fthImg();if(fi){b.textContent=(i==0?'🥇 ':i==1?'🥈 ':i==2?'🥉 ':'')+nf(x[f])+' ';b.append(fi)}}li.append(a,b);box.append(li)})
  }catch(e){box.textContent='Не удалось загрузить рейтинг ('+(e.code||'нет связи')+')'}
