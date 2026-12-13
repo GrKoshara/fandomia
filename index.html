@@ -6349,4 +6349,4 @@ async function buy(id){const it=IT.find(x=>x.id==id),m=me();note='';
  equip(id);note='Куплено: '+it.n+' 🎉';render()}
 function equip(id){const m=me();if(!m||!m.uid)return;const o=ST.SWO||{};if(id&&!o[id])return;ST.SK=id;ST.SKC=1;try{localStorage.setItem('fdSK_'+m.uid,id);localStorage.setItem('fdSK',id)}catch(e){}try{sv()}catch(e){}render()}
 if(document.body)build();else addEventListener('DOMContentLoaded',build)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:2px;text-align:center;font:10px/1 sans-serif;color:rgba(255,255,255,.4);pointer-events:none;z-index:5">Версия сайта: 2026.12.13-2</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.13-3</div></body></html>
