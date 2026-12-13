@@ -1521,7 +1521,7 @@ function pzInit(){const n=dnum();if(pzb==n)return;if(pzGrace())return;window.__p
 function pzFetch(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||7000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
 function pzLoadImg(url,n,idx){let done=0;const img=new Image();img.crossOrigin='anonymous';const fb=()=>{if(done)return;done=1;pzInitFallback(n)},t=setTimeout(fb,25000);img.onload=()=>{if(done)return;done=1;clearTimeout(t);pzBuild(idx,img,n)};img.onerror=()=>{clearTimeout(t);fb()};img.src=url}
 function pzBuild(idx,img,n){try{pzBuild0(idx,img,n)}catch(e){try{console.error(e)}catch(_){}if(!window.__pzS){window.__pzS=1;try{pzb=-1;pzBuild0(idx,img,n);return}catch(e2){}}pzb=-1;const t=document.getElementById('pzt');if(t)t.innerHTML='<p style="padding:20px">Не удалось построить пазл на этом устройстве. Обнови страницу.</p>'}}
-const PZX=new Set([4,7,14,18]),PZBADIDS=new Set([176]);
+const PZX=new Set([4]),PZBADIDS=new Set([176]);
 function pzSafe(i){let k=0;while(PZX.has(i)&&k++<PZ.length)i=(i+1)%PZ.length;return i}
 async function pzCertOK(id){try{const j=await(await pzFetch('https://api.themoviedb.org/3/movie/'+id+'/release_dates?api_key='+TMDB)).json(),rs=j.results||[],cs=cc=>{const e=rs.find(x=>x.iso_3166_1==cc);return e?(e.release_dates||[]).map(x=>String(x.certification||'').trim()).filter(Boolean):[]};if(cs('US').some(x=>/^(R|NC-17|X)$/i.test(x)))return false;if(cs('RU').some(x=>/^18/.test(x)))return false;return true}catch(e){return true}}
 function pzIdx(n){const sm=[],bg=[];PZ.forEach((p,i)=>(p.k>=250?bg:sm).push(i));const r=rng(n*7919+17),a=r(),b=r(),pool=a<.12&&bg.length?bg:sm.length?sm:bg;return pzSafe(pool[Math.floor(b*pool.length)])}
