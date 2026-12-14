@@ -3081,7 +3081,7 @@ function wmDraw(r,g){const key='wm'+r.seed;
  if(g.dataset.k!=key){g.dataset.k=key;wKill();g.innerHTML='<div class="wmbox"></div><p class="m" style="text-align:center">Мышь или палец — куда ползти, зажми ЛКМ (или кнопку ⚡) — ускорение. Своя змейка жёлтая в таблице, остальные — разных цветов.</p>';
   if(!window.wmMP){g.textContent='Игра не загрузилась';return}
   const sd=r.seed;
-  wK=window.wmMP.mount(g.querySelector('.wmbox'),{room:1,seed:sd,t0:r.wm.t0,dur:r.wm.dur,me:me.id,name:(r.members[me.id]||{}).n||'Игрок',
+  const nw0=Date.now();let t00=r.wm.t0;if(t00>nw0+6000||t00<nw0-20000)t00=nw0+2000;wK=window.wmMP.mount(g.querySelector('.wmbox'),{room:1,seed:sd,t0:t00,dur:r.wm.dur,me:me.id,name:(r.members[me.id]||{}).n||'Игрок',
    alive:()=>!!room&&room.status=='play'&&room.game=='worm'&&room.seed==sd,
    get:()=>{const R=room||r,ids=Object.keys(R.members).filter(i=>!R.members[i].go);return{ids,names:Object.fromEntries(ids.map(i=>[i,R.members[i].n])),p:(R.wm||{}).p||{}}},
    pos:o=>{const k='wm.p.'+me.id+'.';upd({[k+'x']:o.x,[k+'y']:o.y,[k+'a']:o.a,[k+'n']:o.n,[k+'v']:o.v,[k+'d']:o.d,[k+'k']:o.k}).catch(()=>{})},
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-61</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-62</div></body></html>
