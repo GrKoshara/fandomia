@@ -2898,7 +2898,7 @@ function wGame(r,g){const k='w'+r.game+r.rid+':'+r.seed;if(lk==k)return;if(BARG.
  window.RMT=W.lim&&LIM[r.game]?Math.max(5,LIM[r.game]-Math.max(0,(Date.now()-Math.max(r.rs||Date.now(),window.__barT||0))/1000))/W.lim:2;g.innerHTML='';const box=document.createElement('div');g.append(box);let fin=0;
  wK=W.mount(box,W.item(r.seed,r.rid-1),e=>{if(fin||e.t=='wrong')return;if(room&&room.rv&&room.rv.r==r.rid)return;fin=1;const o=(e.t=='ok'||e.t=='solved')?(E?{[P+'gs']:F.increment(1),[P+'gt']:F.increment(e.ms),[P+'gr']:r.rid}:{[P+'fr']:r.rid,[P+'ft']:e.ms}):(E?{[P+'out']:true}:{[P+'gr']:r.rid,[P+'gk']:e.t=='timeout'?'t':'b'});upd(o).catch(fail)})}
 const PZC=7,PZRW=5;
-function pzNote(){const n=q('#rm-pn');if(!n||!room)return;n.textContent=pDone?'Ты собрал(а)! ✅ Это «'+pT+'». Ждём итог раунда':'Перетащи кусочки на картинку — они встанут на место сами. Один и тот же пазл у всех'+(room.mode=='pair'?' — доска общая, собираете вместе':'')}
+function pzNote(){const n=q('#rm-pn');if(!n||!room)return;n.textContent=pDone?'Ты собрал(а)! ✅ Это «'+pT+'». Ждём итог раунда':'Перетащи кусочки на картинку — они встанут на место сами. Один и тот же пазл у всех'+(room.mode=='pair'?' — вас в паре двое, собираете вместе':'')}
 function pzGeo(ar){const C=Math.max(6,Math.min(12,Math.round(Math.sqrt(64*ar)))),Rw=Math.max(5,Math.min(10,Math.round(64/C)));return[C,Rw]}
 const RJK=[[[.36,0],[.40,.02],[.42,.16],[.42,.30]],[[.42,.30],[.42,.44],[.30,.46],[.32,.62]],[[.32,.62],[.34,.86],[.42,1],[.50,1]],[[.50,1],[.58,1],[.66,.86],[.68,.62]],[[.68,.62],[.70,.46],[.58,.44],[.58,.30]],[[.58,.30],[.58,.16],[.60,.02],[.64,0]]];
 function pzMake(r,k,ar){
@@ -2929,7 +2929,7 @@ function pzMake(r,k,ar){
  const hit=(X,Y)=>{const L=[];for(let i=0;i<N;i++)if(!pc[i].pl)L.push(i);L.sort((a,b)=>pc[b].z-pc[a].z);for(const i of L){const[px,py]=pos(i),e=m*.3;if(X>=px-e&&X<=px+cs+e&&Y>=py-e&&Y<=py+cs+e)return i}return-1};
  const snap=i=>{const[px,py]=pos(i);if(Math.hypot(px-(i%C)*cs,py-(i/C|0)*cs)<cs*.4)place(i,false)};
  const place=(i,remote)=>{const p=pc[i];if(p.pl)return;p.pl=1;if(sel==i)sel=-1;need();
-  if(!remote&&room.mode=='pair')upd({board:F.arrayUnion(i)}).catch(fail);
+  if(!remote&&room.mode=='pair')upd({['bd.p'+((room.pr||{})[me.id]||0)]:F.arrayUnion(i)}).catch(fail);
   if(pc.every(v=>v.pl)&&!pDone){pDone=true;pzNote();if(!remote)upd({['members.'+me.id+'.fr']:room.rid,['members.'+me.id+'.ft']:Date.now()-t0}).catch(fail)}};
  cv.onpointerdown=e=>{if(pDone||room.status!='play')return;e.preventDefault();const[X,Y]=pt(e),i=hit(X,Y);if(i<0){tap={x:e.clientX,y:e.clientY,X,Y};return}tap=null;pc[i].z=++zc;const[px,py]=pos(i);drag={i,ox:X-px,oy:Y-py,sx:e.clientX,sy:e.clientY,mv:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}need()};
  cv.onpointermove=e=>{if(!drag)return;if(!drag.mv&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)drag.mv=1;if(!drag.mv)return;const[X,Y]=pt(e),p=pc[drag.i];p.fx=cl((X-drag.ox)/(Bw-cs),0,1);p.fy=cl((Y-drag.oy)/(Hc-cs),0,1);need()};
@@ -2937,7 +2937,7 @@ function pzMake(r,k,ar){
  cv.onpointercancel=()=>{drag=null;need()};
  pzSt.place=place;pzSt.relay=()=>{lay();need()};
  if(!window.__pzRL){window.__pzRL=1;addEventListener('resize',()=>{if(pzSt&&pzSt.relay)pzSt.relay()})}
- im.onload=()=>{SP=[];need()};im.src=pImg;lay();need();pzSync(r)}function pzSync(r){if(!pzSt||!pzSt.place)return;if(r.mode=='pair')(r.board||[]).forEach(i=>{if(pzSt.pc[i]&&!pzSt.pc[i].pl)pzSt.place(i,true)});if(pzSt.pc.every(x=>x.pl)&&!pDone){pDone=true}pzNote()}
+ im.onload=()=>{SP=[];need()};im.src=pImg;lay();need();pzSync(r)}function pzSync(r){if(!pzSt||!pzSt.place)return;if(r.mode=='pair')((r.bd||{})['p'+((r.pr||{})[me.id]||0)]||[]).forEach(i=>{if(pzSt.pc[i]&&!pzSt.pc[i].pl)pzSt.place(i,true)});if(pzSt.pc.every(x=>x.pl)&&!pDone){pDone=true}pzNote()}
 function drawG(){const r=room,g=q('#rm-g');if(!g)return;if(r.game=='mafia')return r.mf&&mfDraw(r,g);if(r.game=='bunker')return r.bk&&bkDraw(r,g);if(r.game=='spy')return r.spy&&spyDraw(r,g);if(r.game=='bluff')return r.bl&&blDraw(r,g);if(r.game=='ttt')return r.tt&&tttDraw(r,g);if(r.game=='vrun')return r.vr&&vrDraw(r,g);if(r.game=='worm')return r.wm&&wmDraw(r,g);if(r.game!='puzzle'&&r.game!='guess')return wGame(r,g);
  if(r.game=='puzzle'){const k='p'+r.rid+':'+r.seed;if(lk!=k){lk=k;pSel=-1;t0=Date.now();pDone=false;const pi=pzPick(r.seed,r.rid);pImg=pi.img;pT=pi.t;pzAr(pi);pzSt=null}
   if(PLD[pImg.length])barMark(r);if(!barOk(r)){barWait(r,g);return}if(barWaiting){barWaiting=0;window.__barT=Date.now()}
@@ -3188,14 +3188,14 @@ function bkResH(r){const B=r.bk,al=B.al||[];const row=i=>`<div class="bkp${al.in
  return `<div class="mfw bkw"><h3 class="mfttl">🏠 В бункер попали: ${al.map(i=>bkNm(r,i)).join(', ')||'никто'}</h3><div class="bktop"><div class="bkbx"><b>Катастрофа</b><p>${BKCAT[B.cat]}</p></div><div class="bkbx"><b>Бункер</b><p>${BKB[B.bn]}</p></div></div><div class="bkpl">${B.o.map(row).join('')}</div></div>`}
 /*}MF*/
 /* ---- организатор ---- */
-function advance(o,end){const r=room;if(end||r.rid>=r.total){if(ELIM(r.game)){const w=rankG()[0];if(w&&r.members[w].gs){o['md.'+w+'.c']=F.increment(1);o['md.'+w+'.n']=r.members[w].n}}o.status='done'}else{o.rid=r.rid+1;o.rs=Date.now();if(r.game=='puzzle'&&r.mode=='pair')o.board=[]}upd(o).catch(fail)}
+function advance(o,end){const r=room;if(end||r.rid>=r.total){if(ELIM(r.game)){const w=rankG()[0];if(w&&r.members[w].gs){o['md.'+w+'.c']=F.increment(1);o['md.'+w+'.n']=r.members[w].n}}o.status='done'}else{o.rid=r.rid+1;o.rs=Date.now();if(r.game=='puzzle'&&r.mode=='pair')o.bd={}}upd(o).catch(fail)}
 function hostWatch(){const r=room;if(!r||r.host!=me.id||r.status!='play')return;if(r.game=='mafia'){mfHost(r);return}if(r.game=='bunker'){bkHost(r);return}if(r.game=='bluff'){blHost(r);return}if(r.game=='ttt'){tttHost(r);return}if(r.game=='vrun'){vrHost(r);return}if(r.game=='worm'){wmHost(r);return}if(r.game=='spy'){if(!r.spy)return;const S=r.spy;if(!r.members[S.s]){if(hand!='spyl'+r.seed){hand='spyl'+r.seed;upd({status:'done','spy.res':'l'}).catch(fail)}return}if(spyAl(r).length<3&&hand!='spye'+r.seed){hand='spye'+r.seed;const o={status:'done','spy.res':'s'};o['md.'+S.s+'.c']=F.increment(1);o['md.'+S.s+'.n']=r.members[S.s].n;upd(o).catch(fail);return}if(S.ph=='talk'&&S.t>=spyAl(r).length&&hand!='spyt'+r.seed+S.rnd){hand='spyt'+r.seed+S.rnd;upd({'spy.t':0,'spy.ph':'vote','spy.v':{}}).catch(fail);return}if(S.ph=='vote')spyRes();return}const mem=r.members,k=r.game+r.rid+':'+r.seed;if(hand==k)return;
  if(!ELIM(r.game)){const rv=r.rv&&r.rv.r==r.rid?r.rv:null,pair=r.mode=='pair',ans=ansRound(r,r.rid-1).a||'';
   if(!rv){if(hrv.k==k)return;const f=Object.entries(mem).filter(([i,m])=>m.fr==r.rid).sort((a,b)=>a[1].ft-b[1].ft)[0],lm=LIM[r.game],all=Object.values(mem).every(m=>m.gr==r.rid||m.fr==r.rid),late=lm&&Date.now()-(r.rs||0)-(BARG.includes(r.game)?15000:0)>lm*1000+5000;if(!f&&!(lm&&(late||all)))return;hrv={k,t:Date.now()};upd({rv:{r:r.rid,w:f?f[0]:null,a:ans,t:Date.now()}}).catch(fail);return}
   if(hrv.k!=k)hrv={k,t:Date.now()};if(Date.now()-hrv.t<RVD+rvPre(r.game))return;hand=k;const w=rv.w&&mem[rv.w]?rv.w:null;
   if(rv.s){advance({lw:{r:r.rid,n:'пропущен организатором',a:ans}});return}
   if(!w){advance({lw:{r:r.rid,n:'никто не справился',a:ans}});return}
-  const o={lw:{r:r.rid,n:pair?'собрали вместе 🤝':mem[w].n,l:pair?[]:Object.entries(mem).filter(([i])=>i!=w).map(([i,m])=>m.n),a:ans}};(pair?Object.keys(mem):[w]).forEach(i=>{o['md.'+i+'.c']=F.increment(1);o['md.'+i+'.n']=mem[i].n;o['members.'+i+'.gw']=F.increment(1)});advance(o)}
+  const pk=pair?Object.keys(mem).filter(i=>r.pr&&r.pr[i]!=null?r.pr[i]==r.pr[w]:true):[w],o={lw:{r:r.rid,n:pair?pk.map(i=>mem[i].n).join(' + ')+' 🤝':mem[w].n,l:Object.entries(mem).filter(([i])=>!pk.includes(i)).map(([i,m])=>m.n),a:ans}};pk.forEach(i=>{o['md.'+i+'.c']=F.increment(1);o['md.'+i+'.n']=mem[i].n;o['members.'+i+'.gw']=F.increment(1)});advance(o)}
  else{const rv=r.rv&&r.rv.r==r.rid?r.rv:null;if(!rv){const f=Object.entries(mem).filter(([i,m])=>m.fr==r.rid&&!m.out).sort((a,b)=>a[1].ft-b[1].ft)[0];if(f&&hrv.k!=k){hrv={k,t:Date.now()};upd({rv:{r:r.rid,w:f[0],a:ansRound(r,r.rid-1).a||'',t:Date.now()}}).catch(fail);return}}else{if(hrv.k!=k)hrv={k,t:Date.now()};if(Date.now()-hrv.t<RVD)return;hand=k;if(rv.s){advance({lw:{r:r.rid,n:'пропущен организатором',a:rv.a}});return}const w=mem[rv.w];advance({lw:{r:r.rid,n:w?w.n:'никто не справился',a:rv.a}});return}
   const al=Object.entries(mem).filter(([i,m])=>!m.out),pend=al.filter(([i,m])=>m.gr!=r.rid);if(pend.length&&Date.now()-(r.rs||0)<70000)return;hand=k;const o={lw:{r:r.rid,a:ansRound(r,r.rid-1).a}};pend.forEach(([i])=>{o['members.'+i+'.out']=true});advance(o,al.length-pend.length<=1)}}
 q('#rm-top').onclick=e=>{if(!e.target.closest('[data-a=clrmed]')||!room||room.host!=me.id)return;if(confirm('Очистить медали ВСЕХ участников этой комнаты? Это нельзя отменить.'))upd({md:{}}).catch(fail)};
@@ -3211,7 +3211,7 @@ q('#rm-ctl').onclick=e=>{if(!room)return;const r=room,host=r.host==me.id,t=e.tar
  if(r.game=='bunker'&&r.status=='play'&&r.bk){if(bkClick(e,act))return}
  if(r.game=='spy'&&r.status=='play'&&r.spy){const S=r.spy,al=spyAl(r),sv=e.target.closest('[data-spv]');if(act=='spyhide'){spyHid=!spyHid;drawG();return}if(sv&&S.ph=='vote'&&al.includes(me.id)){upd({['spy.v.'+me.id]:sv.dataset.spv}).catch(fail);return}if(act=='spyok'&&S.ph=='talk'&&al[S.t]==me.id){upd(S.t+1>=al.length?{'spy.t':0,'spy.ph':'vote','spy.v':{}}:{'spy.t':S.t+1}).catch(fail);return}if(act=='skp'&&host){if(S.ph=='talk')upd(S.t+1>=al.length?{'spy.t':0,'spy.ph':'vote','spy.v':{}}:{'spy.t':S.t+1}).catch(fail);else if(confirm('Подвести итог голосования по уже отданным голосам?'))spyRes(1);return}}
  if(act=='ans')return answer();if(!host)return;
- if(act=='start'){const ids=Object.keys(r.members);if(ids.length<(sel.game=='spy'?3:sel.game=='mafia'||sel.game=='bunker'?4:2))return;if(sel.game=='ttt'&&ids.length!=2)return;const seed=Math.random()*1e9|0,o={status:'play',game:sel.game,rid:1,total:sel.rounds,seed,mode:sel.game=='puzzle'?sel.mode:'solo',rs:Date.now(),board:sel.game=='puzzle'&&sel.mode=='pair'?[]:null,lw:null,rv:null};ids.forEach(i=>{const p='members.'+i+'.';o[p+'gw']=0;o[p+'gs']=0;o[p+'gt']=0;o[p+'rd']=0;o[p+'out']=false;o[p+'gr']=0;o[p+'fr']=0;o[p+'ft']=0});if(sel.game=='ttt')o.tt={b:'.........',turn:'x',w:'',t0:0,p:shuf2(ids,seed),sc:{}};if(sel.game=='vrun'){o.vr={t0:Date.now()+6000,p:{}};o.total=1}if(sel.game=='worm'){o.wm={t0:Date.now()+6000,dur:600000,p:{}};o.total=1}if(sel.game=='bluff')o.bl={ph:'w',t0:Date.now(),a:{},v:{},o:[],g:{},sc:{}};if(sel.game=='mafia'){o.mf=mfDeal(ids,seed);o.total=1}if(sel.game=='bunker'){o.bk=bkDeal(ids,seed);o.total=1}if(sel.game=='spy'){const al=shuf2(ids,seed);let f=seed%SPYF.length;const pv=r.spy&&r.spy.f;if(f===pv)f=(f+1)%SPYF.length;o.spy={f,s:al[(seed>>>4)%al.length],ph:'talk',t:0,rnd:1,al,v:{},last:'',res:''};o.total=1}hand='';upd(o).catch(fail)}
+ if(act=='start'){const ids=Object.keys(r.members);if(ids.length<(sel.game=='spy'?3:sel.game=='mafia'||sel.game=='bunker'?4:2))return;if(sel.game=='ttt'&&ids.length!=2)return;const seed=Math.random()*1e9|0,o={status:'play',game:sel.game,rid:1,total:sel.rounds,seed,mode:sel.game=='puzzle'?sel.mode:'solo',rs:Date.now(),bd:sel.game=='puzzle'&&sel.mode=='pair'?{}:null,pr:sel.game=='puzzle'&&sel.mode=='pair'?Object.fromEntries(ids.slice().sort((a,b)=>(r.members[a].t||0)-(r.members[b].t||0)).map((i,n)=>[i,n>>1])):null,lw:null,rv:null};ids.forEach(i=>{const p='members.'+i+'.';o[p+'gw']=0;o[p+'gs']=0;o[p+'gt']=0;o[p+'rd']=0;o[p+'out']=false;o[p+'gr']=0;o[p+'fr']=0;o[p+'ft']=0});if(sel.game=='ttt')o.tt={b:'.........',turn:'x',w:'',t0:0,p:shuf2(ids,seed),sc:{}};if(sel.game=='vrun'){o.vr={t0:Date.now()+6000,p:{}};o.total=1}if(sel.game=='worm'){o.wm={t0:Date.now()+6000,dur:600000,p:{}};o.total=1}if(sel.game=='bluff')o.bl={ph:'w',t0:Date.now(),a:{},v:{},o:[],g:{},sc:{}};if(sel.game=='mafia'){o.mf=mfDeal(ids,seed);o.total=1}if(sel.game=='bunker'){o.bk=bkDeal(ids,seed);o.total=1}if(sel.game=='spy'){const al=shuf2(ids,seed);let f=seed%SPYF.length;const pv=r.spy&&r.spy.f;if(f===pv)f=(f+1)%SPYF.length;o.spy={f,s:al[(seed>>>4)%al.length],ph:'talk',t:0,rnd:1,al,v:{},last:'',res:''};o.total=1}hand='';upd(o).catch(fail)}
  if(act=='fin'){hand=r.game+r.rid+':'+r.seed;advance({},true)}
  if(act=='skp'){if(!confirm('⚠️ Раунд будет пропущен у ВСЕХ игроков, а не только у тебя. Продолжить?'))return;const k=r.game+r.rid+':'+r.seed;if(ELIM(r.game)){hand=k;advance({})}else{hrv={k,t:Date.now()};upd({rv:{r:r.rid,w:null,s:1,a:ansRound(r,r.rid-1).a||'',t:Date.now()}}).catch(fail)}}
  if(act=='again'){upd({status:'lobby',rid:0,board:null,lw:null,rv:null}).catch(fail)}};
@@ -6640,4 +6640,26 @@ const sec=document.getElementById('worm');
 if(sec){let k=null;const box=sec.querySelector('#wmw');const upd=()=>{const on=sec.classList.contains('on');if(on&&!k){let nm='Ты';try{nm=(window.fdMe&&window.fdMe.n)||(window.fdMe&&window.fdMe.name)||'Ты'}catch(e){}k=mount(box,{solo:1,name:String(nm).slice(0,14)})}else if(!on&&k){k();k=null;box.innerHTML=''}};
  new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});upd()}
 })();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-24</div></body></html>
+</script>
+<style id="lite-css">
+html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite #bgf::before{animation:none!important}
+html.lite #bgf i:nth-child(n+9){display:none!important}
+html.lite #bgf i{box-shadow:none!important;background:#cfe6ffcc!important}
+html.lite #fxo{display:none!important}
+html.lite .pg,html.lite .pg *{text-shadow:none!important}
+</style>
+<script id="lite-js">
+(()=>{const h=document.documentElement,LS='fd_lite';let v=null;try{v=localStorage.getItem(LS)}catch(e){}
+if(v==='1')h.classList.add('lite');
+if(v==='0')return;
+const weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+if(weak&&v!=='1'){h.classList.add('lite')}
+let n=0,t0=0,last=0,bad=0,on=0;
+const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return requestAnimationFrame(tick)}
+ if(last&&ts-last>300){t0=0;n=0}
+ last=ts;if(!t0){t0=ts;n=0}n++;
+ const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<40){bad++;if(bad>=2&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
+ requestAnimationFrame(tick)};
+setTimeout(()=>requestAnimationFrame(tick),3000)})();
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-25</div></body></html>
