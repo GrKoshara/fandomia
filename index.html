@@ -6699,7 +6699,7 @@ addEventListener('pagehide',()=>{try{const rid=window.RMX&&window.RMX.rid;if(rid
 .pwb:hover{opacity:1}
 </style>
 <script id="pwe-js">
-(()=>{function wrap(i){if(i.dataset.eye||!i.parentNode)return;i.dataset.eye=1;const w=document.createElement('span');w.className='pwe';i.parentNode.insertBefore(w,i);w.append(i);const b=document.createElement('button');b.type='button';b.className='pwb';b.textContent='👁';b.title='Показать пароль';b.setAttribute('aria-label','Показать пароль');b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁';b.title=s?'Скрыть пароль':'Показать пароль';i.focus()};w.append(b)}
+(()=>{function wrap(i){if(i.dataset.eye||!i.parentNode)return;i.dataset.eye=1;const w=document.createElement('span');w.className='pwe';i.parentNode.insertBefore(w,i);w.append(i);const b=document.createElement('button');b.type='button';b.className='pwb';b.textContent='👁';i.type='text';i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');b.textContent='🙈';b.title='Скрыть пароль';b.setAttribute('aria-label','Скрыть пароль');b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁';b.title=s?'Скрыть пароль':'Показать пароль';i.focus()};w.append(b)}
 const scan=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(wrap);
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();
 </script><style id="rz-css">
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-64</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-65</div></body></html>
