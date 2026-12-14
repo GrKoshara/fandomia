@@ -6668,8 +6668,8 @@ function mount(el,cfg){
  cv.addEventListener('pointerdown',e=>{toA(e);if(e.pointerType=='mouse'){boostMouse=1}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
  const up=e=>{boostMouse=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
  bt.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boostBtn=1});['pointerup','pointercancel','pointerleave'].forEach(n=>bt.addEventListener(n,()=>{boostBtn=0}));
- const kd=e=>{const k=e.key;if(k==' '||k=='Shift'){boostKey=1;if(k==' ')e.preventDefault()}else if(k=='ArrowLeft'||k=='a'||k=='A'){keyT=-1;ptr.ok=false}else if(k=='ArrowRight'||k=='d'||k=='D'){keyT=1;ptr.ok=false}};
- const ku=e=>{const k=e.key;if(k==' '||k=='Shift')boostKey=0;else if(k=='ArrowLeft'||k=='a'||k=='A'||k=='ArrowRight'||k=='d'||k=='D')keyT=0};
+ const typing=e=>{const x=e.target;return !!x&&(x.tagName=='INPUT'||x.tagName=='TEXTAREA'||x.tagName=='SELECT'||x.isContentEditable)};const kd=e=>{if(typing(e))return;const k=e.key;if(k==' '||k=='Shift'){boostKey=1;if(k==' ')e.preventDefault()}else if(k=='ArrowLeft'||k=='a'||k=='A'){keyT=-1;ptr.ok=false}else if(k=='ArrowRight'||k=='d'||k=='D'){keyT=1;ptr.ok=false}};
+ const ku=e=>{const k=e.key;if(typing(e)&&k!='Shift'&&k!=' '){return}if(k==' '||k=='Shift')boostKey=0;else if(k=='ArrowLeft'||k=='a'||k=='A'||k=='ArrowRight'||k=='d'||k=='D')keyT=0};
  document.addEventListener('keydown',kd);document.addEventListener('keyup',ku);
  function kill(){cancelAnimationFrame(raf);raf=0;exitFS();document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku)}
  begin();
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-57</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-58</div></body></html>
