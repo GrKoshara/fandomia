@@ -6681,7 +6681,17 @@ if(sec){let k=null;const box=sec.querySelector('#wmw');const upd=()=>{const on=s
  new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});upd()}
 })();
 </script>
-<style id="rz-css">
+<style id="pwe-css">
+.pwe{position:relative;display:block;width:100%;flex:1 1 auto}
+.pwe>input{width:100%;box-sizing:border-box;padding-right:44px!important}
+.pwb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:19px;line-height:1;cursor:pointer;opacity:.75;padding:0;display:grid;place-items:center}
+.pwb:hover{opacity:1}
+</style>
+<script id="pwe-js">
+(()=>{function wrap(i){if(i.dataset.eye||!i.parentNode)return;i.dataset.eye=1;const w=document.createElement('span');w.className='pwe';i.parentNode.insertBefore(w,i);w.append(i);const b=document.createElement('button');b.type='button';b.className='pwb';b.textContent='👁';b.title='Показать пароль';b.setAttribute('aria-label','Показать пароль');b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁';b.title=s?'Скрыть пароль':'Показать пароль';i.focus()};w.append(b)}
+const scan=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(wrap);
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();
+</script><style id="rz-css">
 #rzroot{position:relative}
 #rzroot>.btn{display:block;margin:0 auto 6px;font-size:15px;padding:5px 16px}
 #rzroot:fullscreen,#rzroot.rzfs{background:#050d22;overflow:auto;padding:40px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -6729,4 +6739,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-36</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-37</div></body></html>
