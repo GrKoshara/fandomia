@@ -2818,7 +2818,7 @@ const recap=()=>{const r=room,n=Math.min(r.rid,r.total),a=[];for(let i=0;i<n;i++
 const ref=()=>F.doc(F.db,'rooms',rid),upd=o=>F.updateDoc(ref(),o);
 const RCN=['Маслкар','Красный спорткар','Тёмное купе','Внедорожник','Оранжевый хэтчбек','Джип','Синий суперкар','Красный суперкар','Седан','Полиция'],RTN=['Солнечный круг','Тёмный город','Закатная пустыня','Ночной стадион','Сладкий форсаж'];
 function rcPick(host){const m=room.members[me.id]||{},ci=Number.isInteger(m.car)?m.car:-1,hm=room.members[room.host]||{},t=Number.isInteger(hm.rt)?hm.rt:-1;return '<div class="rmi"><span>🏎 Супергонка — твоя машина: <b>'+(ci<0?'любая':RCN[ci])+'</b></span><span><button class="btn sm" data-a="rcar" data-d="-1">◀</button> <button class="btn sm" data-a="rcar" data-d="1">▶</button></span>'+(host?'<span>🗺 Трасса: <b>'+(t<0?'случайная':RTN[t])+'</b></span><span><button class="btn sm" data-a="rtrk" data-d="-1">◀</button> <button class="btn sm" data-a="rtrk" data-d="1">▶</button> <button class="btn sm" data-a="rtrk" data-d="0">🎲</button></span>':'')+'</div>'}
-window.RMX={get room(){return room},get me(){return me},pub:o=>upd(o),live:null};
+window.RMX={get rid(){return rid},get room(){return room},get me(){return me},pub:o=>upd(o),live:null};
 const say=(t,bad)=>{const e=q('#rm-msg');e.textContent=t||'';e.style.color=bad?'#ff9a9a':'#9bb8ff'};
 const fail=e=>say(e&&e.code=='permission-denied'?'База отклонила запрос: в Firebase → Firestore → Rules нужно разрешить коллекцию rooms':'Ошибка: '+((e&&(e.code||e.message))||e),1);
 const sha=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fm:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of 'fm:'+s)h=(h*31+c.charCodeAt(0))>>>0;return'x'+h}};
@@ -2863,7 +2863,7 @@ function exit(m){if(!rid)return;window.RMT=1;unr=0;banT=0;updNote();wKill();rid=
 async function leave(){if(!room)return;try{const ids=Object.keys(room.members).filter(i=>i!=me.id);if(!ids.length)await upd({['members.'+me.id]:F.deleteField(),em:Date.now(),ka:false,upd:Date.now()+40000,own:room.own||room.host});else{const o={['members.'+me.id]:F.deleteField()};if(room.host==me.id){o.host=ids[0];o.hn=room.members[ids[0]].n}await upd(o)}}catch(e){fail(e)}exit('')}
 q('#rm-lv').onclick=leave;
 q('#rm-lk').onclick=async()=>{if(!rid)return;const u=location.origin+location.pathname+'?room='+rid;try{await navigator.clipboard.writeText(u);say('🔗 Ссылка на комнату скопирована'+(room&&room.locked?' (пароль придётся сообщить отдельно)':''))}catch(e){prompt('Скопируй ссылку на комнату:',u)}};
-let PJ='';const RQ=new URLSearchParams(location.search).get('room');
+let PJ='';const RQ=new URLSearchParams(location.search).get('room')||(()=>{try{const v=localStorage.getItem('rm_ar');localStorage.removeItem('rm_ar');const j=JSON.parse(v||'null');return j&&Date.now()-j.t<120000?j.id:''}catch(e){return''}})();
 async function pendJoin(id){if(!me.n){PJ=id;q('#rm-nick').style.display='';return say('Введи ник и нажми «Готово» — потом зайдёшь в комнату по ссылке',1)}
  try{const s=await F.getDoc(F.doc(F.db,'rooms',id));if(!s.exists())return say('Комната по ссылке уже закрыта',1);const r=s.data();let pw='';if(r.locked&&!(r.members||{})[me.id]){pw=prompt('Комната «'+r.name+'» закрыта. Введи пароль:');if(pw===null)return}await joinRoom(id,pw)}catch(e){fail(e)}}
 if(RQ)setTimeout(()=>{const b=document.querySelector('[data-go="rooms"]');if(b)b.click()},800);q('#rm-pl').onclick=e=>{const b=e.target.closest('[data-kick]');if(!b||!room||room.host!=me.id)return;const id=b.dataset.kick,n=(room.members[id]||{}).n||'игрок';const kick=async()=>{try{await upd({['members.'+id]:F.deleteField(),['kk.'+id]:Date.now()})}catch(er){fail(er)}};try{dlg('Выгнать игрока?','«'+esc(n)+'» будет удалён(а) из комнаты и не сможет зайти в неё снова.',[['🚪 Выгнать',kick],['Отмена']])}catch(_){if(confirm('Выгнать '+n+'?'))kick()}};
@@ -6682,7 +6682,14 @@ if(sec){let k=null;const box=sec.querySelector('#wmw');const upd=()=>{const on=s
  new MutationObserver(upd).observe(sec,{attributes:true,attributeFilter:['class']});upd()}
 })();
 </script>
-<style id="pwe-css">
+<script id="upd-js">
+(()=>{let base=null,pend=0,tm=0;const sig=r=>(r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'')+'|'+(r.headers.get('content-length')||'');
+async function chk(){try{const r=await fetch(location.pathname+'?_='+Date.now(),{method:'HEAD',cache:'no-store'});if(!r.ok)return;const s=sig(r);if(s=='||')return;if(base===null){base=s;return}if(s!=base)pend=1}catch(e){}}
+function ban(){if(document.getElementById('upd-b'))return;const b=document.createElement('div');b.id='upd-b';b.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;background:#0a1a3cf2;border:1px solid #ffd98a;color:#ffd98a;border-radius:30px;padding:9px 18px;font:700 16px "PT Sans",sans-serif;pointer-events:none';b.textContent='🔄 Вышло обновление сайта — обновляю…';document.body.append(b)}
+function go(){let id='';try{const R=window.RMX&&window.RMX.room;if(R&&R.name!==undefined||R&&R.members)id=R.id||''}catch(e){}try{const m=location.search.match(/room=([^&]+)/);const rid=window.RMX&&window.RMX.rid;if(rid)localStorage.setItem('rm_ar',JSON.stringify({id:rid,t:Date.now()}))}catch(e){}ban();setTimeout(()=>location.reload(),1200)}
+function safe(){const R=window.RMX&&window.RMX.room;return !R||R.status!='play'}
+setTimeout(chk,4000);setInterval(chk,60000);setInterval(()=>{if(pend&&!tm&&safe()){tm=1;go()}},3000)})();
+</script><style id="pwe-css">
 .pwe{position:relative;display:block;width:100%;flex:1 1 auto}
 .pwe>input{width:100%;box-sizing:border-box;padding-right:44px!important}
 .pwb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:19px;line-height:1;cursor:pointer;opacity:.75;padding:0;display:grid;place-items:center}
@@ -6740,4 +6747,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-48</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-49</div></body></html>
