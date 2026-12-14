@@ -4921,7 +4921,7 @@ function mpOthers(){if(!MP||!pl)return;const s=2.3,dw=SPR.w*s,dh=SPR.h*s;
   x.save();x.font='bold 13px sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.fillStyle=MPC[o.i%MPC.length];x.globalAlpha=sp?1:.8;x.strokeText(o.n,cx,by-dh-6);x.fillText(o.n,cx,by-dh-6);x.restore()}}
 const mpAlive=()=>Object.keys(MP.o).filter(u=>{const o=MP.o[u];return o.on&&!o.out&&!o.fd});
 function mpCycle(){const a=mpAlive();if(!a.length)return;MP.tgt=a[(a.indexOf(MP.tgt)+1)%a.length]}
-function mpSpecStep(dt){t+=dt;if(!MP.tgt||!MP.o[MP.tgt]||MP.o[MP.tgt].out||MP.o[MP.tgt].fd){const a=mpAlive().sort((p,q)=>MP.o[q].dx-MP.o[p].dx);MP.tgt=a[0]||MP.tgt}
+function mpSpecStep(dt){t+=dt;shake=0;if(!MP.tgt||!MP.o[MP.tgt]||MP.o[MP.tgt].out||MP.o[MP.tgt].fd){const a=mpAlive().sort((p,q)=>MP.o[q].dx-MP.o[p].dx);MP.tgt=a[0]||MP.tgt}
  const T=MP.o[MP.tgt];if(T){if(T.dx-220<cam-60){RNG=MP.mk(MP.seed);obs=[];ghosts=[];candies=[];clouds=[];next=700;house=null;cam=Math.max(0,T.dx-220)}else cam+=((T.dx-220)-cam)*Math.min(1,dt*5)}
  while(next<cam+W+260)spawn();
  for(const g of ghosts){if(g.dead){g.dead+=dt;continue}g.x+=g.vx*dt;g.ph+=dt*6;g.by=g.fly?Math.sin(g.ph*.6)*26:Math.abs(Math.sin(g.ph))*-5}
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-56</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-57</div></body></html>
