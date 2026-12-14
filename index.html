@@ -6499,7 +6499,7 @@ function mount(el,cfg){
   for(let i=1;i<r.pts.length;i++){const p=r.pts[i],q=r.pts[i-1],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy);if(dd>SEG){const kk=(dd-SEG)/dd;p.x+=dx*kk;p.y+=dy*kk}}
   if(r.pts.length<r.tn){const tl=r.pts[r.pts.length-1];r.pts.push({x:tl.x,y:tl.y})}else if(r.pts.length>r.tn&&r.pts.length>6)r.pts.pop();
  }
- const rank=()=>{const a=[];snakes.forEach(s=>{if(s.alive)a.push({n:s.name,l:s.pts.length,me:!!s.me,c:s.col})});for(const k in rem){const s=rem[k];if(s.alive)a.push({n:s.name,l:s.pts.length,c:s.col})}return a.sort((p,q)=>q.l-p.l)};
+ const rank=()=>{const a=[];snakes.forEach(s=>{if(s.alive)a.push({n:s.name,l:s.pts.length,me:!!s.me,c:s.col})});for(const k in rem){const s=rem[k];if(s.alive)a.push({n:s.name,l:s.pts.length,c:s.col})}return a.sort((p,q)=>q.l-p.l||(p.me?-1:q.me?1:String(p.n)<String(q.n)?-1:1))};let rkC=null,rkT=0;const rankS=()=>{const n=performance.now();if(!rkC||n-rkT>600){rkC=rank();rkT=n}return rkC};
  function showOv(html,btn,fn){ov.innerHTML=html+(btn?'<button type="button" class="btn">'+btn+'</button>':'');ov.style.display='flex';const b=ov.querySelector('button');if(b)b.onclick=()=>{ov.style.display='none';fn()}}
  function begin(){
   food=[];snakes=[];rem={};over=false;bgImg=new Image();bgImg.src=BGS[Math.random()*BGS.length|0];ended=false;best=BK();fillFood();ids=room?cfg.get().ids.slice().sort():[];
@@ -6643,7 +6643,7 @@ function mount(el,cfg){
   x.textAlign='left';x.font='bold 20px sans-serif';x.lineWidth=4;x.strokeStyle='#000';x.fillStyle='#fff';const L=me&&me.alive?me.pts.length:0;
   x.strokeText('Длина: '+L,14,30);x.fillText('Длина: '+L,14,30);
   // окошко «Топ»
-  {const rk=rank(),top=rk.slice(0,7),mi=rk.findIndex(r=>r.me),extra=mi>=7?1:0,pw=214,px=W-pw-10,py=10,ph=30+top.length*20+(extra?22:0);
+  {const rk=rankS(),top=rk.slice(0,7),mi=rk.findIndex(r=>r.me),extra=mi>=7?1:0,pw=214,px=W-pw-10,py=10,ph=30+top.length*20+(extra?22:0);
    x.fillStyle='rgba(6,12,32,.66)';x.strokeStyle='rgba(150,180,255,.55)';x.lineWidth=1.5;x.beginPath();(x.roundRect||x.rect).call(x,px,py,pw,ph,10);x.fill();x.stroke();
    x.font='bold 14px sans-serif';x.textAlign='left';x.fillStyle='#ffd84a';x.fillText('🏆 Топ',px+10,py+19);
    const row=(r,i,yy)=>{x.fillStyle=r.c||'#fff';x.beginPath();x.arc(px+16,yy-4,4.5,0,TAU);x.fill();x.font=(r.me?'bold ':'')+'13px sans-serif';x.fillStyle=r.me?'#ffd84a':'#fff';x.textAlign='left';x.fillText((i+1)+'. '+(r.n.length>13?r.n.slice(0,12)+'…':r.n),px+26,yy);x.textAlign='right';x.fillText(String(r.l),px+pw-10,yy)};
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-58</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-59</div></body></html>
