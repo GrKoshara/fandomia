@@ -6503,7 +6503,7 @@ function mount(el,cfg){
  function showOv(html,btn,fn){ov.innerHTML=html+(btn?'<button type="button" class="btn">'+btn+'</button>':'');ov.style.display='flex';const b=ov.querySelector('button');if(b)b.onclick=()=>{ov.style.display='none';fn()}}
  function begin(){
   food=[];snakes=[];rem={};over=false;bgImg=new Image();bgImg.src=BGS[Math.random()*BGS.length|0];ended=false;best=BK();fillFood();ids=room?cfg.get().ids.slice().sort():[];
-  spawnMe();(room?[330,210,120,60,30]:[430,370,310,260,210,170,130,100,75,55,40,30,22,16]).forEach(L=>spawnBot(L));run=true;dead=false;
+  spawnMe();(room?[330,210,120,60,30]:[430,370,310,260,210,170,130,100,75,55,40,30,22,16]).forEach(L=>spawnBot(L));run=true;dead=false;ov.style.display='none';
   if(room)pollRoom();
  }
  function die(){
@@ -6750,4 +6750,4 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-59</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.14-60</div></body></html>
