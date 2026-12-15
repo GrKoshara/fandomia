@@ -6840,4 +6840,58 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-136</div></body></html>
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-139</div><style id="astra-css">
+#am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
+#am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
+#am-ch h3{margin:0 0 16px;font-size:22px}
+#am-ch button{display:block;width:100%;margin:8px 0;padding:14px;border-radius:14px;border:1px solid #ffd98a;background:#2a1f0a;color:#ffd98a;font:700 18px 'PT Sans',sans-serif;cursor:pointer}
+#am-ch small{color:#9bb8ff}
+#ast-gear{position:fixed;left:12px;bottom:64px;z-index:9000;width:44px;height:44px;border-radius:50%;border:1px solid #34507f;background:#0a1a3ccc;color:#fff;font-size:22px;cursor:pointer}
+#ast-set{position:fixed;inset:0;z-index:100000;background:#000a;display:none;align-items:center;justify-content:center;padding:10px}
+#ast-set.on{display:flex}
+#ast-set>div{width:min(420px,100%);max-height:92vh;overflow:auto;background:#0a1a3cf7;border:1px solid #34507f;border-radius:18px;padding:16px;color:#e8eefc;font-family:'PT Sans',sans-serif}
+#ast-set h3{margin:0 0 10px}#ast-set label{display:block;margin:12px 0 4px;font-size:15px}
+#ast-set input[type=range]{width:100%}
+#ast-set button{padding:10px 14px;margin:4px 4px 4px 0;border-radius:12px;border:1px solid #ffd98a;background:#2a1f0a;color:#ffd98a;font:600 15px 'PT Sans',sans-serif;cursor:pointer}
+#ast-set button.on{background:#5a4210}
+.ast-only{display:none}html.astra .ast-only{display:block}
+html.eyes::after{content:'';position:fixed;inset:0;background:#ffc23a;mix-blend-mode:multiply;opacity:.3;pointer-events:none;z-index:99999}
+#ast-owl,#ast-up,#ast-dn,#ast-back{display:none}
+html.astra #ast-owl{display:inline-block;position:relative;margin:6px 0}
+html.astra #ast-owl i{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;display:none}
+html.astra #ast-owl.hot i{display:block}
+html.astra #bar,html.astra #vp,html.astra #web,html.astra #webn,html.astra .hint{display:none!important}
+html.astra main{zoom:var(--ts,.82)}
+html.astra :is(.card img,.gframe,#pzw,#sc,#cb img){zoom:var(--is,1)}
+html.astra footer{position:fixed;inset:0;z-index:60;background:#050b1e;display:none;overflow:auto;padding:56px 10px 70px;box-sizing:border-box}
+html.astra.ow-on footer{display:block}html.astra.ow-on #ast-up,html.astra.ow-on #ast-dn{display:none}html.astra footer{padding-bottom:140px}html.astra footer>p,html.astra footer small{display:none}html.astra footer #ob{zoom:.8}
+html.astra #ast-back{position:fixed;left:10px;top:10px;z-index:61;padding:8px 14px;border-radius:20px;border:1px solid #ffd98a;background:#2a1f0a;color:#ffd98a;font:700 16px 'PT Sans',sans-serif}
+html.astra.ow-on #ast-back{display:block}
+html.astra #ast-up,html.astra #ast-dn{display:block;position:fixed;left:12px;z-index:9000;width:44px;height:44px;border-radius:50%;border:1px solid #34507f;background:#0a1a3ccc;color:#fff;font-size:20px}
+html.astra #ast-up{bottom:168px}html.astra #ast-dn{bottom:116px}
+html.astra.ow-on #ast-gear{display:none}
+</style><script id="astra-js">(()=>{const H=document.documentElement,K='fd_mode',KS='fd_aset';let S={ts:82,is:100,eyes:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
+const qs=new URLSearchParams(location.search);if(qs.get('mode')=='astra'||qs.get('astra')=='1')try{localStorage.setItem(K,'astra')}catch(e){}
+const forced=()=>{try{const v=localStorage.getItem(K);return v=='astra'||v=='web'?v:''}catch(e){return''}};const detect=()=>{const ua=navigator.userAgent||'';let fr=0;try{fr=window.self!==window.top}catch(e){fr=1}return(fr||/;\s*wv\)|astranet|AstraNet/i.test(ua)||/astranet/i.test(document.referrer||''))?'astra':'web'};const mode=()=>forced()||detect();
+const sv=()=>{try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}};
+const apply=()=>{H.classList.toggle('astra',mode()=='astra');H.classList.toggle('eyes',!!S.eyes);H.style.setProperty('--ts',S.ts/100);H.style.setProperty('--is',S.is/100);if(mode()!='astra')H.classList.remove('ow-on')};
+const setMode=m=>{try{if(m=='auto')localStorage.removeItem(K);else localStorage.setItem(K,m)}catch(e){}apply()};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+function chooser(){if(document.getElementById('am-ch'))return;const c=el('<div id="am-ch"><div><h3>Ты сидишь через Астранет или браузер?</h3><button data-m="astra">📱 Астранет</button><button data-m="web">🌐 Браузер</button><small>Потом можно поменять в настройках ⚙</small></div></div>');c.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;setMode(b.dataset.m);c.remove()};document.body.append(c)}
+apply();
+const init=()=>{if(!document.body)return;
+ const g=el('<button id="ast-gear" title="Настройки">⚙</button>');document.body.append(g);
+ const st=el('<div id="ast-set"><div><h3>⚙ Настройки</h3><div>Режим (сейчас определён сам):<br><button data-m="auto">🤖 Авто</button><button data-m="astra">📱 Астранет</button><button data-m="web">🌐 Браузер</button></div><div class="ast-only"><label>Звук и музыка</label><button data-a="mu">♪ Звук вкл/выкл</button><button data-a="pv">‹ Прошлая мелодия</button><button data-a="nx">Следующая ›</button><label>Громкость музыки: <span id="ast-vv"></span></label><input id="ast-vr" type="range" min="0" max="100"><label>Размер текста: <span id="ast-tv"></span></label><input id="ast-tr" type="range" min="60" max="130" step="5"><label>Размер картинок: <span id="ast-iv"></span></label><input id="ast-ir" type="range" min="60" max="130" step="5"></div><label>Глаза</label><button data-a="eyes" id="ast-ey">🌙 Спокойный жёлтый режим</button><br><br><button data-a="close">Закрыть</button></div></div>');document.body.append(st);
+ const up=el('<button id="ast-up">▲</button>'),dn=el('<button id="ast-dn">▼</button>'),bk=el('<button id="ast-back">← Назад</button>');document.body.append(up,dn,bk);
+ const sync=()=>{st.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',(forced()||'auto')==b.dataset.m));st.querySelector('#ast-ey').classList.toggle('on',!!S.eyes);st.querySelector('#ast-tv').textContent=S.ts+'%';st.querySelector('#ast-iv').textContent=S.is+'%';st.querySelector('#ast-tr').value=S.ts;st.querySelector('#ast-ir').value=S.is;const v=document.getElementById('vr');if(v){st.querySelector('#ast-vr').value=v.value;st.querySelector('#ast-vv').textContent=v.value+'%'}};
+ g.onclick=()=>{sync();st.classList.add('on')};
+ st.onclick=e=>{if(e.target===st){st.classList.remove('on');return}const m=e.target.closest('[data-m]');if(m){setMode(m.dataset.m);sync();return}const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(k=='close')st.classList.remove('on');else if(k=='eyes'){S.eyes=S.eyes?0:1;sv();apply();sync()}else{const b=document.getElementById(k);if(b)b.click()}};
+ st.querySelector('#ast-tr').oninput=e=>{S.ts=+e.target.value;sv();apply();sync()};st.querySelector('#ast-ir').oninput=e=>{S.is=+e.target.value;sv();apply();sync()};
+ st.querySelector('#ast-vr').oninput=e=>{const v=document.getElementById('vr');if(v){v.value=e.target.value;v.dispatchEvent(new Event('input',{bubbles:true}))}sync()};
+ const scr=d=>{const f=document.querySelector('footer');const t=H.classList.contains('ow-on')?f:null;const n=innerHeight*.7*d;if(t)t.scrollBy({top:n,behavior:'smooth'});else window.scrollBy({top:n,behavior:'smooth'})};
+ up.onclick=()=>scr(-1);dn.onclick=()=>scr(1);
+ const home=document.getElementById('home');if(home){const ob=el('<button class="btn" id="ast-owl">🦉 Сова<i></i></button>');const h1=home.querySelector('h1');home.insertBefore(ob,h1?h1.nextSibling:null);ob.onclick=()=>{H.classList.add('ow-on');window.scrollTo(0,0)}}
+ bk.onclick=()=>H.classList.remove('ow-on');
+ const dot=()=>{const o=document.getElementById('ast-owl');if(!o)return;const a=parseFloat((document.getElementById('b1')||{style:{}}).style.width),b=parseFloat((document.getElementById('b2')||{style:{}}).style.width);o.classList.toggle('hot',(a<35)||(b<25))};setInterval(dot,4000);setTimeout(dot,1500);
+ };
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body></html>
