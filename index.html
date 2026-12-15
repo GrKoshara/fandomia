@@ -6786,10 +6786,10 @@ window.wfDbg=function(){next=0;off=Date.now()+60000;set('forest')}})()</script>
 .pwe{position:relative;display:block;width:100%;flex:1 1 auto}
 .pwe>input{width:100%;box-sizing:border-box;padding-right:44px!important}
 .pwb{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:19px;line-height:1;cursor:pointer;opacity:.75;padding:0;display:grid;place-items:center}
-.pwb:hover{opacity:1}
+.pwb:hover{opacity:1}.pwb img{width:24px;height:auto;display:block;pointer-events:none}.pwb{position:absolute}.pwb.off::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;border-radius:2px;background:#fff;transform:rotate(-35deg);box-shadow:0 0 0 2px #0a1530}
 </style>
 <script id="pwe-js">
-(()=>{function wrap(i){if(i.dataset.eye||!i.parentNode)return;i.dataset.eye=1;const w=document.createElement('span');w.className='pwe';i.parentNode.insertBefore(w,i);w.append(i);const b=document.createElement('button');b.type='button';b.className='pwb';b.textContent='👁';i.type='text';i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');b.textContent='🙈';b.title='Скрыть пароль';b.setAttribute('aria-label','Скрыть пароль');b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁';b.title=s?'Скрыть пароль':'Показать пароль';i.focus()};w.append(b)}
+(()=>{function wrap(i){if(i.dataset.eye||!i.parentNode)return;i.dataset.eye=1;const w=document.createElement('span');w.className='pwe';i.parentNode.insertBefore(w,i);w.append(i);const b=document.createElement('button');b.type='button';b.className='pwb';i.type='text';i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');b.innerHTML='<img src="assets/eye.png" alt="">'.replace(/"/g,String.fromCharCode(34));b.title='Скрыть пароль';b.setAttribute('aria-label','Скрыть пароль');b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=i.type=='password';i.type=s?'text':'password';b.classList.toggle('off',!s);b.title=s?'Скрыть пароль':'Показать пароль';i.focus()};w.append(b)}
 const scan=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(wrap);
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();
 </script><style id="rz-css">
@@ -6840,7 +6840,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-139</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-142</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -6857,7 +6857,7 @@ setTimeout(()=>requestAnimationFrame(tick),3000)})();
 .ast-only{display:none}html.astra .ast-only{display:block}
 html.eyes::after{content:'';position:fixed;inset:0;background:#ffc23a;mix-blend-mode:multiply;opacity:.3;pointer-events:none;z-index:99999}
 #ast-owl,#ast-up,#ast-dn,#ast-back{display:none}
-html.astra #ast-owl{display:inline-block;position:relative;margin:6px 0}
+html.astra #ast-owl{display:flex;align-items:center;justify-content:center;position:fixed;right:12px;bottom:200px;z-index:9000;width:52px;height:52px;border-radius:50%;border:1px solid #34507f;background:#0a1a3ccc;font-size:26px;padding:0;cursor:pointer}html.astra.ow-on #ast-owl{display:none}html.astra #home{display:flex;flex-direction:column;align-items:center;height:auto!important;min-height:0!important;padding:50px 10px 20px}html.astra #home h1{order:0}html.astra #home .sub{order:1}html.astra #tvs{order:2;position:static!important;display:grid;grid-template-columns:1fr 1fr;gap:36px 14px;width:100%;max-width:320px;padding:22px 4px;box-sizing:border-box}html.astra .tv{position:static!important;width:100%!important;max-width:128px;aspect-ratio:16/10!important;justify-self:center;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}html.astra #accb{order:3}
 html.astra #ast-owl i{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;display:none}
 html.astra #ast-owl.hot i{display:block}
 html.astra #bar,html.astra #vp,html.astra #web,html.astra #webn,html.astra .hint{display:none!important}
@@ -6890,7 +6890,7 @@ const init=()=>{if(!document.body)return;
  st.querySelector('#ast-vr').oninput=e=>{const v=document.getElementById('vr');if(v){v.value=e.target.value;v.dispatchEvent(new Event('input',{bubbles:true}))}sync()};
  const scr=d=>{const f=document.querySelector('footer');const t=H.classList.contains('ow-on')?f:null;const n=innerHeight*.7*d;if(t)t.scrollBy({top:n,behavior:'smooth'});else window.scrollBy({top:n,behavior:'smooth'})};
  up.onclick=()=>scr(-1);dn.onclick=()=>scr(1);
- const home=document.getElementById('home');if(home){const ob=el('<button class="btn" id="ast-owl">🦉 Сова<i></i></button>');const h1=home.querySelector('h1');home.insertBefore(ob,h1?h1.nextSibling:null);ob.onclick=()=>{H.classList.add('ow-on');window.scrollTo(0,0)}}
+ {const ob=el('<button id="ast-owl" title="Сова">🦉<i></i></button>');document.body.append(ob);ob.onclick=()=>{H.classList.add('ow-on');window.scrollTo(0,0)}}
  bk.onclick=()=>H.classList.remove('ow-on');
  const dot=()=>{const o=document.getElementById('ast-owl');if(!o)return;const a=parseFloat((document.getElementById('b1')||{style:{}}).style.width),b=parseFloat((document.getElementById('b2')||{style:{}}).style.width);o.classList.toggle('hot',(a<35)||(b<25))};setInterval(dot,4000);setTimeout(dot,1500);
  };
