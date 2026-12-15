@@ -6840,7 +6840,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-149</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.15-150</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -6903,7 +6903,7 @@ little:{eat:['Ням-ням-ням!','Ещё! Ещё хочу!','Вкусняш�
 black:{eat:['…Сойдёт.','Принимается.','М-м. Неплохо.'],full:'Хватит.',hoo:['…','Ну что тебе?','Тише.'],cup:['Горькое было бы лучше.','Тепло. Не говори никому, что мне понравилось.'],
  love:{col:'Чёрный галстук. Наконец-то вкус.',neck:'Перья ночи. Мне идёт.'},ok:{ring:'Пусть будет.',clv:'В удачу не верю. Но оставь.',cup:'Ладно, поставь рядом.'},no:{bow:'Бантик. Ты издеваешься?',hat:'Я не ёлочная игрушка.'}},
 white:{eat:['Изысканно, благодарю.','Прелестно.','Как раз по моему вкусу.'],full:'Нет-нет, мне достаточно.',hoo:['Ах, это ты.','Чудесная погода, не правда ли?','Снежок бы сейчас…'],cup:['Какао в мороз… чудесно ❄️','Осторожно, не капни на перья!'],
- love:{neck:'Жемчуг и перья — это я.',ring:'Украшение достойное королевы ✨',bow:'Очень изящно.'},ok:{hat:'Мило. Хотя мне и так не холодно.',clv:'Приятный штрих.',cup:'Благодарю.'},no:{col:'Галстук? Как-то по-конторски.'}},
+ love:{neck:'Жемчуг и перья — это я.',ring:'Украшение достойное королевы ✨',bow:'Очень изящно.',col:'Галстук! Строго и элегантно ❄️'},ok:{hat:'Мило. Хотя мне и так не холодно.',clv:'Приятный штрих.',cup:'Благодарю.'},no:{}},
 art:{eat:['Вкус как акварель!','Вдохновляет!','Ммм, нарисую это.'],full:'Я уже полная, как палитра.',hoo:['У-у… я придумала сюжет.','Смотри, какой свет.','Не шевелись, рисую.'],cup:['Тёплый коричневый. Мой любимый оттенок.','Какао и карандаш — идеально.'],
  love:{bow:'Красное пятно! Композиция ожила 🎀',hat:'Яркий акцент!',ring:'Блик на лапке — шедевр.'},ok:{neck:'Интересная фактура.',clv:'Добавим зелёного.',cup:'Натюрморт!'},no:{col:'Галстук… слишком скучная линия.'}}};
 const skin=()=>{const o=document.getElementById('ow');return o?['brown','little','black','white','art'].find(k=>o.classList.contains('sk-'+k))||'':''};
