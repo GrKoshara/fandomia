@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-207</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-208</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7306,5 +7306,21 @@ const cp=list=>{for(const r of [...list]){if(!r.selectorText){if(r.cssRules){try
  const s=r.selectorText.split(',').filter(x=>/#bgf(\s*>\s*|\s+)i(?![a-z-])/.test(x)).map(x=>x.replace(re,'#snowtop$1i')).join(',');const p=r.parentRule||r.parentStyleSheet;try{p.insertRule(s+'{'+r.style.cssText+'}',p.cssRules.length)}catch(e){}}};
 for(const sh of [...document.styleSheets]){try{cp(sh.cssRules)}catch(e){}}
 const mv=()=>{[...bg.children].forEach(e=>{if(e.tagName=='I')top.append(e)})};mv();setTimeout(mv,1000);setTimeout(mv,4000)})();
+</script>
+<style id="cur-css">
+#hb-cur{display:none}
+@media (min-width:761px){html:not(.astra) #hb-cur{display:flex;position:absolute;left:22px;top:18px;z-index:4;gap:8px}}
+#hb-cur button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;border-radius:22px;background:#0b1c3fb3;border:1px solid #9fc0ff33;font:700 17px 'PT Sans',sans-serif;color:#fff;transition:border-color .2s,box-shadow .2s}
+#hb-cur button:hover{border-color:#ffd98a;box-shadow:0 0 12px #ffd98a55}
+#hb-cur img{width:26px;height:26px;object-fit:contain}
+.hb-main{position:relative}
+</style>
+<script id="cur-js">
+(()=>{const m=document.querySelector('#hub .hb-main');if(!m)return;const d=document.createElement('div');d.id='hb-cur';
+d.innerHTML='<button type="button" data-c="sh" title="Совусы"><img src="assets/x_6a46f58e3be8.webp" alt=""><b>0</b></button><button type="button" data-c="ft" title="Перья"><img class="fti" src="assets/cb4679848126.webp" alt=""><b>0</b></button>';m.prepend(d);
+const[bs,bf]=d.querySelectorAll('b');
+const up=()=>{try{const me=window.fdMe&&window.fdMe(),on=!!(me&&me.uid),b=Math.max(0,(+ST.SWG||0)+(+((ST.DR||{}).b)||0)-(+ST.SWS||0));bs.textContent=on?b:'—';bf.textContent=ST.FC|0;const fi=document.querySelector('#ftc .fti');if(fi&&fi.src)d.querySelector('[data-c=ft] img').src=fi.src}catch(e){}};
+up();setInterval(up,1000);
+d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c=='sh'){const s=document.getElementById('sh-b');s&&s.click()}else{const o=document.getElementById('fd-ob');o&&o.click()}})})();
 </script>
 </body></html>
