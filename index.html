@@ -1807,7 +1807,7 @@ const B='https://www.gstatic.com/firebasejs/10.14.1/',q=s=>document.querySelecto
 const SK=['fst','fd','fseen2','pd','pzs','gu_best','mvol','stt','cbn'];
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsj=(k,d)=>{try{return JSON.parse(lsg(k))||d}catch(e){return d}};
-const snap=()=>{const o={};SK.forEach(k=>{const v=lsg(k);if(v!==null)o[k]=v});try{const a=JSON.parse(o.fseen2||'[]');if(a.length>2000)o.fseen2=JSON.stringify(a.slice(-2000))}catch(e){}return JSON.stringify(o)};
+const EXK=/^(wm_best|wm_skin|race3d_best.*|gb_\w+|ttt_lv|ttt_sc|ttt_side|fd_owlb|bseen2|rk_mb|ny_cupp|claw_last)$/;const snap=()=>{const o={};SK.forEach(k=>{const v=lsg(k);if(v!==null)o[k]=v});try{Object.keys(localStorage).filter(k=>EXK.test(k)).sort().forEach(k=>{const v=lsg(k);if(v!==null)o[k]=v})}catch(e){}try{const a=JSON.parse(o.fseen2||'[]');if(a.length>2000)o.fseen2=JSON.stringify(a.slice(-2000))}catch(e){}return JSON.stringify(o)};
 const STT=lsj('stt',{});let merging=0,myAv='',pdd=(lsj('pd',{}).d||''),pdn=((lsj('pd',{}).l)||[]).length;
 const bump=k=>{STT[k]=(STT[k]||0)+1;try{localStorage.setItem('stt',JSON.stringify(STT))}catch(e){}};
 try{const os=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){os.call(this,k,v);if(this===window.localStorage&&SK.includes(k)){
@@ -1833,7 +1833,7 @@ async function push(force){
  try{await F.setDoc(F.doc(F.db,'players',user.uid),p,{merge:true});lastSent=key;lastAt=Date.now();try{localStorage.setItem('cl_uid',user.uid);localStorage.setItem('cl_t',String(p.t))}catch(e){}sy('✓ Сохранено в облаке');cache={}}catch(e){sy('⚠ Не удалось сохранить: '+em(e),1)}
 }
 window.cloudPush=()=>{if(!user||!ready||tmr)return;tmr=setTimeout(()=>{tmr=0;push()},Math.max(4000,20000-(Date.now()-lastAt)))};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&tmr){clearTimeout(tmr);tmr=0;push()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(tmr){clearTimeout(tmr);tmr=0}push()}});setInterval(()=>{window.cloudPush&&cloudPush()},60000);
 function mergeSv(c,linked,ct,L0){
  if(!c.sv)return;const cs=JSON.parse(c.sv),W=(k,v)=>{try{localStorage.setItem(k,typeof v=='string'?v:JSON.stringify(v))}catch(e){}};
  const pj=(k,d)=>{try{return JSON.parse(cs[k])||d}catch(e){return d}};
@@ -1856,6 +1856,8 @@ function mergeSv(c,linked,ct,L0){
   new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const x=a[k],y=b[k];if(!ok(x)&&!ok(y))return;if(!ok(x))o[k]=y;else if(!ok(y))o[k]=x;else if(x.length!=y.length)o[k]=y;else o[k]=[...x].map((ch,i)=>ch>y[i]?ch:y[i]).join('')});W('cbn',o)}
  // статистика
  {const ct2=pj('stt',{});Object.keys(ct2).forEach(k=>{if(typeof ct2[k]=='number')STT[k]=Math.max(STT[k]||0,ct2[k]);else if(!STT[k])STT[k]=ct2[k]});W('stt',STT)}
+ // рекорды игр и остальное: лучшее из телефона и базы
+ {const win=!linked||(+c.t||0)>ct,num=x=>+x||0,obj=x=>{try{return JSON.parse(x)||null}catch(e){return null}};Object.keys(cs).forEach(k=>{if(!/^(wm_best|wm_skin|race3d_best.*|gb_\w+|ttt_lv|ttt_sc|ttt_side|fd_owlb|bseen2|rk_mb|ny_cupp|claw_last)$/.test(k))return;const v=cs[k],l=lsg(k);if(/^(wm_best|gb_|ttt_lv|claw_last)/.test(k))W(k,String(Math.max(num(l),num(v))));else if(/^race3d_best/.test(k)){const a=[num(l),num(v)].filter(x=>x>0);if(a.length)W(k,String(Math.min(...a)))}else if(k=='ttt_sc'){const a=obj(l)||{},b=obj(v)||{},o={};['w','l','d'].forEach(f=>o[f]=Math.max(num(a[f]),num(b[f])));W(k,o)}else if(k=='bseen2')W(k,[...new Set([...(obj(v)||[]),...(obj(l)||[])])].slice(-2000));else if(win||l===null)W(k,v)})}
  // состояние игры (сова, удача, настройки)
  const cst=pj('fst',null);
  if(cst){const kSO=Object.assign({},ST.SWO),kSS=+ST.SWS||0;const loc0=L0||ST,lw=Object.assign({},(loc0.WR||{}).o),cw=(cst.WR||{}).o||{};const poorer=Object.keys(lw).some(k=>lw[k]&&!cw[k])||((+loc0.FC||0)>(+cst.FC||0)&&!Object.keys(cw).length);
@@ -6841,7 +6843,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-155</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-156</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
