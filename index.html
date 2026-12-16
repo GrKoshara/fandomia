@@ -1859,7 +1859,7 @@ function mergeSv(c,linked,ct,L0){
  // состояние игры (сова, удача, настройки)
  const cst=pj('fst',null);
  if(cst){const kSO=Object.assign({},ST.SWO),kSS=+ST.SWS||0;const loc0=L0||ST,lw=Object.assign({},(loc0.WR||{}).o),cw=(cst.WR||{}).o||{};const poorer=Object.keys(lw).some(k=>lw[k]&&!cw[k])||((+loc0.FC||0)>(+cst.FC||0)&&!Object.keys(cw).length);
-  if(!linked||(+c.t||0)>ct){const keepAC=ST.AC||[],keepR=ST.R;Object.assign(ST,cst);ST.AC=[...new Set([...(cst.AC||[]),...keepAC])];ST.R=Math.max(+keepR||0,+cst.R||0);if(!linked||poorer){['L','A','C','M','J','H','FC','T'].forEach(k=>{const v=Math.max(+loc0[k]||0,+ST[k]||0);if(v)ST[k]=v});ST.N=ST.N||loc0.N||''}if(Object.keys(lw).length){ST.WR=ST.WR||{o:{},w:{}};ST.WR.o=Object.assign({},lw,ST.WR.o)}}
+  if(!linked||(+c.t||0)>ct){const keepAC=ST.AC||[],keepR=ST.R;Object.assign(ST,cst);ST.AC=[...new Set([...(cst.AC||[]),...keepAC])];ST.R=Math.max(+keepR||0,+cst.R||0);if(!linked||poorer){['L','A','C','M','J','H','FC','T'].forEach(k=>{const v=Math.max(+loc0[k]||0,+ST[k]||0);if(v)ST[k]=v});ST.N=ST.N||loc0.N||''}if(Object.keys(lw).length){ST.WR=ST.WR||{o:{},w:{}};ST.WR.o=Object.assign({},lw,ST.WR.o)}const keep=!linked||poorer,best=(a,b,n)=>!a?b:!b?a:(keep&&n(b)>n(a)?b:a);const bv=(a,b,n)=>!a?b:!b?a:n(b)>n(a)?b:a;const nv=x=>(+x.c||0)+(+x.b||0),nc=x=>(+x.tot||0)*1e6+(+x.c||0),nq=x=>(x.d?1e3:0)+((x.f||[]).length)+(+x.q||0);const VR=best(cst.VR,keep?bv(loc0.VR,lsj('vrun',null),nv):null,nv),CF=best(cst.CF,keep?bv(loc0.CF,lsj('cafe',null),nc):null,nc),NY=best(cst.NY,keep?loc0.NY:null,nq);if(VR){ST.VR=VR;W('vrun',VR)}if(CF){ST.CF=CF;W('cafe',CF)}if(NY)ST.NY=NY}
   else{['N','S','V','T','C','M','J','H'].forEach(k=>{if(ST[k]==null||ST[k]===0||ST[k]==='')if(cst[k]!=null)ST[k]=cst[k]})}
   ST.A=ST.A||cst.A;
   ST.SWO=Object.assign({},cst.SWO,kSO);ST.SWS=Math.max(kSS,+cst.SWS||0);
@@ -1883,7 +1883,7 @@ async function sync(){
  pend='';
  try{localStorage.setItem('fst',JSON.stringify(ST))}catch(e){}
  try{lui()}catch(e){}
- ready=true;await push(true);tick();
+ ready=true;await push(true);tick();try{if(c&&c.sv&&(!linked||(+c.t||0)>ct)&&localStorage.getItem('cl_uid')==user.uid&&!sessionStorage.getItem('fd_rl')){sessionStorage.setItem('fd_rl','1');location.reload()}}catch(e){}
 }
 function render(){
  try{setBtn()}catch(e){}
@@ -6841,7 +6841,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-154</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-155</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
