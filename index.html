@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-189</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-192</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7125,8 +7125,16 @@ html:not(.astra) #hub #webn{display:inline;margin:0}
 .hb-r::after{display:none;content:"";position:absolute;left:16px;right:16px;bottom:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#4f8dff var(--pc,60%),#ffffff22 0)}
 .hb-r:hover{transform:translateY(-3px);border-color:#9fc0ff88}
 @media (min-width:761px){
- html:not(.astra) #home{padding:62px 24px 72px!important}
- html:not(.astra) #hub{width:min(1640px,100%)}
+ html:not(.astra) #home{padding:0 0 64px!important}
+ html:not(.astra) #hub{border-radius:0!important;border:0!important;border-bottom:1px solid #9fc0ff1f!important;box-shadow:none!important;animation:none!important}
+ html:not(.astra) #hub::before{display:none}
+ html:not(.astra) .hb-ban{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;padding:18px 10px 4px!important}
+ html:not(.astra) .hb-ban h1{text-shadow:0 0 28px #7fb0ff66,0 0 60px #3f7bff33}
+ html:not(.astra) body:not(.fd-in) :is(#bar,#wnb){display:none!important}
+ html:not(.astra) body:not(.fd-in) #wnow{left:120px!important;bottom:30px!important}
+ .hb-side{padding:16px 0}
+ .hb-side button:not(.hb-av){padding:8px 0 6px!important;gap:4px!important;font-size:24px!important}
+ html:not(.astra) #hub{width:100%}
  .hb-main{display:flex;flex-direction:column}
  .hb-ban{flex:1 0 auto}
  .hb-c{flex:0 0 max(150px,calc((100% - 84px) / 7));max-width:none}
@@ -7197,7 +7205,7 @@ const S=[['film','Фильм','🎬','w','#3d5bff','#5b7bff88','linear-gradient(
  ['char','Твой персонаж','🎭','m','#ff9a6b','#ff9a6b77','linear-gradient(160deg,#5a2236,#170812)']];
 const CAT={w:'Смотреть',r:'Читать',p:'Играть'},CL={...CAT,m:'Тест'};
 const hub=document.createElement('div');hub.id='hub';
-hub.innerHTML=`<aside class="hb-side"><button class="hb-av" data-a="fp-b" title="Профиль" aria-label="Профиль"><img alt=""></button><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="nb">📅<small>Новинки</small></button><button data-a="sh-b">🛒<small>Магазин</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="owl" class="hb-owl">🦉<small>Сова</small><i></i></button><button data-a="set">⚙<small>Настройки</small></button></aside>
+hub.innerHTML=`<aside class="hb-side"><button class="hb-av" data-a="fp-b" title="Профиль" aria-label="Профиль"><img alt=""></button><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="nb">📅<small>Новинки</small></button><button data-a="sh-b">🛒<small>Магазин</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="wnb" class="hb-wn">🔥<small>Смотрят</small></button><button data-a="mu" class="hb-mu">🔊<small>Звук</small></button><button data-a="owl" class="hb-owl">🦉<small>Сова</small><i></i></button><button data-a="set">⚙<small>Настройки</small></button></aside>
 <div class="hb-main"><div class="hb-ban"><span class="hb-k">Добро пожаловать в</span><div class="hb-act"></div></div>
 <div class="hb-tabs"><button class="on" data-c="">Все</button>${Object.entries(CAT).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join('')}</div>
 <div class="hb-h"><b>Разделы</b><span id="hb-n"></span></div>
@@ -7231,6 +7239,8 @@ const stTabs=()=>{const st=q('#ast-set'),box=st&&st.firstElementChild;if(!box||b
 if(!stTabs()){const mo=new MutationObserver(()=>{if(stTabs())mo.disconnect()});mo.observe(document.body,{childList:true})}
 /* красная точка совы */
 const ob=q('#fd-ob'),ho=hub.querySelector('.hb-owl'),syncO=()=>{if(ob&&ho)ho.classList.toggle('hot',ob.classList.contains('hot'))};if(ob){syncO();new MutationObserver(syncO).observe(ob,{attributes:true,attributeFilter:['class']})}
+/* значок звука в меню */
+const mu=q('#mu'),hm=hub.querySelector('.hb-mu');if(mu&&hm){const sm=()=>{hm.firstChild.textContent=mu.textContent.trim()=='🔇'?'🔇':'🔊'};sm();new MutationObserver(sm).observe(mu,{childList:true,characterData:true,subtree:true})}
 /* аватар профиля */
 const av=hub.querySelector('.hb-av img'),syncAv=()=>{const s=q('#fp-b img');if(s&&s.src&&av.src!=s.src)av.src=s.src};syncAv();const fpb=q('#fp-b');if(fpb)new MutationObserver(syncAv).observe(fpb,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 /* недавно открытое */
@@ -7249,5 +7259,35 @@ new MutationObserver(()=>{if(home.classList.contains('on'))setTimeout(upA,60)}).
 new MutationObserver(()=>setTimeout(upA,30)).observe(q('#hb-rec'),{childList:true});
 new MutationObserver(()=>{if(home.classList.contains('on'))draw()}).observe(home,{attributes:true,attributeFilter:['class']});
 })();
+</script>
+<style id="rk2-css">
+#rk-box{width:min(1120px,94vw);box-sizing:border-box;padding:18px;border-radius:24px;background:linear-gradient(160deg,#16274fd9,#0a1430e6);border:1px solid #9fc0ff2e;box-shadow:0 24px 70px #000a,0 0 50px #3f7bff1f;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#rk-box .rk-t{width:auto;margin:0}
+#rk-box #rkm{justify-content:center;gap:4px;padding:4px;border-radius:30px;background:#ffffff0a;border:1px solid #9fc0ff1f;width:max-content;max-width:100%;margin:0 auto 12px}
+#rk-box #rkm .btn{border:0;background:transparent;opacity:.75;font-size:16px;padding:8px 18px;border-radius:24px}
+#rk-box #rkm{flex-wrap:nowrap}@media (max-width:760px){#rk-box{padding:12px}#rk-box #rkm .btn{font-size:14px;padding:8px 12px;white-space:nowrap}#rk-box #rk li{padding:12px 14px;font-size:18px}#rk-box #rkt{margin-bottom:10px}}#rk-box #rkm .btn.on{opacity:1;background:linear-gradient(180deg,#3a78ff,#2456d6);color:#fff;box-shadow:0 4px 16px #2a62ff55}
+#rk-box #rkt .btn{opacity:.7;font-size:16px;padding:9px 14px;border-radius:14px}
+#rk-box #rkt .btn.on{opacity:1;background:#3f7bff2e;border-color:#8fc0ff;color:#fff}
+#rk-box #rk-d{margin:0 0 12px;font-size:18px;color:#bcd2ff;text-align:center}
+#rk-box #rk{width:100%;gap:8px}
+#rk-box #rk li{padding:14px 20px;font-size:20px;border-radius:16px;align-items:center;background:#0b1c3fcc;border-color:#9fc0ff33;transition:transform .2s,border-color .2s}
+#rk-box #rk li:hover{transform:translateX(4px);border-color:#9fc0ff77}
+#rk-box #rk li img{width:36px!important;height:36px!important}
+#rk-box #rk li b{font-size:20px}
+#rk-box #rk li:nth-child(1){background:linear-gradient(90deg,#ffd98a2b,#0b1c3fcc 60%);border-color:#ffd98a88}
+#rk-box #rk li:nth-child(2){background:linear-gradient(90deg,#d8e4ff24,#0b1c3fcc 60%);border-color:#d8e4ff66}
+#rk-box #rk li:nth-child(3){background:linear-gradient(90deg,#e0a46a26,#0b1c3fcc 60%);border-color:#e0a46a77}
+#rk-box #rk li.me{box-shadow:0 0 0 2px #c9b57a inset}
+@media (min-width:761px){
+ #rk-box{display:grid;grid-template-columns:230px 1fr;gap:18px 22px;align-items:start;padding:22px}
+ #rk-box #rkt{grid-column:1;grid-row:1/span 3;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-right:18px;border-right:1px solid #9fc0ff1f}
+ #rk-box #rkt .btn{text-align:left;width:100%;box-sizing:border-box;font-size:17px;padding:11px 16px}
+ #rk-box #rkm,#rk-box #rk-d,#rk-box #rk{grid-column:2}
+ #rk-box #rk{max-height:calc(100vh - 330px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+}
+</style>
+<script id="rk2-js">
+(()=>{const s=document.getElementById('acc');if(!s)return;const ids=['rkm','rkt','rk-d','rk'].map(i=>document.getElementById(i));if(ids.some(e=>!e))return;
+const b=document.createElement('div');b.id='rk-box';ids[0].before(b);ids.forEach(e=>b.append(e))})();
 </script>
 </body></html>
