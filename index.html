@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-192</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-194</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7128,10 +7128,13 @@ html:not(.astra) #hub #webn{display:inline;margin:0}
  html:not(.astra) #home{padding:0 0 64px!important}
  html:not(.astra) #hub{border-radius:0!important;border:0!important;border-bottom:1px solid #9fc0ff1f!important;box-shadow:none!important;animation:none!important}
  html:not(.astra) #hub::before{display:none}
+ html:not(.astra) body:not(.fd-in):not(.owlv) footer>:not(small),html:not(.astra) body:not(.fd-in) #home>.hint{display:none!important}
+ html:not(.astra) body.owlv:not(.fd-in) #hub .hb-main{visibility:hidden}
+ html:not(.astra) body.owlv:not(.fd-in) footer{position:fixed;z-index:6;left:105px;right:0;top:22px;bottom:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0}
+ html:not(.astra) body.owlv:not(.fd-in) footer>small{display:none}
  html:not(.astra) .hb-ban{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;padding:18px 10px 4px!important}
  html:not(.astra) .hb-ban h1{text-shadow:0 0 28px #7fb0ff66,0 0 60px #3f7bff33}
- html:not(.astra) body:not(.fd-in) :is(#bar,#wnb){display:none!important}
- html:not(.astra) body:not(.fd-in) #wnow{left:120px!important;bottom:30px!important}
+ 
  .hb-side{padding:16px 0}
  .hb-side button:not(.hb-av){padding:8px 0 6px!important;gap:4px!important;font-size:24px!important}
  html:not(.astra) #hub{width:100%}
@@ -7205,7 +7208,7 @@ const S=[['film','Фильм','🎬','w','#3d5bff','#5b7bff88','linear-gradient(
  ['char','Твой персонаж','🎭','m','#ff9a6b','#ff9a6b77','linear-gradient(160deg,#5a2236,#170812)']];
 const CAT={w:'Смотреть',r:'Читать',p:'Играть'},CL={...CAT,m:'Тест'};
 const hub=document.createElement('div');hub.id='hub';
-hub.innerHTML=`<aside class="hb-side"><button class="hb-av" data-a="fp-b" title="Профиль" aria-label="Профиль"><img alt=""></button><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="nb">📅<small>Новинки</small></button><button data-a="sh-b">🛒<small>Магазин</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="wnb" class="hb-wn">🔥<small>Смотрят</small></button><button data-a="mu" class="hb-mu">🔊<small>Звук</small></button><button data-a="owl" class="hb-owl">🦉<small>Сова</small><i></i></button><button data-a="set">⚙<small>Настройки</small></button></aside>
+hub.innerHTML=`<aside class="hb-side"><button class="hb-av" data-a="fp-b" title="Профиль" aria-label="Профиль"><img alt=""></button><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="nb">📅<small>Новинки</small></button><button data-a="sh-b">🛒<small>Магазин</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="owl" class="hb-owl">🦉<small>Сова</small><i></i></button><button data-a="set">⚙<small>Настройки</small></button></aside>
 <div class="hb-main"><div class="hb-ban"><span class="hb-k">Добро пожаловать в</span><div class="hb-act"></div></div>
 <div class="hb-tabs"><button class="on" data-c="">Все</button>${Object.entries(CAT).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join('')}</div>
 <div class="hb-h"><b>Разделы</b><span id="hb-n"></span></div>
@@ -7218,7 +7221,7 @@ const ban=hub.querySelector('.hb-ban'),act=hub.querySelector('.hb-act');
 const cnt=()=>{const n=hub.querySelectorAll('.hb-c:not(.off)').length;q('#hb-n').textContent=n+' '+(n%10==1&&n%100!=11?'раздел':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'раздела':'разделов')};cnt();
 hub.querySelector('.hb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hub.querySelectorAll('.hb-tabs button').forEach(x=>x.classList.toggle('on',x==b));const c=b.dataset.c;hub.querySelectorAll('.hb-c').forEach(x=>x.classList.toggle('off',!!c&&x.dataset.c!=c));q('#hb-cards').scrollLeft=0;cnt()});
 hub.querySelector('.hb-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
- if(a=='top')scrollTo({top:0,behavior:'smooth'});else if(a=='owl'){const o=q('#fd-ob');o&&o.click()}else if(a=='set'){const g=q('#ast-gear');g&&g.click()}else if(a=='acc'){const g=q('#accb');g&&g.click()}else{const g=document.getElementById(a);g&&g.click()}});
+ const ov=v=>{const pc=matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra');document.body.classList.toggle('owlv',v&&pc);hub.querySelector('[data-a=top]').classList.toggle('on',!(v&&pc));hub.querySelector('.hb-owl').classList.toggle('on',v&&pc)};if(a=='top'){ov(false);scrollTo({top:0,behavior:'smooth'})}else if(a=='owl'){if(matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra')){ov(true);scrollTo(0,0)}else{const o=q('#fd-ob');o&&o.click()}}else if(a=='set'){const g=q('#ast-gear');g&&g.click()}else if(a=='acc'){const g=q('#accb');g&&g.click()}else{const g=document.getElementById(a);g&&g.click()}});
 hub.querySelectorAll('.hb-row').forEach(r=>r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth+4){const m=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!=m)e.preventDefault()}},{passive:false}));
 /* панель по высоте экрана (учитывает масштаб текста) */
 const fit=()=>{if(!home.classList.contains('on')||document.documentElement.classList.contains('astra')||matchMedia('(max-width:760px)').matches){hub.style.minHeight='';return}hub.style.minHeight='';const r=hub.getBoundingClientRect(),z=r.width/(hub.offsetWidth||1)||1;hub.style.minHeight=Math.max(0,(innerHeight-64-(r.top+scrollY))/z)+'px'};
@@ -7237,10 +7240,10 @@ const stTabs=()=>{const st=q('#ast-set'),box=st&&st.firstElementChild;if(!box||b
   const on=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));box.querySelectorAll('.st-pn').forEach(x=>x.classList.toggle('on',x==p));try{sessionStorage.setItem('st_tab',i)}catch(e){}};b.onclick=e=>{e.stopPropagation();on()};if(i==k)on()});
  if(aoL&&/Звук и музыка/.test(aoL.textContent))aoL.remove();if(ao&&!ao.children.length)ao.remove();box.querySelectorAll(':scope>br').forEach(e=>e.remove());const x=B('close');if(x){x.classList.add('st-x');box.append(x)}return true};
 if(!stTabs()){const mo=new MutationObserver(()=>{if(stTabs())mo.disconnect()});mo.observe(document.body,{childList:true})}
+/* выход из вкладки совы */
+document.addEventListener('click',e=>{if(!document.body.classList.contains('owlv'))return;const g=e.target.closest('[data-go],#hub .hb-side button');if(!g||g.dataset.a=='owl'||g.dataset.a=='top')return;document.body.classList.remove('owlv');hub.querySelector('.hb-owl').classList.remove('on');hub.querySelector('[data-a=top]').classList.add('on')},true);
 /* красная точка совы */
 const ob=q('#fd-ob'),ho=hub.querySelector('.hb-owl'),syncO=()=>{if(ob&&ho)ho.classList.toggle('hot',ob.classList.contains('hot'))};if(ob){syncO();new MutationObserver(syncO).observe(ob,{attributes:true,attributeFilter:['class']})}
-/* значок звука в меню */
-const mu=q('#mu'),hm=hub.querySelector('.hb-mu');if(mu&&hm){const sm=()=>{hm.firstChild.textContent=mu.textContent.trim()=='🔇'?'🔇':'🔊'};sm();new MutationObserver(sm).observe(mu,{childList:true,characterData:true,subtree:true})}
 /* аватар профиля */
 const av=hub.querySelector('.hb-av img'),syncAv=()=>{const s=q('#fp-b img');if(s&&s.src&&av.src!=s.src)av.src=s.src};syncAv();const fpb=q('#fp-b');if(fpb)new MutationObserver(syncAv).observe(fpb,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 /* недавно открытое */
