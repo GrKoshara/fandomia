@@ -1621,7 +1621,7 @@ $('#pgo').onclick=()=>{const p=PZS.i===-1?PZS.dyn:PZ[PZS.i];if(!p||PZS.ok)return
 $('#pin').onkeydown=e=>{if(e.key=='Enter')$('#pgo').click()};
 async function shpz(){const t='Посмотрите какой пазл я собрал!';try{const bl=await new Promise(r=>$('#pbd').toBlob(r,'image/png')),f=new File([bl],'puzzle.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}catch(e){}sh(t)}
 $('#pshr').onclick=shpz;
-function achs(){const l=[['Удача ходит за тобой по пятам..','Набрать 100 000 удачи',ST.A],...PZ.map((p,i)=>[p.n,p.d||'Собрать и угадать пазл',ST.AC.includes('pz'+i)]),['Пикассо','Раскрасить все раскраски',ST.AC.includes('picasso')],...Object.values(ST.DYNACH||{}).map(v=>[v.n,v.d,true])];dlg('🏅 Достижения','<div class="alist">'+l.map(([n,d,u])=>`<div class="ach${u?'':' lk'}"><i>${u?'🏅':'🔒'}</i><div><b>${u?n:'Скрытое достижение'}</b><small>${d}</small></div></div>`).join('')+'</div>',[['Закрыть']])}
+function achs(){const l=[['Удача ходит за тобой по пятам..','Набрать 100 000 удачи',ST.A],...PZ.map((p,i)=>[p.n,p.d||'Собрать и угадать пазл',ST.AC.includes('pz'+i)]),['Пикассо','Раскрасить все раскраски',ST.AC.includes('picasso')],...Object.values(ST.DYNACH||{}).map(v=>[v.n,v.d,true])];const ok=l.filter(x=>x[2]);dlg('🏅 Достижения','<p class="m" style="margin:0 0 10px;font-size:18px">Выполнено: <b style="color:var(--g)">'+ok.length+' из '+l.length+'</b></p><div class="alist">'+(ok.length?ok.map(([n,d])=>`<div class="ach"><i>🏅</i><div><b>${n}</b><small>${d}</small></div></div>`).join(''):'<p class="m">Пока нет выполненных достижений</p>')+'</div>',[['Закрыть']])}
 $('#am').onclick=achs;
 if(ST.L>=1e5&&!ST.C)ST.M=1;
 bars();nmr();clv();lui();prl();
@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-200</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-201</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
