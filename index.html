@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-197</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-198</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7202,7 +7202,7 @@ html:not(.astra) #hub .hb-c .t{font-size:calc(14px * var(--is,1))}
 </style>
 <script id="hub-js">
 (()=>{const home=document.getElementById('home');if(!home)return;const q=s=>document.querySelector(s);
-const S=[['film','Фильм','🎬','w','#3d5bff','#5b7bff88','linear-gradient(160deg,#1b2a6b,#0b1233)'],
+const S=[['film','Фильмы','🎬','w','#3d5bff','#5b7bff88','linear-gradient(160deg,#1b2a6b,#0b1233)'],
  ['anime','Аниме','🌸','w','#ff6fae','#ff7ab688','linear-gradient(160deg,#4a1d63,#140a2c)'],
  ['books','Книги','📚','r','#e9a14b','#f0b45a77','linear-gradient(160deg,#4b2a12,#140c08)'],
  ['games','Игры','🕹','p','#2fd3c6','#2fd3c688','linear-gradient(160deg,#0d4a5e,#061826)'],
