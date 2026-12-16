@@ -6840,7 +6840,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-151</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-152</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -6861,7 +6861,7 @@ html.astra #ast-owl{box-sizing:border-box;-webkit-appearance:none;appearance:non
 html.astra #ast-owl i{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;display:none}
 html.astra #ast-owl.hot i{display:block}
 html.astra #bar,html.astra #vp,html.astra #web,html.astra #webn,html.astra .hint{display:none!important}
-html.astra.tsz main{zoom:var(--ts)}@media (max-width:700px){main>.pg:not(#home){padding-top:112px!important}}
+html.astra.tsz main{zoom:var(--ts)}
 html.astra :is(.card img,.gframe,#pzw,#sc,#cb img){zoom:var(--is,1)}
 html.astra footer{position:fixed;inset:0;z-index:60;background:#050b1e;display:none;overflow:auto;padding:56px 10px 70px;box-sizing:border-box}
 html.astra.ow-on footer{display:block}html.astra.ow-on #ast-up,html.astra.ow-on #ast-dn{display:none}html.astra footer{padding-bottom:140px}html.astra footer>p,html.astra footer small{display:none}html.astra footer #ob{zoom:.8}
@@ -6908,4 +6908,4 @@ art:{eat:['Вкус как акварель!','Вдохновляет!','Ммм,
  love:{bow:'Красное пятно! Композиция ожила 🎀',hat:'Яркий акцент!',ring:'Блик на лапке — шедевр.'},ok:{neck:'Интересная фактура.',clv:'Добавим зелёного.',cup:'Натюрморт!'},no:{col:'Галстук… слишком скучная линия.'}}};
 const skin=()=>{const o=document.getElementById('ow');return o?['brown','little','black','white','art'].find(k=>o.classList.contains('sk-'+k))||'':''};
 const pick=a=>a[Math.random()*a.length|0];const g=k=>{const p=P[skin()];return p&&p[k]?(Array.isArray(p[k])?pick(p[k]):p[k]):''};
-window.owlP={eat:()=>g('eat'),full:()=>g('full'),hoo:()=>g('hoo'),cup:()=>g('cup'),wear(k,on,many){const p=P[skin()];if(!p||many)return'';if(!on)return p.love[k]?'Эй, верни! Мне нравилось.':p.no[k]?'Вот так гораздо лучше.':'';return p.love[k]||p.ok[k]||p.no[k]||''}}})();</script></body></html>
+window.owlP={eat:()=>g('eat'),full:()=>g('full'),hoo:()=>g('hoo'),cup:()=>g('cup'),wear(k,on,many){const p=P[skin()];if(!p||many)return'';if(!on)return p.love[k]?'Эй, верни! Мне нравилось.':p.no[k]?'Вот так гораздо лучше.':'';return p.love[k]||p.ok[k]||p.no[k]||''}}})();</script><style>@media (max-width:700px){body.fd-in #nb,body.fd-in #sh-b{display:none!important}}</style><script>(()=>{const h=document.getElementById('home');if(!h)return;const u=()=>document.body.classList.toggle('fd-in',!h.classList.contains('on'));new MutationObserver(u).observe(h,{attributes:true,attributeFilter:['class']});u()})();</script></body></html>
