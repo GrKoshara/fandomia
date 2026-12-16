@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-195</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-197</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7090,7 +7090,7 @@ html:not(.astra) #hub::before{content:"";position:absolute;left:18%;right:18%;to
 .hb-ban::before{display:none;content:"";position:absolute;right:-8%;top:-60%;width:62%;height:220%;background:conic-gradient(from 200deg at 50% 50%,transparent,#ffffff22,#b7d4ff55,transparent 40%);filter:blur(22px);transform:rotate(18deg);animation:hbSilk 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes hbSilk{to{transform:rotate(-6deg) translateX(-6%)}}
 .hb-ban>*{position:relative;z-index:1}
-.hb-ban .hb-k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fc0ff}
+.hb-ban .hb-k{display:none!important;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fc0ff}
 html:not(.astra) #hub h1{font-size:clamp(48px,7vw,92px)!important;text-align:center;margin:0;line-height:1.02}
 html:not(.astra) #hub .sub{margin:0 0 10px;text-align:center}
 .hb-ban .hb-act{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -7109,7 +7109,7 @@ html:not(.astra) #hub #webn{display:inline;margin:0}
 .hb-c{flex:1 0 150px;max-width:172px;aspect-ratio:3/4;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid #9fc0ff2e;background:var(--bg);box-shadow:0 10px 26px #0008;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .3s}
 .hb-c::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 34%,var(--gl),transparent 70%);opacity:.75}
 .hb-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#050b1ee6)}
-.hb-c .e{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);font-size:54px;filter:drop-shadow(0 0 18px var(--gl));transition:transform .3s;z-index:1}
+.hb-c .e img{display:block;width:calc(150px*var(--is,1));height:calc(150px*var(--is,1));object-fit:contain;border-radius:18px}.hb-r .e img{display:block;width:40px;height:40px;object-fit:contain;border-radius:8px}.hb-c .e{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);font-size:54px;filter:drop-shadow(0 0 18px var(--gl));transition:transform .3s;z-index:1}
 .hb-c .t{position:absolute;left:12px;right:12px;bottom:40px;z-index:2;font:700 17px/1.1 'PT Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 2px 8px #000}
 .hb-c .g{position:absolute;left:12px;bottom:14px;z-index:2;display:flex;gap:4px}
 .hb-c .g i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:7px;background:#ffffff1a;border:1px solid #ffffff22;color:#d6e2ff}
@@ -7209,6 +7209,7 @@ const S=[['film','Фильм','🎬','w','#3d5bff','#5b7bff88','linear-gradient(
  ['rooms','Комнаты','👥','p','#4ade80','#4ade8077','linear-gradient(160deg,#0f4a35,#06170f)'],
  ['pred','Предсказание','🔮','m','#a66bff','#a66bff88','linear-gradient(160deg,#2e1468,#0c0726)'],
  ['char','Твой персонаж','🎭','m','#ff9a6b','#ff9a6b77','linear-gradient(160deg,#5a2236,#170812)']];
+const IM={film:'hub-film.png',anime:'hub-anime.webp',books:'hub-books.webp',games:'hub-games.webp',rooms:'hub-rooms.webp',pred:'hub-pred.webp',char:'hub-char.jpg'};S.forEach(s=>{if(IM[s[0]])s[2]='<img src="assets/'+IM[s[0]]+'" alt="">'});
 const CAT={w:'Смотреть',r:'Читать',p:'Играть'},CL={...CAT,m:'Тест'};
 const hub=document.createElement('div');hub.id='hub';
 hub.innerHTML=`<aside class="hb-side"><button class="hb-av" data-a="fp-b" title="Профиль" aria-label="Профиль"><img alt=""></button><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="nb">📅<small>Новинки</small></button><button data-a="sh-b">🛒<small>Магазин</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="owl" class="hb-owl">🦉<small>Сова</small><i></i></button><button data-a="set">⚙<small>Настройки</small></button></aside>
@@ -7227,7 +7228,7 @@ hub.querySelector('.hb-side').addEventListener('click',e=>{const b=e.target.clos
  const ov=v=>{const pc=matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra');document.body.classList.toggle('owlv',v&&pc);hub.querySelector('[data-a=top]').classList.toggle('on',!(v&&pc));hub.querySelector('.hb-owl').classList.toggle('on',v&&pc)};if(a=='top'){ov(false);scrollTo({top:0,behavior:'smooth'})}else if(a=='owl'){if(matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra')){ov(true);scrollTo(0,0)}else{const o=q('#fd-ob');o&&o.click()}}else if(a=='set'){const g=q('#ast-gear');g&&g.click()}else if(a=='acc'){const g=q('#accb');g&&g.click()}else{const g=document.getElementById(a);g&&g.click()}});
 hub.querySelectorAll('.hb-row').forEach(r=>r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth+4){const m=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!=m)e.preventDefault()}},{passive:false}));
 /* панель по высоте экрана (учитывает масштаб текста) */
-const fit=()=>{if(!home.classList.contains('on')||document.documentElement.classList.contains('astra')||matchMedia('(max-width:760px)').matches){hub.style.minHeight='';return}hub.style.minHeight='';const r=hub.getBoundingClientRect(),z=r.width/(hub.offsetWidth||1)||1;hub.style.minHeight=Math.max(0,(innerHeight-(r.top+scrollY))/z)+'px'};
+const fit=()=>{if(!home.classList.contains('on')||document.documentElement.classList.contains('astra')||matchMedia('(max-width:760px)').matches){hub.style.minHeight='';return}hub.style.minHeight='';const r=hub.getBoundingClientRect(),z=r.width/(hub.offsetWidth||1)||1;hub.style.minHeight=Math.max(0,(innerHeight+120-(r.top+scrollY))/z)+'px'};
 addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,50);setTimeout(fit,1500);new MutationObserver(()=>setTimeout(fit,80)).observe(home,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>setTimeout(fit,80)).observe(document.documentElement,{attributes:true,attributeFilter:['class','style']});
 /* настройки по вкладкам */
 const stTabs=()=>{const st=q('#ast-set'),box=st&&st.firstElementChild;if(!box||box.dataset.tabs)return!!box;box.dataset.tabs=1;
@@ -7278,7 +7279,7 @@ new MutationObserver(()=>{if(home.classList.contains('on'))draw()}).observe(home
 #rk-box #rk{width:100%;gap:8px}
 #rk-box #rk li{padding:14px 20px;font-size:20px;border-radius:16px;align-items:center;background:#0b1c3fcc;border-color:#9fc0ff33;transition:transform .2s,border-color .2s}
 #rk-box #rk li:hover{transform:translateX(4px);border-color:#9fc0ff77}
-#rk-box #rk li img{width:36px!important;height:36px!important}
+#rk-box #rk li .fo-a{width:36px!important;height:36px!important;font-size:22px}#rk-box #rk li .fo-a img{width:100%!important;height:100%!important;object-fit:cover}
 #rk-box #rk li b{font-size:20px}
 #rk-box #rk li:nth-child(1){background:linear-gradient(90deg,#ffd98a2b,#0b1c3fcc 60%);border-color:#ffd98a88}
 #rk-box #rk li:nth-child(2){background:linear-gradient(90deg,#d8e4ff24,#0b1c3fcc 60%);border-color:#d8e4ff66}
