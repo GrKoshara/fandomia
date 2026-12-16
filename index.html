@@ -6847,7 +6847,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-180</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-181</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7081,14 +7081,14 @@ html:not(.astra) #hub::before{content:"";position:absolute;left:18%;right:18%;to
 .hb-side button:hover{background:#ffffff0f;color:#fff}
 .hb-side button.on{color:#fff;background:#3f7bff22;box-shadow:0 0 0 1px #6aa6ff44 inset}
 .hb-main{flex:1;min-width:0;padding:20px 22px 22px}
-.hb-ban{position:relative;overflow:hidden;border-radius:20px;padding:26px 30px 22px;min-height:170px;border:1px solid #9fc0ff26;background:linear-gradient(120deg,#0c1a40,#14295f 60%,#1d3b86);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
+.hb-ban{position:relative;overflow:hidden;border-radius:20px;padding:26px 30px 22px;min-height:170px;border:1px solid #9fc0ff26;background:linear-gradient(120deg,#0c1a40,#14295f 60%,#1d3b86);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
 .hb-ban::before{display:none;content:"";position:absolute;right:-8%;top:-60%;width:62%;height:220%;background:conic-gradient(from 200deg at 50% 50%,transparent,#ffffff22,#b7d4ff55,transparent 40%);filter:blur(22px);transform:rotate(18deg);animation:hbSilk 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes hbSilk{to{transform:rotate(-6deg) translateX(-6%)}}
 .hb-ban>*{position:relative;z-index:1}
 .hb-ban .hb-k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fc0ff}
-html:not(.astra) #hub h1{font-size:clamp(48px,7vw,92px)!important;text-align:left;margin:0;line-height:1.02}
-html:not(.astra) #hub .sub{margin:0 0 10px 4px;text-align:left}
-.hb-ban .hb-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html:not(.astra) #hub h1{font-size:clamp(48px,7vw,92px)!important;text-align:center;margin:0;line-height:1.02}
+html:not(.astra) #hub .sub{margin:0 0 10px;text-align:center}
+.hb-ban .hb-act{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 html:not(.astra) #hub #web,html:not(.astra) #hub #accb{margin:0}
 html:not(.astra) #hub #webn{display:inline;margin:0}
 .hb-tabs{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:16px auto 6px;padding:4px;border-radius:30px;background:#ffffff0a;border:1px solid #9fc0ff1f}
