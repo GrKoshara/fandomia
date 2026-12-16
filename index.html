@@ -6850,7 +6850,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-194</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-195</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7125,8 +7125,11 @@ html:not(.astra) #hub #webn{display:inline;margin:0}
 .hb-r::after{display:none;content:"";position:absolute;left:16px;right:16px;bottom:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#4f8dff var(--pc,60%),#ffffff22 0)}
 .hb-r:hover{transform:translateY(-3px);border-color:#9fc0ff88}
 @media (min-width:761px){
- html:not(.astra) #home{padding:0 0 64px!important}
- html:not(.astra) #hub{border-radius:0!important;border:0!important;border-bottom:1px solid #9fc0ff1f!important;box-shadow:none!important;animation:none!important}
+ html:not(.astra) #home{padding:0!important;justify-content:flex-start!important}
+ html:not(.astra) body:not(.fd-in){padding-bottom:0!important}
+ html:not(.astra) body:not(.fd-in):not(.owlv) footer{display:none!important}
+ html:not(.astra) #hub .hb-main{padding-bottom:64px}
+ html:not(.astra) #hub{border-radius:0!important;border:0!important;box-shadow:none!important;animation:none!important}
  html:not(.astra) #hub::before{display:none}
  html:not(.astra) body:not(.fd-in):not(.owlv) footer>:not(small),html:not(.astra) body:not(.fd-in) #home>.hint{display:none!important}
  html:not(.astra) body.owlv:not(.fd-in) #hub .hb-main{visibility:hidden}
@@ -7224,7 +7227,7 @@ hub.querySelector('.hb-side').addEventListener('click',e=>{const b=e.target.clos
  const ov=v=>{const pc=matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra');document.body.classList.toggle('owlv',v&&pc);hub.querySelector('[data-a=top]').classList.toggle('on',!(v&&pc));hub.querySelector('.hb-owl').classList.toggle('on',v&&pc)};if(a=='top'){ov(false);scrollTo({top:0,behavior:'smooth'})}else if(a=='owl'){if(matchMedia('(min-width:761px)').matches&&!document.documentElement.classList.contains('astra')){ov(true);scrollTo(0,0)}else{const o=q('#fd-ob');o&&o.click()}}else if(a=='set'){const g=q('#ast-gear');g&&g.click()}else if(a=='acc'){const g=q('#accb');g&&g.click()}else{const g=document.getElementById(a);g&&g.click()}});
 hub.querySelectorAll('.hb-row').forEach(r=>r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth+4){const m=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!=m)e.preventDefault()}},{passive:false}));
 /* панель по высоте экрана (учитывает масштаб текста) */
-const fit=()=>{if(!home.classList.contains('on')||document.documentElement.classList.contains('astra')||matchMedia('(max-width:760px)').matches){hub.style.minHeight='';return}hub.style.minHeight='';const r=hub.getBoundingClientRect(),z=r.width/(hub.offsetWidth||1)||1;hub.style.minHeight=Math.max(0,(innerHeight-64-(r.top+scrollY))/z)+'px'};
+const fit=()=>{if(!home.classList.contains('on')||document.documentElement.classList.contains('astra')||matchMedia('(max-width:760px)').matches){hub.style.minHeight='';return}hub.style.minHeight='';const r=hub.getBoundingClientRect(),z=r.width/(hub.offsetWidth||1)||1;hub.style.minHeight=Math.max(0,(innerHeight-(r.top+scrollY))/z)+'px'};
 addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,50);setTimeout(fit,1500);new MutationObserver(()=>setTimeout(fit,80)).observe(home,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>setTimeout(fit,80)).observe(document.documentElement,{attributes:true,attributeFilter:['class','style']});
 /* настройки по вкладкам */
 const stTabs=()=>{const st=q('#ast-set'),box=st&&st.firstElementChild;if(!box||box.dataset.tabs)return!!box;box.dataset.tabs=1;
