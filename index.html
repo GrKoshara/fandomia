@@ -3875,7 +3875,8 @@ function draw(){const d=C[kind],l=q('#wnl');if(!d){l.innerHTML='<p class="m">З�
 async function get(k,force){if(!force&&C[k]&&Date.now()-C[k].at<3e5){draw();return}if(!C[k])draw();const r=await load(k);C[k]=r;if(kind==k)draw()}
 q('#wnb').onclick=()=>{box.classList.toggle('on');if(box.classList.contains('on'))get(kind)};
 q('#wnt').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#wnt button').forEach(x=>x.classList.toggle('on',x==b));get(kind)};
-setInterval(()=>{if(box.classList.contains('on'))get(kind,1)},3e5)})();
+setInterval(()=>{if(box.classList.contains('on'))get(kind,1)},3e5);
+window.wnData=async k=>{if(!C[k]||Date.now()-C[k].at>3e5)C[k]=await load(k);return C[k]}})();
 </script>
 <style id="x-extras-style">
 #hpw{margin:8px auto;max-width:640px}.hpb{font-size:18px;padding:12px 18px;border-color:#c9b57a88}
@@ -6850,7 +6851,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-208</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-209</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7322,5 +7323,39 @@ const[bs,bf]=d.querySelectorAll('b');
 const up=()=>{try{const me=window.fdMe&&window.fdMe(),on=!!(me&&me.uid),b=Math.max(0,(+ST.SWG||0)+(+((ST.DR||{}).b)||0)-(+ST.SWS||0));bs.textContent=on?b:'—';bf.textContent=ST.FC|0;const fi=document.querySelector('#ftc .fti');if(fi&&fi.src)d.querySelector('[data-c=ft] img').src=fi.src}catch(e){}};
 up();setInterval(up,1000);
 d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c=='sh'){const s=document.getElementById('sh-b');s&&s.click()}else{const o=document.getElementById('fd-ob');o&&o.click()}})})();
+</script>
+<style id="wnfeed-css">
+html.astra #hb-wnh,html.astra #hb-wn{display:none!important}
+#hb-wn{overflow:hidden;margin:0 0 14px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#hb-wn .wn-tr{display:flex;gap:14px;width:max-content;padding:6px 0;animation:wnmv var(--dur,80s) linear infinite}
+#hb-wn:hover .wn-tr{animation-play-state:paused}
+@keyframes wnmv{to{transform:translateX(-50%)}}
+#hb-wn a{flex:none;width:118px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:5px;transition:transform .25s}
+#hb-wn a:hover{transform:translateY(-4px)}
+#hb-wn .wp{position:relative;width:118px;aspect-ratio:2/3;border-radius:12px;background:#16274f center/cover no-repeat;border:1px solid #9fc0ff2e;box-shadow:0 6px 16px #0007}
+#hb-wn a:hover .wp{border-color:#ffd98a;box-shadow:0 8px 20px #000a,0 0 14px #ffd98a55}
+#hb-wn .wp i{position:absolute;left:6px;top:6px;font:700 12px 'PT Sans',sans-serif;font-style:normal;background:#000a;border-radius:8px;padding:2px 7px}
+#hb-wn b{font:600 13px/1.2 'PT Sans',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hb-wn small{font-size:12px;color:#9fc0ff}
+.hb-tint{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s,background .5s;background:radial-gradient(ellipse 90% 70% at 50% 32%,var(--tint,#3f7bff55),transparent 78%),linear-gradient(var(--tint,#3f7bff55),transparent 85%)}
+#hub.tn .hb-tint{opacity:1}
+#hub>.hb-side,#hub>.hb-main{position:relative;z-index:1}
+html.astra .hb-tint{display:none}
+</style>
+<script id="wnfeed-js">
+(()=>{const hub=document.getElementById('hub'),cards=document.getElementById('hb-cards');if(!hub||!cards)return;
+/* цвет панели от раздела */
+const tn=document.createElement('div');tn.className='hb-tint';hub.prepend(tn);
+cards.addEventListener('mouseover',e=>{const c=e.target.closest('.hb-c');if(!c)return;const g=getComputedStyle(c).getPropertyValue('--gl').trim();if(g)hub.style.setProperty('--tint',g);hub.classList.add('tn')});
+cards.addEventListener('mouseleave',()=>hub.classList.remove('tn'));
+/* лента «Смотрят сейчас» */
+const h=document.createElement('div');h.className='hb-h';h.id='hb-wnh';h.innerHTML='<b>🔥 Смотрят сейчас</b>';
+const w=document.createElement('div');w.id='hb-wn';w.hidden=true;cards.after(h,w);h.hidden=true;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ');
+const item=(r,k)=>`<a${r.slug?` href="https://trakt.tv/${k=='m'?'movies':'shows'}/${esc(r.slug)}" target="_blank" rel="noopener"`:''}><span class="wp"${r.p?` style="background-image:url(https://image.tmdb.org/t/p/w185${esc(r.p)})"`:''}><i>${k=='m'?'🎬':'📺'}</i></span><b>${esc(r.t)}</b><small>${r.w!=null?'👁 '+nf(r.w):(r.y||'')}</small></a>`;
+async function fill(){if(!window.wnData)return;let m,t;try{[m,t]=await Promise.all([window.wnData('m'),window.wnData('t')])}catch(e){return}
+ const A=(m&&m.rows)||[],B=(t&&t.rows)||[],L=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(A[i])L.push(item(A[i],'m'));if(B[i])L.push(item(B[i],'t'))}
+ if(!L.length)return;const s=L.join('');w.innerHTML='<div class="wn-tr" style="--dur:'+(L.length*4)+'s">'+s+s+'</div>';w.hidden=h.hidden=false;try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+let tries=0;const st=()=>{if(window.wnData)fill();else if(tries++<20)setTimeout(st,500)};st();setInterval(fill,3e5)})();
 </script>
 </body></html>
