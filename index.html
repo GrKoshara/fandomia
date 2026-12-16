@@ -6847,7 +6847,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-170</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.16-172</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
@@ -7066,4 +7066,119 @@ try{new IntersectionObserver(es=>es.forEach(x=>ow.classList.toggle('vis',!x.isIn
 function upd(){const h=!done();b.classList.toggle('hot',h);ow.classList.toggle('hot',h)}
 upd();setInterval(upd,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});
 })();</script>
+<style id="hub-css">
+html:not(.astra) #tvs,html:not(.astra) #tvtip{display:none!important}
+html:not(.astra) #home{height:auto!important;min-height:100vh;padding:74px 18px 96px!important;box-sizing:border-box;overflow:visible}
+#hub{display:none}#hub [hidden]{display:none!important}html.astra #hub,html.astra .hb-main,html.astra .hb-ban,html.astra .hb-act{display:contents}html.astra .hb-side,html.astra .hb-k,html.astra .hb-tabs,html.astra .hb-h,html.astra .hb-row{display:none!important}
+html:not(.astra) #hub{display:flex;position:relative;z-index:3;width:min(1240px,100%);margin:0 auto;background:linear-gradient(160deg,#16274fb8,#0a1430c4 55%,#08102ad0);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid #9fc0ff2e;border-radius:28px;box-shadow:0 30px 80px #000b,0 0 0 1px #ffffff08 inset,0 0 60px #3f7bff22;font-family:'PT Sans',sans-serif;color:#e8eefc;text-align:left;animation:hbIn .6s ease-out both}
+html:not(.astra) #hub::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#8fc0ff,#fff,#8fc0ff,transparent);box-shadow:0 0 18px #6aa6ff;pointer-events:none}
+@keyframes hbIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.hb-side{width:78px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 0;border-right:1px solid #9fc0ff1f}
+.hb-side .hb-av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f4f95,#13234d);border:1px solid #9fc0ff40;display:grid;place-items:center;font:italic 600 20px 'Cormorant Garamond',serif;color:#cfe0ff;margin-bottom:18px;position:relative}
+.hb-side .hb-av::after{content:"";position:absolute;right:-1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:#3fa9ff;box-shadow:0 0 8px #3fa9ff}
+.hb-side button{all:unset;cursor:pointer;width:62px;padding:9px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;line-height:1;color:#9fb4dd;transition:background .2s,color .2s}
+.hb-side button small{font-size:11px;letter-spacing:.02em}
+.hb-side button:hover{background:#ffffff0f;color:#fff}
+.hb-side button.on{color:#fff;background:#3f7bff22;box-shadow:0 0 0 1px #6aa6ff44 inset}
+.hb-main{flex:1;min-width:0;padding:20px 22px 22px}
+.hb-ban{position:relative;overflow:hidden;border-radius:20px;padding:26px 30px 22px;min-height:170px;border:1px solid #9fc0ff26;background:radial-gradient(120% 90% at 78% 10%,#9cc7ff55,transparent 45%),radial-gradient(80% 120% at 95% 100%,#3d5fd666,transparent 60%),linear-gradient(120deg,#0c1a40,#14295f 60%,#1d3b86);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
+.hb-ban::before{content:"";position:absolute;right:-8%;top:-60%;width:62%;height:220%;background:conic-gradient(from 200deg at 50% 50%,transparent,#ffffff22,#b7d4ff55,transparent 40%);filter:blur(22px);transform:rotate(18deg);animation:hbSilk 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes hbSilk{to{transform:rotate(-6deg) translateX(-6%)}}
+.hb-ban>*{position:relative;z-index:1}
+.hb-ban .hb-k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#9fc0ff}
+html:not(.astra) #hub h1{font-size:clamp(48px,7vw,92px)!important;text-align:left;margin:0;line-height:1.02}
+html:not(.astra) #hub .sub{margin:0 0 10px 4px;text-align:left}
+.hb-ban .hb-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html:not(.astra) #hub #web,html:not(.astra) #hub #accb{margin:0}
+html:not(.astra) #hub #webn{display:inline;margin:0}
+.hb-tabs{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:16px auto 6px;padding:4px;border-radius:30px;background:#ffffff0a;border:1px solid #9fc0ff1f}
+.hb-tabs::-webkit-scrollbar{display:none}
+.hb-tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:7px 18px;border-radius:24px;font-size:15px;color:#b7c8ea;transition:.2s}
+.hb-tabs button:hover{color:#fff;background:#ffffff0d}
+.hb-tabs button.on{color:#fff;background:linear-gradient(180deg,#3a78ff,#2456d6);box-shadow:0 0 0 1px #8fc0ff66 inset,0 4px 16px #2a62ff66}
+.hb-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 10px}
+.hb-h b{font-size:18px;font-weight:600;color:#fff}
+.hb-h span{font-size:13px;color:#7fa6e8}.hb-h{align-items:center}.hb-h .hb-ar{display:inline-flex;gap:6px;margin-left:12px}.hb-h b{margin-right:auto}.hb-ar[hidden]{display:none!important}.hb-ar button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;color:#fff;background:#ffffff12;border:1px solid #9fc0ff40;transition:.2s}.hb-ar button:hover{background:#2f6bff;border-color:#8fc0ff;box-shadow:0 0 12px #2f6bff99}.hb-ar button:disabled{opacity:.3;cursor:default;background:#ffffff08;box-shadow:none}
+.hb-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.hb-row::-webkit-scrollbar{display:none}
+.hb-c{flex:1 0 150px;max-width:172px;aspect-ratio:3/4;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid #9fc0ff2e;background:var(--bg);box-shadow:0 10px 26px #0008;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .3s}
+.hb-c::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 34%,var(--gl),transparent 70%);opacity:.75}
+.hb-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#050b1ee6)}
+.hb-c .e{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);font-size:54px;filter:drop-shadow(0 0 18px var(--gl));transition:transform .3s;z-index:1}
+.hb-c .t{position:absolute;left:12px;right:12px;bottom:40px;z-index:2;font:700 17px/1.1 'PT Sans',sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 2px 8px #000}
+.hb-c .g{position:absolute;left:12px;bottom:14px;z-index:2;display:flex;gap:4px}
+.hb-c .g i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:7px;background:#ffffff1a;border:1px solid #ffffff22;color:#d6e2ff}
+.hb-c .p{position:absolute;right:10px;bottom:10px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;background:#2f6bff;box-shadow:0 0 12px #2f6bffaa;transition:transform .25s}
+.hb-c:hover{transform:translateY(-5px);border-color:#9fc0ff88;box-shadow:0 16px 34px #000a,0 0 24px var(--gl)}
+.hb-c:hover .e{transform:translate(-50%,-56%) scale(1.1)}
+.hb-c:hover .p{transform:scale(1.15)}
+.hb-c.off{display:none}
+.hb-r{flex:none;width:220px;height:86px;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid #9fc0ff2e;background:var(--bg);display:flex;align-items:center;gap:12px;padding:0 16px;box-sizing:border-box;transition:transform .25s,border-color .25s}
+.hb-r .e{font-size:32px;filter:drop-shadow(0 0 10px var(--gl))}
+.hb-r b{font:600 15px/1.15 'PT Sans',sans-serif;color:#fff}
+.hb-r small{display:block;font-size:12px;color:#9fc0ff;margin-top:3px}
+.hb-r::after{content:"";position:absolute;left:16px;right:16px;bottom:9px;height:3px;border-radius:3px;background:linear-gradient(90deg,#4f8dff var(--pc,60%),#ffffff22 0)}
+.hb-r:hover{transform:translateY(-3px);border-color:#9fc0ff88}
+@media (max-width:760px){
+ html:not(.astra) #home{padding:122px 10px 96px!important}
+ .hb-act{gap:6px 8px!important}
+ html:not(.astra) #hub #webn{order:3;width:100%}
+ html:not(.astra) #hub{border-radius:22px}
+ .hb-side{display:none}
+ .hb-main{padding:12px 12px 16px}
+ .hb-ban{padding:20px 18px 16px;min-height:140px}
+ html:not(.astra) #hub h1{font-size:clamp(44px,13vw,64px)!important}
+ html:not(.astra) #hub #webn{display:block;margin-top:2px}
+ .hb-tabs{margin:12px 0 4px;width:auto}
+ .hb-tabs button{padding:7px 14px;font-size:14px}
+ .hb-c{flex:0 0 128px}
+ .hb-c .e{font-size:44px}
+ .hb-c .t{font-size:14px}
+ .hb-r{width:190px}
+}
+@media (prefers-reduced-motion:reduce){#hub,.hb-ban::before{animation:none!important}}
+</style>
+<script id="hub-js">
+(()=>{const home=document.getElementById('home');if(!home)return;const q=s=>document.querySelector(s);
+const S=[['film','Фильм','🎬','w','#3d5bff','#5b7bff88','linear-gradient(160deg,#1b2a6b,#0b1233)'],
+ ['anime','Аниме','🌸','w','#ff6fae','#ff7ab688','linear-gradient(160deg,#4a1d63,#140a2c)'],
+ ['books','Книги','📚','r','#e9a14b','#f0b45a77','linear-gradient(160deg,#4b2a12,#140c08)'],
+ ['games','Игры','🕹','p','#2fd3c6','#2fd3c688','linear-gradient(160deg,#0d4a5e,#061826)'],
+ ['rooms','Комнаты','👥','p','#4ade80','#4ade8077','linear-gradient(160deg,#0f4a35,#06170f)'],
+ ['pred','Предсказание','🔮','m','#a66bff','#a66bff88','linear-gradient(160deg,#2e1468,#0c0726)'],
+ ['char','Твой персонаж','🎭','m','#ff9a6b','#ff9a6b77','linear-gradient(160deg,#5a2236,#170812)']];
+const CAT={w:'Смотреть',r:'Читать',p:'Играть',m:'Магия'};
+const hub=document.createElement('div');hub.id='hub';
+hub.innerHTML=`<aside class="hb-side"><div class="hb-av">Ф</div><button class="on" data-a="top">⌂<small>Главная</small></button><button data-a="fb">★<small>Избранное</small></button><button data-a="am">🏅<small>Награды</small></button><button data-a="acc">🏆<small>Рейтинг</small></button><button data-a="set">⚙<small>Настройки</small></button></aside>
+<div class="hb-main"><div class="hb-ban"><span class="hb-k">Добро пожаловать в</span><div class="hb-act"></div></div>
+<div class="hb-tabs"><button class="on" data-c="">Все</button>${Object.entries(CAT).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join('')}</div>
+<div class="hb-h"><b>Разделы</b><span id="hb-n"></span></div>
+<div class="hb-row" id="hb-cards">${S.map(([g,t,e,c,,gl,bg])=>`<div class="hb-c" data-go="${g}" data-c="${c}" style="--bg:${bg};--gl:${gl}"><span class="e">${e}</span><span class="t">${t}</span><span class="g"><i>${CAT[c]}</i></span><span class="p">▶</span></div>`).join('')}</div>
+<div class="hb-h" id="hb-rh" hidden><b>Недавно открыто</b></div><div class="hb-row" id="hb-rec" hidden></div></div>`;
+home.prepend(hub);
+const ban=hub.querySelector('.hb-ban'),act=hub.querySelector('.hb-act');
+['h1','.sub'].forEach(s=>{const e=home.querySelector(':scope>'+s);if(e)ban.insertBefore(e,act)});
+['#web','#webn','#accb'].forEach(s=>{const e=q(s);if(e)act.append(e)});
+const cnt=()=>{const n=hub.querySelectorAll('.hb-c:not(.off)').length;q('#hb-n').textContent=n+' '+(n%10==1&&n%100!=11?'раздел':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'раздела':'разделов')};cnt();
+hub.querySelector('.hb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hub.querySelectorAll('.hb-tabs button').forEach(x=>x.classList.toggle('on',x==b));const c=b.dataset.c;hub.querySelectorAll('.hb-c').forEach(x=>x.classList.toggle('off',!!c&&x.dataset.c!=c));q('#hb-cards').scrollLeft=0;cnt()});
+hub.querySelector('.hb-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a=='top')scrollTo({top:0,behavior:'smooth'});else if(a=='set'){const g=q('#ast-gear');g&&g.click()}else if(a=='acc'){const g=q('#accb');g&&g.click()}else{const g=document.getElementById(a);g&&g.click()}});
+hub.querySelectorAll('.hb-row').forEach(r=>r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth+4){const m=r.scrollLeft;r.scrollLeft+=e.deltaY;if(r.scrollLeft!=m)e.preventDefault()}},{passive:false}));
+/* недавно открытое */
+const RK='fd_rec',SKIP={home:1,acc:1};let rec=[];try{rec=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+const info=g=>{const s=S.find(x=>x[0]==g);if(s)return{t:s[1],e:s[2],gl:s[5],bg:s[6],k:CAT[s[3]]};const a=q('.arc[data-go="'+g+'"]');if(a){const c=getComputedStyle(a).getPropertyValue('--c').trim()||'#4f8dff';return{t:(a.querySelector('.mq')||{}).textContent||g,e:(a.querySelector('.scr2 span')||{}).textContent||'🎮',gl:c,bg:'linear-gradient(120deg,#0d1a3d,#091028)',k:'Игра'}}return null};
+const draw=()=>{const L=rec.map(g=>[g,info(g)]).filter(x=>x[1]).slice(0,6),r=q('#hb-rec');q('#hb-rh').hidden=r.hidden=!L.length;
+ r.innerHTML=L.map(([g,i],n)=>`<div class="hb-r" data-go="${g}" style="--bg:${i.bg};--gl:${i.gl};--pc:${90-n*12}%"><span class="e">${i.e}</span><div><b>${i.t}</b><small>${i.k}</small></div></div>`).join('')};draw();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go,p=document.getElementById(g);if(SKIP[g]||!p||!p.classList.contains('pg'))return;rec=[g,...rec.filter(x=>x!=g)].slice(0,8);try{localStorage.setItem(RK,JSON.stringify(rec))}catch(e){}},true);
+/* стрелки */
+const arr=[];hub.querySelectorAll('.hb-row').forEach(r=>{const h=r.previousElementSibling,s=h;const a=document.createElement('span');a.className='hb-ar';a.innerHTML='<button type="button" aria-label="Назад">‹</button><button type="button" aria-label="Вперёд">›</button>';s.append(a);const [L,R]=a.children;
+ const up=()=>{const m=r.scrollWidth-r.clientWidth;a.hidden=m<6;L.disabled=r.scrollLeft<4;R.disabled=r.scrollLeft>m-4};
+ const mv=d=>r.scrollBy({left:d*Math.max(160,r.clientWidth*.8),behavior:'smooth'});L.onclick=()=>mv(-1);R.onclick=()=>mv(1);
+ r.addEventListener('scroll',up,{passive:true});arr.push(up);up()});
+const upA=()=>arr.forEach(f=>f());addEventListener('resize',upA);hub.querySelector('.hb-tabs').addEventListener('click',()=>setTimeout(upA,30));
+new MutationObserver(()=>{if(home.classList.contains('on'))setTimeout(upA,60)}).observe(home,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>setTimeout(upA,30)).observe(q('#hb-rec'),{childList:true});
+new MutationObserver(()=>{if(home.classList.contains('on'))draw()}).observe(home,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body></html>
