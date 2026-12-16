@@ -5026,7 +5026,7 @@ function vnp(){S=ldS();if(V||!(S.u>Date.now()))return;const sp=mkSprite();if(!sp
  ft.append(el);const st={x:ft.clientWidth*.5-260,dir:1,pause:2,free:0,drag:null,fall:0,vy:0,top:0,talk:R(6,12),btT:0,land:0,t:0,act:null,hang:null,actCd:R(8,15),hangCd:R(10,20)};
  const LINES=['Привет! Я пришла в гости!','Тут так красиво!','Совушка, давай дружить!','Я самая быстрая гонщица!','Конфетки есть?','Эй, а что тут нового?','Хи-хи, я глючу!','Мне нравится этот сайт!','Пойду прогуляюсь…','Ты лучше всех!','Эй, бомжара!','От тебя так воняет, что аж уши заложило!'];
  const sayB=(s,d)=>{bb.textContent=s;bb.classList.add('on');st.btT=d||3};
- V={el,st};sayB('Привет! Я пришла в гости!',3.5);
+ V={el,st};const bbFit=()=>{if(!bb.classList.contains('on'))return;const r=el.getBoundingClientRect(),w=bb.offsetWidth,c0=r.left+r.width/2-w/2,d=Math.max(6,Math.min(innerWidth-w-6,c0))-c0;bb.style.transform='translateX(calc(-50% + '+Math.round(d)+'px))'};setInterval(bbFit,60);sayB('Привет! Я пришла в гости!',3.5);
  /* курсор: за него она иногда цепляется */
  const M={x:-999,y:-999,t:0,vx:0};addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const n=performance.now();M.vx=(e.clientX-M.x)/Math.max(1,n-M.t)*1000;M.x=e.clientX;M.y=e.clientY;M.t=n},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>{M.t=0});
@@ -6851,7 +6851,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.17-213</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.17-214</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
