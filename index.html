@@ -1536,7 +1536,10 @@ PZS={d:'',i:-1,pl:[],w:0,ok:0};DYNCUR=null;psv();pzb=-1;pzKeep='';$('#pin').valu
 $('#pzsw').onclick=()=>{if(pzCan())dlg('Поменять пазл','Вы точно хотите поменять пазл? Ваш прогресс этого пазла не сохранится, а следующий может иметь больше или меньше кусочков.',[['Поменять',pzSwap],['Отмена']])};
 function pzInit(){let n=dnum();if(pzb==n)return;if(pzGrace())return;if(PZS.d!=td()||!(PZS.w||PZS.ok)){if(pzCh()){if(PZS.d==td()&&!PZS.ch)PZS={d:"",i:-1,pl:[],w:0,ok:0};n+=PZOF}}else if(PZS.ch)n+=PZOF;window.__pzDyn=0;try{if(PZS&&PZS.d==td()&&PZX.has(PZS.i)){PZS.akey=PZS.akey||('pz'+PZS.i);PZS.i=pzIdx(n);psv()}}catch(e){}if(TMDB){if(rng(n*31+7)()<.3)pzInitFrame(n);else pzInitTMDB(n);return}pzInitFallback(n)}
 function pzFetch(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||7000);return fetch(u,{signal:c.signal}).finally(()=>clearTimeout(t))}
-function pzLoadImg(url,n,idx){let done=0;const img=new Image();img.crossOrigin='anonymous';const fb=()=>{if(done)return;done=1;pzInitFallback(n)},t=setTimeout(fb,25000);img.onload=()=>{if(done)return;done=1;clearTimeout(t);pzBuild(idx,img,n)};img.onerror=()=>{clearTimeout(t);fb()};img.src=url}
+/* кадр берём в большом размере; если не загрузился — поменьше */
+window.pzHQ=(u,room)=>/\/t\/p\/w780\//.test(u||'')?[...(room||Math.min(innerWidth,innerHeight)<600?[]:['original']),'w1280','w780'].map(s=>u.replace('/t/p/w780/','/t/p/'+s+'/')):[u];
+window.pzDS=W=>{let k=1;try{k=window.pzVR(W,W).k}catch(e){}return window.__pzS||Math.max(2,Math.min(3,Math.ceil((window.devicePixelRatio||1)*(k>0&&isFinite(k)?k:1)-.05)))};
+function pzLoadImg(url,n,idx){let done=0;const img=new Image();img.crossOrigin='anonymous';const fb=()=>{if(done)return;done=1;pzInitFallback(n)},t=setTimeout(fb,25000);img.onload=()=>{if(done)return;done=1;clearTimeout(t);pzBuild(idx,img,n)};const sz=pzHQ(url);let q=0;img.onerror=()=>{if(done)return;if(++q<sz.length){img.src=sz[q];return}clearTimeout(t);fb()};img.src=sz[0]}
 function pzBuild(idx,img,n){try{pzBuild0(idx,img,n)}catch(e){try{console.error(e)}catch(_){}if(!window.__pzS){window.__pzS=1;try{pzb=-1;pzBuild0(idx,img,n);return}catch(e2){}}pzb=-1;const t=document.getElementById('pzt');if(t)t.innerHTML='<p style="padding:20px">Не удалось построить пазл на этом устройстве. Обнови страницу.</p>'}}
 const PZX=new Set([4]),PZBADIDS=new Set([176]);
 function pzSafe(i){let k=0;while(PZX.has(i)&&k++<PZ.length)i=(i+1)%PZ.length;return i}
@@ -1556,7 +1559,7 @@ const set=p.a.map(nrm);
 const hit=(j.results||[]).find(r=>(r.media_type=='movie'||r.media_type=='tv')&&[r.title,r.original_title,r.name,r.original_name].some(t=>t&&set.includes(nrm(t))));
 if(!hit)throw 0;
 const im=await(await pzFetch(`https://api.themoviedb.org/3/${hit.media_type}/${hit.id}/images?api_key=${TMDB}`)).json();
-let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt=bk.filter(x=>!x.iso_639_1);if(nt.length)bk=nt;
+let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt=bk.filter(x=>!x.iso_639_1);if(nt.length)bk=nt;const hd=bk.filter(x=>x.width>=1900);if(hd.length)bk=hd;
 if(!bk.length)throw 0;
 url='https://image.tmdb.org/t/p/w780'+bk[((n*13+idx*5)%bk.length+bk.length)%bk.length].file_path;
 try{localStorage.setItem('pzfr',JSON.stringify({n,i:idx,u:url}))}catch(e){}
@@ -1573,7 +1576,7 @@ const res=(b.results||[]).filter(m=>m.backdrop_path||m.poster_path);
 if(!res.length)throw 0;
 let mv=null;const st0=((n*97)%res.length+res.length)%res.length;for(let q=0;q<Math.min(20,res.length);q++){const c=res[(st0+q)%res.length];if(c.adult||(c.genre_ids||[]).includes(27)||PZBADIDS.has(c.id)||n>=PZOF&&(pzCh()||{}).id===c.id)continue;if(await pzCertOK(c.id)){mv=c;break}}if(!mv)throw 0;
 const im=await(await pzFetch(`https://api.themoviedb.org/3/movie/${mv.id}/images?api_key=${TMDB}`)).json();
-let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt0=bk.filter(x=>!x.iso_639_1);if(nt0.length)bk=nt0;bk=bk.slice().sort((a,b)=>a.file_path<b.file_path?-1:1);
+let bk=(im.backdrops||[]).filter(x=>x.width>=780);const nt0=bk.filter(x=>!x.iso_639_1);if(nt0.length)bk=nt0;const hd0=bk.filter(x=>x.width>=1900);if(hd0.length)bk=hd0;bk=bk.slice().sort((a,b)=>a.file_path<b.file_path?-1:1);
 const path=bk.length?bk[((n*13)%bk.length+bk.length)%bk.length].file_path:(mv.backdrop_path||mv.poster_path);
 const url='https://image.tmdb.org/t/p/w780'+path;
 let alt=[mv.title,mv.original_title];
@@ -1585,13 +1588,13 @@ pzLoadImg(url,n,-1)
 }catch(e){pzInitFallback(n)}}
 function pzDurTxt(){return PZS&&PZS.t0&&PZS.t1?' · ⏱ собран за '+(PZS.ta?'≈ ':'')+pzDur(PZS.t1-PZS.t0):''}
 function pzDur(ms){const m=Math.max(1,Math.round(ms/60000)),h=m/60|0;return h?h+' ч '+(m%60)+' мин':m+' мин'}
-function pzBuild0(idx,img,n){pzb=n%PZOF;if(PZS.d!=td()||PZS.i!=idx){pzStash();const sv=pzUnstash(td(),idx);if(sv&&!!sv.ch==n>=PZOF)PZS=sv}const p=idx===-1?(PZS.dyn||DYNCUR):PZ[idx],S=window.__pzS||2,W0=img.naturalWidth,H0=img.naturalHeight;const vl=pzL(),fs=pzF();pzKey=(vl?'l':'p')+(fs?'f':'n');let Wb=vl?Math.min(Math.floor(innerWidth*.7),fs?1100:700):Math.min(innerWidth-(fs?14:24),fs?620:440),cols,cs,rows,Hb,m,sz;
+function pzBuild0(idx,img,n){pzb=n%PZOF;if(PZS.d!=td()||PZS.i!=idx){pzStash();const sv=pzUnstash(td(),idx);if(sv&&!!sv.ch==n>=PZOF)PZS=sv}const p=idx===-1?(PZS.dyn||DYNCUR):PZ[idx],S=pzDS($('#pzw')),W0=img.naturalWidth,H0=img.naturalHeight;const vl=pzL(),fs=pzF();pzKey=(vl?'l':'p')+(fs?'f':'n');let Wb=vl?Math.min(Math.floor(innerWidth*.7),fs?1100:700):Math.min(innerWidth-(fs?14:24),fs?620:440),cols,cs,rows,Hb,m,sz;
 cols=Math.max(5,Math.min(Math.round(Math.sqrt(p.k*W0/H0)),Math.floor(440/(p.z||26))));rows=Math.max(3,Math.round(cols*H0/W0));if(PZS.d==td()&&PZS.i==idx&&PZS.g&&(PZS.pl.length||PZS.w||(PZS.gr&&PZS.gr.length))){const g=PZS.g.split('x');if(+g[0]>=2&&+g[1]>=2){cols=+g[0];rows=+g[1]}}
 for(let k=0;k<60;k++){cs=Math.max(5,Math.floor(Wb/cols));Wb=cs*cols;Hb=rows*cs;m=Math.ceil(cs*.3);sz=cs+2*m;if((vl?(Hb+(fs?54:130)<=innerHeight&&Wb+2*(sz+22)+12<=innerWidth-8):Hb+2*(sz+16)+(fs?150:265)<=Math.max(innerHeight,fs?0:640))||cs<=6)break;Wb=(cs-1)*cols}
 if(!PZS.t0&&PZS.d==td()&&(PZS.pl.length||(PZS.gr&&PZS.gr.length))){PZS.t0=Date.now();PZS.ta=1}
 const tot=rows*cols,E=pzOdd(genE(rows,cols,(idx===-1?n:idx)*7919+13),(idx===-1?n:idx)*7919+13);if(PZS.d!=td()||PZS.i!=idx)PZS={d:td(),i:idx,pl:[],w:0,ok:0,dyn:idx===-1?(DYNCUR||PZS.dyn):undefined,ch:n>=PZOF?(pzCh()||{d:td()}):undefined};if(PZS.g!==cols+'x'+rows){if(!PZS.w)PZS.pl=[];PZS.gr=[];PZS.g=cols+'x'+rows;psv()}
 const W=$('#pzw'),U=$('#pzu'),D=$('#pzd'),T=$('#pzt'),UR=U.parentNode,DR=D.parentNode;W.querySelectorAll(':scope>.pzk').forEach(e=>e.remove());U.innerHTML=D.innerHTML='';const tw=sz+16;UR.style.cssText=DR.style.cssText=vl?'width:'+tw+'px;height:'+Hb+'px':'';W.className=vl?'vl':'';W.style.width=(vl?Wb+2*tw+12:Wb)+'px';$('#puzzle').classList.toggle('pzl',vl);T.innerHTML='';T.style.width=Wb+'px';T.style.height=Hb+'px';if(vl){U.style.width=D.style.width=tw+'px';U.style.height=D.style.height='100%'}else{U.style.width=D.style.width='';U.style.height=D.style.height=tw+'px'}
-const full=document.createElement('canvas');full.width=Wb*S;full.height=Hb*S;const sc=Math.max(Wb/W0,Hb/H0),dw=W0*sc,dh=H0*sc;full.getContext('2d').drawImage(img,(Wb-dw)/2*S,(Hb-dh)/2*S,dw*S,dh*S);
+const full=document.createElement('canvas');full.width=Wb*S;full.height=Hb*S;const sc=Math.max(Wb/W0,Hb/H0),dw=W0*sc,dh=H0*sc;const fx=full.getContext('2d');fx.imageSmoothingQuality='high';fx.drawImage(img,(Wb-dw)/2*S,(Hb-dh)/2*S,dw*S,dh*S);
 const bd=document.createElement('canvas');bd.id='pbd';bd.width=Wb*S;bd.height=Hb*S;bd.style.width=Wb+'px';bd.style.height=Hb+'px';T.append(bd);const bx=bd.getContext('2d');bx.setTransform(S,0,0,S,0,0);bx.fillStyle='#0a1530';bx.fillRect(0,0,Wb,Hb);
 const pat=bx.createPattern(full,'no-repeat');pat.setTransform(new DOMMatrix().scale(1/S));bx.fillStyle=bx.strokeStyle=pat;bx.lineWidth=1.2;
 const put=(c,r)=>{const pa=ppath(c,r,cs,c*cs,r*cs,E);bx.fill(pa);bx.stroke(pa);pzSeam(bx,pa)},upd=()=>(window.__pzLiveD=PZS.d,pzChUi(),$('#pzp').textContent=(PZS.ok?'Пазл дня решён! Завтра будет новый':PZS.w?'Пазл собран!':'')+(PZS.w?pzDurTxt():'')||'Собрано: '+PZS.pl.length+' из '+tot),cellOf=id=>[id%cols,id/cols|0];
@@ -1844,7 +1847,7 @@ function rkMonth(p){const mo=rkMo(),ks=['an','fc','cd','vb','gu','pz','luck','hv
  if(!b||b.mo!=mo||(mo=='2026_12'&&!b.z)){const z=mo=='2026_12';b={mo,z:1,v:{}};ks.forEach(k=>b.v[k]=z?0:+p[k]||0);try{localStorage.setItem('rk_mb',JSON.stringify(b))}catch(e){}}
  const o={};ks.forEach(k=>{const c=+p[k]||0,s=+b.v[k]||0;o[k]=k=='luck'?c:RECK.includes(k)?(c>s?c:0):Math.max(0,c-s);p['m'+mo+'_'+k]=o[k]});return o}
 async function push(force){
- if(!user||!ready||!F)return;
+ if(!user||!ready||!F||lsg('fst')===null)return;
  const L=loc(),p={name:myName,pz:L.pz,luck:L.luck,rec:L.rec,ach:L.ach,an:L.pz+(ST.A?1:0),fc:ST.FC|0,cd:(ST.VR&&ST.VR.c)|0,vb:(ST.VR&&ST.VR.b)|0,gu:Math.max(0,+localStorage.getItem('gu_best')||0),hv:ST.H|0,sv:snap(),av:myAv,bd:myBd,t:Date.now()},mm=rkMonth(p),key=JSON.stringify([mm,p.name,p.pz,p.luck,p.rec,p.ach,p.an,p.fc,p.cd,p.vb,p.gu,p.hv,p.sv,p.av,p.bd]);
  if(force!==true&&key==lastSent)return;
  try{await F.setDoc(F.doc(F.db,'players',user.uid),p,{merge:true});lastSent=key;lastAt=Date.now();try{localStorage.setItem('cl_uid',user.uid);localStorage.setItem('cl_t',String(p.t))}catch(e){}sy('✓ Сохранено в облаке');cache={}}catch(e){sy('⚠ Не удалось сохранить: '+em(e),1)}
@@ -2968,7 +2971,7 @@ function pzMake(r,k,ar){
  function rzUi0(){const b=q('#rzfs');if(b)b.textContent=fs?'✕ Выход':'⛶ Полный экран';root.classList.toggle('fsm',fs)}
  const img=new Image();
  let gone=0;const go=()=>{if(gone||pzSt!==PS||!q('#rzroot'))return;gone=1;
- const S=Math.min(2,Math.max(1,window.devicePixelRatio||1)),W0=img.naturalWidth,H0=img.naturalHeight;
+ const S=window.pzDS(q('#rzw')),W0=img.naturalWidth,H0=img.naturalHeight;
  const avail=Math.max(200,Math.min(g.clientWidth||innerWidth,innerWidth)-(fs?14:8));
  const aw=fs?innerWidth:Math.min(g.clientWidth||innerWidth,innerWidth);let Wb=vl?Math.min(Math.floor(aw*.7),fs?1100:700):Math.min(avail,fs?620:440),cs,Hb,m,sz;
  for(let kk=0;kk<60;kk++){cs=Math.max(5,Math.floor(Wb/C));Wb=cs*C;Hb=Rw*cs;m=Math.ceil(cs*.3);sz=cs+2*m;if((vl?(Hb+(fs?54:130)<=innerHeight&&Wb+2*(sz+22)+12<=aw-8):Hb+2*(sz+16)+(fs?150:265)<=Math.max(innerHeight,fs?0:640))||cs<=6)break;Wb=(cs-1)*C}
@@ -2978,7 +2981,7 @@ function pzMake(r,k,ar){
  const tw=sz+16;UR.style.cssText=DR.style.cssText=vl?'width:'+tw+'px;height:'+Hb+'px':'';W.className=vl?'vl':'';W.style.width=(vl?Wb+2*tw+12:Wb)+'px';
  T.innerHTML='';T.style.width=Wb+'px';T.style.height=Hb+'px';
  if(vl){U.style.width=D.style.width=tw+'px';U.style.height=D.style.height='100%'}else{U.style.width=D.style.width='';U.style.height=D.style.height=tw+'px'}
- const full=document.createElement('canvas');full.width=Wb*S;full.height=Hb*S;const sc=Math.max(Wb/W0,Hb/H0),dw=W0*sc,dh=H0*sc;full.getContext('2d').drawImage(img,(Wb-dw)/2*S,(Hb-dh)/2*S,dw*S,dh*S);
+ const full=document.createElement('canvas');full.width=Wb*S;full.height=Hb*S;const sc=Math.max(Wb/W0,Hb/H0),dw=W0*sc,dh=H0*sc;const fx=full.getContext('2d');fx.imageSmoothingQuality='high';fx.drawImage(img,(Wb-dw)/2*S,(Hb-dh)/2*S,dw*S,dh*S);
  const bd=document.createElement('canvas');bd.width=Wb*S;bd.height=Hb*S;bd.style.width=Wb+'px';bd.style.height=Hb+'px';T.append(bd);const bx=bd.getContext('2d');bx.setTransform(S,0,0,S,0,0);bx.fillStyle='#0a1530';bx.fillRect(0,0,Wb,Hb);
  const pat=bx.createPattern(full,'no-repeat');pat.setTransform(new DOMMatrix().scale(1/S));bx.fillStyle=bx.strokeStyle=pat;bx.lineWidth=1.2;
  const cellOf=id=>[id%C,id/C|0],put=(c,rr)=>{const pa=rzPath(c,rr,cs,c*cs,rr*cs,E);bx.fill(pa);bx.stroke(pa);window.pzSeam&&window.pzSeam(bx,pa)};
@@ -3019,7 +3022,7 @@ function pzMake(r,k,ar){
  img.onload=go;img.src=pImg;if(img.complete&&img.naturalWidth)go();
  pzSync(r)}function pzSync(r){if(!pzSt||!pzSt.place)return;if(r.mode=='pair')((r.bd||{})['p'+((r.pr||{})[me.id]||0)]||[]).forEach(i=>{if(pzSt.pc[i]&&!pzSt.pc[i].pl)pzSt.place(i,true)});if(pzSt.pc.every(x=>x.pl)&&!pDone){pDone=true}pzNote()}
 function drawG(){const r=room,g=q('#rm-g');if(!g)return;if(r.game=='mafia')return r.mf&&mfDraw(r,g);if(r.game=='bunker')return r.bk&&bkDraw(r,g);if(r.game=='spy')return r.spy&&spyDraw(r,g);if(r.game=='bluff')return r.bl&&blDraw(r,g);if(r.game=='ttt')return r.tt&&tttDraw(r,g);if(r.game=='vrun')return r.vr&&vrDraw(r,g);if(r.game=='worm')return r.wm&&wmDraw(r,g);if(r.game!='puzzle'&&r.game!='guess')return wGame(r,g);
- if(r.game=='puzzle'){const k='p'+r.rid+':'+r.seed;if(lk!=k){lk=k;pSel=-1;t0=Date.now();pDone=false;const pi=pzPick(r.seed,r.rid);pImg=pi.img;pT=pi.t;pzAr(pi);pzSt=null}
+ if(r.game=='puzzle'){const k='p'+r.rid+':'+r.seed;if(lk!=k){lk=k;pSel=-1;t0=Date.now();pDone=false;const pi=Object.assign({},pzPick(r.seed,r.rid));if(window.pzHQ)pi.img=window.pzHQ(pi.img,1)[0];pImg=pi.img;pT=pi.t;pzAr(pi);pzSt=null}
   if(PLD[pImg.length])barMark(r);if(!barOk(r)){barWait(r,g);return}if(barWaiting){barWaiting=0;window.__barT=Date.now()}cd321(r);
   const ar=pAR[pImg.length]||1;if(!pzSt||pzSt.k!=k||pzSt.img!=pImg||pzSt.ar!=ar){if(!pzSt||pzSt.k!=k)t0=Date.now();pzMake(r,k,ar)}else pzSync(r);return}
  const m=r.members[me.id];if(m.out){g.innerHTML='<p>😢 Ты выбыл(а). Наблюдай за игрой — результаты вверху.</p>';lk='';return}
@@ -6884,7 +6887,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.20-224</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.20-225</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
