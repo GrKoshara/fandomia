@@ -1907,13 +1907,31 @@ async function sync(){
 function render(){
  try{setBtn()}catch(e){}
  const o=q('#ac-out'),i=q('#ac-in'),ab=q('#accb');if(ab)ab.textContent='🏆 Рейтинг';
- o.style.display=user?'none':'';i.style.display=user?'':'none';
+ o.style.display=user?'none':'';i.style.display=user?'':'none';q('#ac-lo').style.display=asOwn()?'none':'';
  if(user){const L=loc();q('#ac-hi').textContent='Привет, '+(myName||'игрок')+'!';q('#ac-stt').textContent='🍀 Удача: '+nf(L.luck)+' · 🏆 Рекорд: '+nf(L.rec)+' · 🧩 Пазлов: '+L.pz+' · 🏅 Достижений: '+(L.pz+(ST.A?1:0))}
 }
 function setMode(m){mode=m;q('#ac-nm').style.display=m==2?'':'none';q('#ac-go').textContent=m==2?'Создать аккаунт':'Войти';q('#ac-pw').autocomplete=m==2?'new-password':'current-password';q('#ac-t1').style.opacity=m==1?1:.55;q('#ac-t2').style.opacity=m==2?1:.55;msg('')}
+// ===== вход через Астранет: анонимный айди игрока -> аккаунт =====
+const ASW='https://fandomia-login.semenchuksnezhana.workers.dev/';
+const ssg=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sss=(k,v)=>{try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+let asP=null;const asId=()=>asP||(asP=new Promise(ok=>{
+ const br=window.AstranetBridge,ifr=window.parent!==window;if(!br&&!ifr)return ok('');
+ const id=Math.random().toString(36).slice(2)+Date.now().toString(36);let tm=0;
+ const fin=v=>{clearTimeout(tm);removeEventListener('message',on);ok(v)};
+ const on=e=>{let d=e.data;if(typeof d=='string'){try{d=JSON.parse(d)}catch(_){return}}if(!d||d.astranet!=='identity.response'||d.id!==id)return;
+  if(!br){let h='';try{h=new URL(e.origin).hostname}catch(_){}if(e.source!==window.parent||!/(^|\.)astranetapp\.com$/.test(h))return}
+  fin(/^[\w-]{16,64}$/.test(d.token||'')?d.token:'')};
+ addEventListener('message',on);tm=setTimeout(()=>fin(''),3000);
+ const rq={astranet:'identity.request',id};try{if(br)br.postMessage(JSON.stringify(rq));else window.parent.postMessage(rq,'*')}catch(e){fin('')}}));
+async function asCall(b){const t=await asId();if(!t){asP=null;return null}const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(ASW,{method:'POST',headers:{'Content-Type':'application/json','X-Player':'astra '+t},body:JSON.stringify(b),signal:c.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(tm)}}
+const asOwn=()=>!!user&&/^a_[0-9a-f]{32}$/.test(user.uid);
+async function asLogin(){if(ssg('as_x'))return false;const r=await asCall({a:'login'});if(!r||!r.token||F.auth.currentUser)return false;if(r.fresh)sss('as_new','1');try{await F.signInWithCustomToken(F.auth,r.token);return true}catch(e){sss('as_new',null);return false}}
+async function asLink(){if(!user||asOwn()||ssg('as_l')==user.uid)return;const u=user.uid;try{const r=await asCall({a:'link',id:await F.auth.currentUser.getIdToken()});if(r&&r.ok){sss('as_l',u);sss('as_x',null)}}catch(e){}}
+const asSwitch=()=>{sss('am_x',null);fpClose();amOpen()};
+function asAsk(){if(!asOwn()||!ssg('as_new'))return;sss('as_new',null);dlg('Добро пожаловать!','У тебя уже есть аккаунт Фандомии?',[['Да, войти',asSwitch],['Нет, я здесь впервые']])}
 async function boot(){
  if(booted)return;booted=1;
- try{await load();F.onAuthStateChanged(F.auth,async u=>{user=u;ready=false;if(u){amClose();sy('Синхронизация…');try{await sync()}catch(e){sy('⚠ '+em(e),1)}}else amOpen();render()})}
+ try{await load();F.onAuthStateChanged(F.auth,async u=>{user=u;ready=false;if(u){amClose();sy('Синхронизация…');try{await sync();render();asAsk();asLink()}catch(e){sy('⚠ '+em(e),1)}}else{if(await asLogin())return;if(!user)amOpen()}render()})}
  catch(e){booted=0;sy('⚠ Не удалось подключиться к серверу. Проверь интернет.',1)}
 }
 const RKS=[['an','🏅 Достижения','🏅','Больше всего достижений'],['fc','🪶 Перышки','🪶','Больше всего собранных перышек совы'],['cd','🍬 Конфеты','🍬','Больше всего конфет в «Сладком забеге»'],['vb','🍭 Забег','м','Самый дальний забег Ванилопы'],['gu','🎯 Угадайка','🎯','Лучший рекорд в угадайке'],['pz','🧩 Пазлы','🧩','Больше всего решённых пазлов'],['luck','🍀 Удача','🍀','Больше всего удачи сейчас'],['hv','🦉 Заходы','🦉','Чаще всех заходят на сайт']];
@@ -1948,7 +1966,7 @@ q('#ac-gg').onclick=async()=>{msg('');q('#ac-gg').disabled=true;
  catch(er){if(!er||er.code!='auth/popup-closed-by-user'&&er.code!='auth/cancelled-popup-request')msg(em(er),1)}
  q('#ac-gg').disabled=false};
 q('#ac-fg').onclick=async()=>{const e=q('#ac-em').value.trim();if(!e)return msg('Введи почту — отправлю ссылку для сброса пароля',1);try{await load();await F.sendPasswordResetEmail(F.auth,e);msg('Письмо отправлено (загляни и в «Спам»)')}catch(er){msg(em(er),1)}};
-q('#ac-lo').onclick=async()=>{try{await push(true)}catch(e){}try{await F.signOut(F.auth)}catch(e){}try{SK.concat(['cl_uid','cl_t','lr']).forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('am_x','1')}catch(e){}location.reload()};
+q('#ac-lo').onclick=async()=>{try{await push(true)}catch(e){}sss('as_x','1');sss('as_l',null);try{await asCall({a:'unlink'})}catch(e){}try{await F.signOut(F.auth)}catch(e){}try{SK.concat(['cl_uid','cl_t','lr']).forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('am_x','1')}catch(e){}location.reload()};
 q('#ac-ns').onclick=async()=>{const n=q('#ac-nn').value.trim();if(n.length<2||n.length>16)return sy('Ник — от 2 до 16 символов',1);myName=n;q('#ac-nn').value='';await push(true);render()};
 q('#rk-in').onclick=()=>{try{sessionStorage.removeItem('am_x')}catch(e){}amOpen()};
 window.accOpen=()=>{boot();render();rank(rk)};
@@ -1967,7 +1985,7 @@ function fpRender(){
  avEl(myAv,myName||'?',q('#fp-av'));
  q('#fp-nm').textContent=(isBd(myBd)?'🎂 ':'')+(user?(myName||'Игрок'):'Гость');q('#fp-bd').value=myBd||'';
  q('#fp-sub').textContent=user?'Вся статистика сохраняется в аккаунте':'Войди, чтобы сохранить статистику и поставить аватарку';
- q('#fp-in').style.display=user?'none':'';q('#fp-ne').style.display=user?'':'none';if(!user)q('#fp-nf').classList.remove('on');
+ q('#fp-in').style.display=user&&!asOwn()?'none':'';q('#fp-in').textContent=asOwn()?'🔑 У меня уже есть аккаунт':'🔑 Войти в аккаунт';q('#fp-ne').style.display=user?'':'none';if(!user)q('#fp-nf').classList.remove('on');
  const L=loc(),pzTotal=(typeof PZ!='undefined')?PZ.length:0,gb=+lsg('gu_best')||0;
  const rows=[
   ['w',STT.tests||0,'🧪 Тестов пройдено всего'],
@@ -6866,7 +6884,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.20-223</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.20-224</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
