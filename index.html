@@ -3688,7 +3688,7 @@ async function grab(){if(busy||left()>0)return;busy=1;lock(true);msg.textContent
  cwc.classList.add('slow');best.style.transition='left .9s ease-in-out,bottom .9s';cwc.style.transition='left .9s ease-in-out';cwc.style.left='11%';best.style.left='11%';await wait(950);
  cwc.classList.remove('closed');best.style.bottom='5%';await wait(550);best.remove();
  cwc.style.transition='';
- const win=Math.random()<.1,wm=window.nyWardMissing?nyWardMissing():[],wd=win&&wm.length&&Math.random()<.5,plush=win&&!wd;if(wd){const k=wm[Math.random()*wm.length|0];nyWardGive(k);S.w++;sv();svS();msg.textContent='🎉 Обновка для гардероба совы!';dlg('🎁 Невероятно!','<img src="'+nyWardImg(k)+'" alt="" style="width:130px;height:auto;display:block;margin:0 auto 8px">В капсуле — <b>'+nyWardName(k)+'</b>!<br><small>Она теперь в гардеробе совы (кнопка с вешалкой рядом с совой). Надень её!</small>',[['Ура!'],['🦉 К сове',()=>Q('footer').scrollIntoView({behavior:'smooth'})]])}else
+ const win=Math.random()<.1||(ST.CP|0)>=5;ST.CP=win?0:(ST.CP|0)+1;sv();const wm=window.nyWardMissing?nyWardMissing():[],wd=win&&wm.length&&Math.random()<.5,plush=win&&!wd;if(wd){const k=wm[Math.random()*wm.length|0];nyWardGive(k);S.w++;sv();svS();msg.textContent='🎉 Обновка для гардероба совы!';dlg('🎁 Невероятно!','<img src="'+nyWardImg(k)+'" alt="" style="width:130px;height:auto;display:block;margin:0 auto 8px">В капсуле — <b>'+nyWardName(k)+'</b>!<br><small>Она теперь в гардеробе совы (кнопка с вешалкой рядом с совой). Надень её!</small>',[['Ура!'],['🦉 К сове',()=>Q('footer').scrollIntoView({behavior:'smooth'})]])}else
  if(plush){const k=PK[Math.random()*PK.length|0];pst();ST.PL.push(k);S.w++;sv();svS();renderPlush(true);
   msg.textContent='🎉 Плюшевая игрушка! '+PLUSH[k].n+'!';
   dlg('🧸 Невероятно!',`<img src="${art(k)}" alt="" style="width:130px;height:auto;display:block;margin:0 auto 8px">В капсуле оказалась <b>${esc(PLUSH[k].n.toLowerCase())}</b>!<br><small>Она лежит у совы под ногами — внизу страницы. Перетащи её сове в клюв.</small>`,[['Ура!'],['🦉 К сове',()=>Q('footer').scrollIntoView({behavior:'smooth'})]])}
@@ -6905,7 +6905,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.23-233</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.23-234</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
