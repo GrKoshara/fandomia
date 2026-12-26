@@ -1533,7 +1533,7 @@ const pzAc=()=>PZS.ev||pzEvOn();const pzEv=()=>!pzEvDay(new Date())?0:Math.max(S
 const pzSg=o=>{let h=2166136261;for(const c of 'f'+[o.d,o.ev|0,(o.pl||[]).length,o.w|0,o.ok|0,o.bad||'',o.mv|0,Math.round(o.act||0),o.ex|0,o.sn|0,(o.iv||[]).map(x=>Math.round(x)).join()].join('~')+'s'){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const pzSrv=async()=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);try{const r=await fetch(location.pathname+'?t='+Math.random().toString(36).slice(2),{method:'HEAD',cache:'no-store',signal:c.signal}),d=Date.parse(r.headers.get('date')||'');return d>0?new Date(d):null}catch(e){return null}finally{clearTimeout(tm)}};
 const pzDay0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
-const pzWU='Gu0n84xfbRPOnyARhFMa9P6BdLp1',pzW=()=>{try{return window.fdMe&&fdMe().uid===pzWU}catch(e){return false}};
+const pzW=()=>false;setTimeout(function pzClr(){try{if(typeof ST=='undefined')return setTimeout(pzClr,2000);let ch=0;if(ST.PZM){delete ST.PZM;ch=1}if(ST.PZL){delete ST.PZL;ch=1}if(typeof PZS!='undefined'&&PZS&&PZS.ds){delete PZS.ds;ch=1}if(ch)sv()}catch(e){}},3000);
 let pzD=null;const pzDs=()=>PZS.ds||(PZS.ds=[0,0,0,0,0]);
 document.addEventListener('pointerdown',e=>{if(PZS.w||!pzW()||!e.target.closest||!e.target.closest('#pzw .pzk'))return;pzD={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,n:1,l:0,t0:performance.now(),p:[[0,0,0]],tr:e.isTrusted?1:0}},true);
 document.addEventListener('pointermove',e=>{if(!pzD)return;const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const c of(L.length?L:[e])){pzD.l+=Math.hypot(c.clientX-pzD.x,c.clientY-pzD.y);pzD.x=c.clientX;pzD.y=c.clientY;pzD.n++;pzD.p.push([Math.round(c.clientX-pzD.x0),Math.round(c.clientY-pzD.y0),Math.round(performance.now()-pzD.t0)])}},true);
@@ -6912,7 +6912,7 @@ const tick=ts=>{if(document.visibilityState!=='visible'){t0=0;n=0;last=0;return 
  const el=ts-t0;if(el>4000){const fps=n/(el/1000);if(fps<50){bad++;if(bad>=1&&!h.classList.contains('lite')){h.classList.add('lite');try{localStorage.setItem(LS,'1')}catch(e){}}}else bad=0;t0=0;n=0;if(++on>=6)return}
  requestAnimationFrame(tick)};
 setTimeout(()=>requestAnimationFrame(tick),3000)})();
-</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.26-237</div><style id="astra-css">
+</script><div id="fd-ver" style="position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1 sans-serif;color:rgba(255,255,255,.8);text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;z-index:60">Версия сайта: 2026.12.26-238</div><style id="astra-css">
 #am-ch{position:fixed;inset:0;z-index:100000;background:#050b1ef2;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'PT Sans',sans-serif;color:#fff}
 #am-ch>div{max-width:420px;width:100%;text-align:center;background:#0d2250;border:1px solid #34507f;border-radius:18px;padding:22px 18px}
 #am-ch h3{margin:0 0 16px;font-size:22px}
